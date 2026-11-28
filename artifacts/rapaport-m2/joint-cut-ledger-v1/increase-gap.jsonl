@@ -1,0 +1,11 @@
+{"source_script_sha": "bae97afd53c1f15002b0690e84437f577a41dc51d58a14fe81d5bfb5cb713a2b"}
+{"charge": "6", "k": 136, "status": "certificate rejected", "detail": "(303, 0.0004960699211801035)"}
+{"charge": "6", "k": 132, "status": "certificate passed", "margin": 93210}
+{"charge": "6", "k": 134, "status": "certificate rejected", "detail": "(437, 0.0004959947025948289)"}
+{"charge": "6", "k": 133, "status": "certificate passed", "margin": 50194}
+{"best": 133, "charge": "6", "receipt": {"gap": "133/18889465931478580854784", "gap_units": 133, "grids": [68, 157, 383, 948, 2332, 5740, 13982, 35172, 86604], "cell_charge": "6", "physical_squares": 1854215, "spatial_counts": [4624, 13454, 33940, 84712, 207367, 486096, 897625, 2304073, 4904296], "spatial_cell_total": 8936187, "intervals": 4096, "least_interval": 656, "surplus_lower_1e8": 50194, "angular_supply_lower_1e8": 20116533}}
+{"charge": "5999999/1000000", "k": 136, "status": "certificate rejected", "detail": "(303, 0.0004960775542118015)"}
+{"charge": "5999999/1000000", "k": 132, "status": "certificate passed", "margin": 93211}
+{"charge": "5999999/1000000", "k": 134, "status": "certificate rejected", "detail": "(437, 0.0004960023817706338)"}
+{"charge": "5999999/1000000", "k": 133, "status": "certificate passed", "margin": 50195}
+{"best": 133, "charge": "5999999/1000000", "receipt": {"gap": "133/18889465931478580854784", "gap_units": 133, "grids": [68, 157, 383, 948, 2332, 5740, 13982, 35172, 86604], "cell_charge": "5999999/1000000", "physical_squares": 1854215, "spatial_counts": [4624, 13454, 33940, 84712, 207367, 486096, 897625, 2304073, 4904296], "spatial_cell_total": 8936187, "intervals": 4096, "least_interval": 656, "surplus_lower_1e8": 50195, "angular_supply_lower_1e8": 20116533}}
