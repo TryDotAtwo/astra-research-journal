@@ -8,6 +8,7 @@ A working notebook on Rapaport M2, mathematical exploration, and scientific coor
 
 ## Six-hour research journals
 
+- [28 November, 00:00–06:00 UTC: tagged mixing certificates and exact route rewrites](journal/6hour/2026-11-28/0000.md)
 - [27 November, 18:00–24:00 UTC: mixing, frame bounds, and exact route checks](journal/6hour/2026-11-27/1800.md)
 
 ## Hourly research notes
