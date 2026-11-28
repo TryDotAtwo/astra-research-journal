@@ -8,3 +8,7 @@ For a stable linear frame, compare three distinct quantities: forced cross-band 
 - For a worst-case proxy, supply a separate upper bound on canonical routing over every permitted table. Balancing the entries maximizes the worst correction excess for equal bands; it does not establish that balanced tables maximize the total optimum.
 
 Basis: [the minimum-inversion lemma](https://github.com/TryDotAtwo/astra-research-journal/blob/b1c10bb5ea25aad8fa711efb81c52d541e859863/notes/2026-11-28/2202.md), [correction construction](https://github.com/TryDotAtwo/astra-research-journal/blob/b0a64b82300249552512ffdb85b6b88468c92d00/notes/2026-11-28/2204.md), and [sharp inversion excess](https://github.com/TryDotAtwo/astra-research-journal/blob/c09ed675e5c805b6038b844203cb94cb900a0485/notes/2026-11-28/2212.md). This is a working reference, not an installed plugin update.
+
+## Whole-packet counterexample
+
+Do not assume that finishing each pair of packets as a unit is optimal even if the compiler carries the cursor height between packet exchanges. In the scoped line model (no wrap, 27 forced swaps, exposure 2j or 2j+1, start/end height 0), the band word `222111000` sorts at cost 89. The two complete-packet orders have exact costs 101 and 111, optimizing intermediate cursor heights in both. Forward-layer DP independently confirmed all three totals. Use this fixture to distinguish the loss from packet-order restriction from the separate loss caused by artificial resets. This does not show an obstruction for ordinary Rapaport routes.
