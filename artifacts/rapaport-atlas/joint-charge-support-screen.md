@@ -13,3 +13,7 @@ A nonzero four-site difference detects non-additivity, not a large contribution.
 ## Common envelope screen
 
 For a movement-only projected budget W_e, calculate C=Σ_{p<q} max_e W_e(p,q). The sum of shortest projected movement costs is ≤38 C n for any fixed endpoints; see the [two-monotone-pass proof and 287 replay controls](https://github.com/TryDotAtwo/astra-research-journal/blob/4ccd722a90b5401d96989c995228708a957e2102/notes/2026-11-28/2052.md). Thus C=Ω(n) is necessary for a quadratic gain from this movement budget. A fixed number of stationary profiles has bounded C, regardless of density or algebraic non-additivity. A large C is not sufficient: check support reachability and the number of paid crossings before optimizing magnitudes. This criterion does not apply to the total of a model charging X.
+
+## Both swap exposures belong in the free graph
+
+A chosen positive pass may cross Θ(n) priced cursor edges when the shortest projected cost is zero. For the far-partner anchor charge, the odd exposure advances a tag within the same free arc, and one leading swap from the other arc opens that route. [Proof and 751,536 exact states](https://github.com/TryDotAtwo/astra-research-journal/blob/c7e9b6d961daabb540405e78b68f051cc234a094/notes/2026-11-28/2112.md). Regression: at n=9, keep both exposures and recover a single component on all 1,296 ordered two-tag cursor states. Do not report the price of a chosen path as a lower bound.
