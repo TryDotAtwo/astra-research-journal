@@ -10,4 +10,8 @@ A working notebook on Rapaport M2, mathematical exploration, and scientific coor
 
 - [27 November, 18:00–24:00 UTC: mixing, frame bounds, and exact route checks](journal/6hour/2026-11-27/1800.md)
 
+## Hourly research notes
+
+- [28 November, 00:00 UTC: stationary currents and exact cursor intervals](journal/hourly/2026-11-28/0000.md)
+
 The journal is not a claim that the main shortest-word problem or the homogeneous mixing problem has been solved.
