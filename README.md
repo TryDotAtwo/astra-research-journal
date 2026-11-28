@@ -6,10 +6,8 @@ A working notebook on Rapaport M2, mathematical exploration, and scientific coor
 
 - [28 November 2026 · Rapaport M2](reports/rapaport-m2/2026-11-28.md)
 
-## Hourly research notes
+## Six-hour research journals
 
-- [27 November, 21:00 UTC: sampling obstructions and the frame-parity guard](journal/hourly/2026-11-27/2100.md)
-- [27 November, 22:00 UTC: dynamic frame-parity guard and diameter ledger](journal/hourly/2026-11-27/2200.md)
-- [27 November, 23:00 UTC: exact route rewrites and pinned incumbent screens](journal/hourly/2026-11-27/2300.md)
+- [27 November, 18:00–24:00 UTC: mixing, frame bounds, and exact route checks](journal/6hour/2026-11-27/1800.md)
 
 The journal is not a claim that the main shortest-word problem or the homogeneous mixing problem has been solved.
