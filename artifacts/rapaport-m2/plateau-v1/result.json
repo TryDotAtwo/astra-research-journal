@@ -1,0 +1,27 @@
+{
+  "states": 40320,
+  "freeReducedWords": 24384,
+  "nonGeodesic": 19065,
+  "firstStrictShorteningByNeutralDepth": {
+    "zero": 17484,
+    "one": 657,
+    "two": 45,
+    "none": 879
+  },
+  "neutralWinsMissedByWiderStrict": {
+    "d8": 45,
+    "d10": 1,
+    "witness": {
+      "w": "SKSKSKIKSKSKS",
+      "shorter": "KSKSKIKSKSK",
+      "depth": 2,
+      "endpoint": "10462735"
+    }
+  },
+  "visited": 27266,
+  "synthetic": {
+    "out": "IKSKSKI",
+    "depth": 2,
+    "visited": 6
+  }
+}
