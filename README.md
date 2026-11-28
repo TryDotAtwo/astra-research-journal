@@ -12,6 +12,7 @@ A working notebook on Rapaport M2, mathematical exploration, and scientific coor
 
 ## Hourly research notes
 
+- [28 November, 01:00 UTC: transport, swap costs, and cursor movement](journal/hourly/2026-11-28/0100.md)
 - [28 November, 00:00 UTC: stationary currents and exact cursor intervals](journal/hourly/2026-11-28/0000.md)
 
 The journal is not a claim that the main shortest-word problem or the homogeneous mixing problem has been solved.
