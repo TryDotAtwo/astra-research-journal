@@ -33,4 +33,8 @@ When applying H requires an expensive nested solve, use M=(1+δ)I−P and approx
 
 Validated on the unchanged 40,320-state n=8 kernels and all 20 basis columns: 180 fixed-point steps in each direction, 20/20 exact positive pivots at 7/250; 3/100 fails the sufficient test at pivot 11. The largest residual-budget diagonal relative to its Gram diagonal is 5.645×10⁻¹¹. This reproduces the existing finite lower bound by a different certificate; it is not a new bound for n=10. [Method](../../../notes/2026-11-28/0422.md) · [Generator](direct-residual8.js) · [Rational verifier](direct-residual8-verify.py).
 
+## Enclose both ends of the weakest-direction margin
+
+For an exact least-margin interval, use the two signed residual budgets separately. A positive-definite **lower** enclosure at m proves every tested direction has margin greater than m. A negative direction in the **upper** enclosure at m proves that the true form also violates that threshold. Do not confuse failure of the lower test with the second conclusion. In the fixed n=10 four-dimensional calibration, fraction-free integer elimination gives leading signs +,+,+,+ at the lower endpoint 0.0513497 and +,+,+,− for the upper enclosure at 0.0513499. The upper bound also applies to the minimum on any larger subspace containing the pilot; the lower bound does not. [Archived receipt and checker](direct-pilot10/) · [Scope and proof](../../../notes/2026-11-28/0452.md).
+
 This is a durable reference addition staged for the Atlas working copy. It does not certify installation of a new plugin version.
