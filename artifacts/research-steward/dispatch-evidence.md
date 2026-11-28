@@ -1,0 +1,9 @@
+# Dispatch evidence: do not turn a queue into more work
+
+Treat a dispatch attempt, recorded acceptance, execution, and terminal output as separate events. Record the expected chat and the latest evidence once; refresh the affected chat only when the next decision depends on it. A running sidebar badge for the exact chat or its live stop control confirms execution, not task progress. A visible transcript message or queue badge without running evidence is pending; never send a second copy over it.
+
+If the service explicitly says its request queue is full and kept the draft, treat that **attempt** as rejected. Do not count it as accepted, and stop the dispatch wave rather than generating more load. This need not mean a previous message was rejected, the quota is depleted, or the provider is globally down. On a later cycle, verify the current chat and that no copy was admitted or is still queued before one bounded retry. Retry a draft only when it is exactly a previously authorized, known self-authored dispatch. Preserve a different draft and unrelated chat goals.
+
+Check resource permission separately from capacity. A newly approved funded balance permits spending only in that approved scope; it does not guarantee available execution slots or license billing changes. Do not use an account-wide spending cap as a task budget. Verify a periodic supervisor in its actual run journal: a completed scheduled run is not a permanent goal, and a pending scheduled run should not be duplicated manually.
+
+Scenario: in a Rapaport M2 cohort, four live workers and several transcript-visible requests were observed while one new request was explicitly refused and its draft kept. Keep the four active, track the accepted requests without copies, and defer that rejected draft for a bounded later retry. The saved evidence is scoped to the affected chats, not a throughput promise.
