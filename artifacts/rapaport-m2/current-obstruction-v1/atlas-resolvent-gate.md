@@ -21,4 +21,10 @@ Individual pair gains need not control mixed directions. Centering yields one li
 
 Calibration: at n=8, all 28 fixed pair gains improved, and the distinct projected test gave a numerical least margin 0.02862716 on the 20-dimensional span. The first fact alone does not prove the second: a symmetric cross-form such as [[1,2],[2,1]] is positive on coordinate vectors and negative on (1,−1). [Exact frame identity](../../../notes/2026-11-28/0342.md) · [Scope and projected control](../../../notes/2026-11-28/0349-projected-order.md).
 
+## Certify a finite projected ordering
+
+If transition weights are rational, propagate each basis column on a fixed-point grid. Bound the geometric tail and the accumulated one-step rounding separately. Convert a uniform entry error e on an r×r symmetric cross-form into the conservative spectral budget re, then check positive definiteness of D−mG−reI with exact rational pivots. A failed sufficient test is unresolved unless a separately verified witness proves a violation. In the n=8 replay, r=20 and entry error <4.324×10⁻⁶; all pivots are positive at m=7/250 with e=10⁻⁵, while the same sufficient test fails at 3/100. Report the former lower bound, not the latter as an upper bound.
+
+For scaling, compare the effective matrices after complement elimination, not their direct tagged blocks or global current norms. Equal current norm and identical symmetric baseline do not imply the same improvement along a tagged direction, as the four-state control demonstrates. [Finite certificate](../../../notes/2026-11-28/0352.md) · [Exact effective-matrix reduction](../../../notes/2026-11-28/0404.md) · [Equal-current counterexample](../../../notes/2026-11-28/0412.md).
+
 This is a durable reference addition staged for the Atlas working copy. It does not certify installation of a new plugin version.
