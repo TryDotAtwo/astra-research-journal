@@ -9,3 +9,7 @@ For width L and n≥2L+3, build one exact BFS dictionary at n₀=2L+3 for both p
 ## Delete repeated named-pair crossings before optimizing a fixed-seam line
 
 In stationary-frame line routing, preserve the cursor itinerary and delete any two swaps of the same named pair. Between those times label renaming commutes with all fixed-position actions; after the second deleted swap the target state is unchanged. A shortest fixed-seam route is therefore inversion-reduced. Use that restriction in a line DP, but do not infer the forced inversion set on a circle or under a changed final frame. Control: unrestricted state-space search returned the reduced optima 16 and 74 on two small block cases. [Proof](../../notes/2026-11-28/1002.md). Working reference only; not an installed change.
+
+### Circular counterpart: keep the whole lift domain
+
+Repeated named-pair deletion also preserves a circular cursor itinerary and terminal phase. The geodesic-prefix bound is |d_i|≤n−1, and the terminal affine crossing count for i<j is |floor((v_j−v_i)/n)|≤1. Do not impose displacement width ≤n in a fixed-phase distance oracle: the n=6 regression costs 19 unrestricted and 21 with width one. Include both exposures and actual circular cursor motion; any phase-free width-one claim needs separate proof. [Replayed regression](../../notes/2026-11-28/1013.md). Working reference only.
