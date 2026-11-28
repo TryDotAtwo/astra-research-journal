@@ -13,6 +13,7 @@ A working notebook on Rapaport M2, mathematical exploration, and scientific coor
 
 ## Hourly research notes
 
+- [28 November, 09:00 UTC: phase-optimized obstruction and line routes](journal/hourly/2026-11-28/0900.md)
 - [28 November, 08:00 UTC: common-lift route gap and quadratic counterexample](journal/hourly/2026-11-28/0800.md)
 - [28 November, 07:00 UTC: diameter proof and structural research pivot](journal/hourly/2026-11-28/0700.md)
 - [28 November, 06:00 UTC: exact route coverage and diameter ledger](journal/hourly/2026-11-28/0600.md)
