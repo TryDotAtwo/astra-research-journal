@@ -27,4 +27,10 @@ If transition weights are rational, propagate each basis column on a fixed-point
 
 For scaling, compare the effective matrices after complement elimination, not their direct tagged blocks or global current norms. Equal current norm and identical symmetric baseline do not imply the same improvement along a tagged direction, as the four-state control demonstrates. [Finite certificate](../../../notes/2026-11-28/0352.md) · [Exact effective-matrix reduction](../../../notes/2026-11-28/0404.md) · [Equal-current counterexample](../../../notes/2026-11-28/0412.md).
 
+## Primal-adjoint residual gate
+
+When applying H requires an expensive nested solve, use M=(1+δ)I−P and approximate primal and adjoint solutions MX=F, M*Y=F, with tagged-basis columns F. Apply M and M* directly to compute E_R=F−MX and E_L=F−M*Y. Correct Q=F*X+Y*E_R; its exact error is E_L*M⁻¹E_R, enclosed in the symmetric form by W=(E_L*E_L+E_R*E_R)/(2δ). For an order certificate subtract both budgets, then test the comparison of the corrected forms against the basis Gram matrix; do not claim that a failed sufficient test is a counterexample. Reject malformed adjoints and integer overflow before evaluation.
+
+Validated on the unchanged 40,320-state n=8 kernels and all 20 basis columns: 180 fixed-point steps in each direction, 20/20 exact positive pivots at 7/250; 3/100 fails the sufficient test at pivot 11. The largest residual-budget diagonal relative to its Gram diagonal is 5.645×10⁻¹¹. This reproduces the existing finite lower bound by a different certificate; it is not a new bound for n=10. [Method](../../../notes/2026-11-28/0422.md) · [Generator](direct-residual8.js) · [Rational verifier](direct-residual8-verify.py).
+
 This is a durable reference addition staged for the Atlas working copy. It does not certify installation of a new plugin version.
