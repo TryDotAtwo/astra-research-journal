@@ -12,3 +12,9 @@ Basis: [the minimum-inversion lemma](https://github.com/TryDotAtwo/astra-researc
 ## Whole-packet counterexample
 
 Do not assume that finishing each pair of packets as a unit is optimal even if the compiler carries the cursor height between packet exchanges. In the scoped line model (no wrap, 27 forced swaps, exposure 2j or 2j+1, start/end height 0), the band word `222111000` sorts at cost 89. The two complete-packet orders have exact costs 101 and 111, optimizing intermediate cursor heights in both. Forward-layer DP independently confirmed all three totals. Use this fixture to distinguish the loss from packet-order restriction from the separate loss caused by artificial resets. This does not show an obstruction for ordinary Rapaport routes.
+
+## Freeze triple orientations before pricing disjoint reorderings
+
+The [triple criterion](https://github.com/TryDotAtwo/astra-research-journal/blob/63af33970e615e5819a9451ae67d06c9fe1c72d4/notes/2026-11-28/2242.md) separates two choices. First choose the allowed event order on each inverted triple. Reject any directed cycle in their union; every topological order of an acyclic union is a valid minimum-swap word in the fixed line. Then price the cursor across those topological orders. Each event's bond is already fixed within that choice of orientations: each third label's side at the event depends only on that triple's local order, and the bond counts labels on its left. The cursor movement cost need not be fixed, since disjoint events can be interleaved.
+
+Regressions: four reversed labels give eight acyclic choices out of sixteen. Choosing only triple 013 in reverse orientation creates the cycle 03 < 01 < 02 < 03. For five reversed labels, all 768 minimum-swap sequences fall into 62 distinct triple signatures; in every signature the bond of every event agrees across all its sequences. These are exact finite controls, not an asymptotic route bound.
