@@ -2,7 +2,7 @@
 import numpy as np
 from itertools import permutations
 from adaptive_quotient_pairing import make_mate,step
-def fixture(n,mode,orientation):
+def fixture(n,mode,orientation,return_kernel=False):
     W=list(permutations(range(n))); sid={p:i for i,p in enumerate(W)}
     E=tuple((1-i)%n for i in range(n));O=tuple((-i)%n for i in range(n));X=(1,0)+tuple(range(2,n))
     act=lambda p,g:tuple(p[i] for i in g)
@@ -35,6 +35,8 @@ def fixture(n,mode,orientation):
     acc=np.zeros(N,dtype=np.int64);np.add.at(acc,dst.ravel(),num.ravel())
     assert fill.all() and num.min()>=4 and np.all(num.sum(axis=0)==32) and np.all(acc==32)
     d=np.array([min(z,n-z) for p in W for z in [(p.index(1)-p.index(2))%n]])
+    if return_kernel:
+        return dst,num,d
     NTS=(16,64,256)
     total={t:0. for t in NTS};gap=(n+3)//4
     for d0 in range(1,n//2+1):
