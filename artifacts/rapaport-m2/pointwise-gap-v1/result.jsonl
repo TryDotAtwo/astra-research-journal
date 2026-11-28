@@ -1,0 +1,4 @@
+{"n": 4, "total": 24, "positive_discrepancy": 0, "max_gap25": 0, "permutation": [0, 1, 2, 3], "details": {"d": [0, 0, 0, 0], "r": 0, "v": [0, 0, 0, 0], "G": 0, "B25": 0}}
+{"n": 5, "total": 120, "positive_discrepancy": 4, "max_gap25": 25, "permutation": [0, 3, 4, 2, 1], "details": {"d": [0, 2, 2, -1, -3], "r": 0, "v": [0, 0, 0, 1, 0], "G": 0, "B25": 0}}
+{"n": 6, "total": 720, "positive_discrepancy": 94, "max_gap25": 28, "permutation": [0, 1, 5, 4, 3, 2], "details": {"d": [0, 0, 3, 1, -1, -3], "r": 0, "v": [0, 0, 0, 1, 1, 0], "G": 0, "B25": 22}}
+{"n": 7, "total": 5040, "positive_discrepancy": 1486, "max_gap25": 50, "permutation": [0, 1, 4, 6, 5, 3, 2], "details": {"d": [0, 0, 2, 3, 1, -2, -4], "r": 0, "v": [0, 0, 0, 0, 1, 1, 0], "G": 0, "B25": 0}}
