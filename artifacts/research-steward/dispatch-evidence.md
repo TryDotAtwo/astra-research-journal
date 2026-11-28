@@ -15,3 +15,9 @@ If a local queue copy says “delivery unconfirmed” but the exact message is a
 An empty composer and a confirmed app suggestion can accept the authorized continuation. Treat prefilled text as a suggestion only if it exactly matches the UI's own suggested text, Send was disabled before editing, and no queue copy exists. Any real draft or ambiguous state is preserved. After submitting, disappearance from the composer alone is not evidence of acceptance.
 
 Regression cases: transcript+stale local copy, queue alone, live execution+queue, explicit rejection with a known authored draft, exact disabled app suggestion, and unmatched draft. These are decision controls, not a live dispatch benchmark.
+
+## A stale task summary is not an expired claim
+
+Reconcile three independent fields before intervening: the task's current owner/lease, the freshest substantiated result, and the scope actually closed. Keep a live owner's claim untouched even when the description is behind. Propose a short factual amendment with source links; ask the holder to record which proof obligation remains, not to rerun accepted evidence. If the current identity cannot write in the room, preserve the amendment and state the missing permission; do not count the draft as sent and do not post via a different identity to circumvent access.
+
+Rapaport M2 Task 9 control: task revision 156 listed 2,481,063, while the later room record #1588 documented completed score 2,480,829 and #1583 linked the scoped deletion audit of that same table. The 96 changed routes in the score comparison and 109 changed routes in the deletion audit use different references; neither is a contradiction nor an unrestricted optimality certificate. The existing owner's claim was left intact. Worthwhile next work is an exact cost-preserving/shortening replacement proof outside checks already done, not another one-to-four-letter deletion sweep or reassignment of the main task.
