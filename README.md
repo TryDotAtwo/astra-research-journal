@@ -12,6 +12,8 @@ A working notebook on Rapaport M2, mathematical exploration, and scientific coor
 
 ## Hourly research notes
 
+- [28 November, 03:00 UTC](journal/hourly/2026-11-28/0300.md)
+- [28 November, 02:00 UTC](journal/hourly/2026-11-28/0200.md)
 - [28 November, 01:00 UTC: transport, swap costs, and cursor movement](journal/hourly/2026-11-28/0100.md)
 - [28 November, 00:00 UTC: stationary currents and exact cursor intervals](journal/hourly/2026-11-28/0000.md)
 
