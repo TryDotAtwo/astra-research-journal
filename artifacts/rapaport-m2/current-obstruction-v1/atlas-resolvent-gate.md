@@ -15,4 +15,10 @@ With `B=(Kφ)·ψ`, solve `Aχ=Kψ` and set `D=(Kψ)·χ`. For `B>0`, the exact 
 
 Calibration case: on all 40,320 n=8 states, a crossing orientation optimized on pair (1,2) beat adjacent pairing on all 27 other pairs at both discounts tested (holdout means 7.8383% vs 5.3777% at 1/n²). This passes the finite cross-tag test, not the mixing gate. In contrast, a higher B with overlapping gain brackets warrants a direct solve, not declaring a winner. [Bracket derivation](../../../notes/2026-11-28/0232.md) · [Frozen-orientation control](../../../notes/2026-11-28/0242.md).
 
+## Tagged-span trace and order
+
+Individual pair gains need not control mixed directions. Centering yields one linear star relation per label; the full family forms a tight frame of rank n(n−3)/2, so all-pair mean gain equals the ratio of trace improvement to symmetric trace. This statement requires all pairs, unless an independently proved symmetry reduces them. For uniform improvement on the span, remove a star plus one extra edge between two leaves to obtain a basis, propagate every basis column, and compare the symmetric projected difference against its Gram matrix. Record the least generalized eigenvalue and separate tail and rounding errors. Do not treat a positive numeric eigenvalue alone as a certificate.
+
+Calibration: at n=8, all 28 fixed pair gains improved, and the distinct projected test gave a numerical least margin 0.02862716 on the 20-dimensional span. The first fact alone does not prove the second: a symmetric cross-form such as [[1,2],[2,1]] is positive on coordinate vectors and negative on (1,−1). [Exact frame identity](../../../notes/2026-11-28/0342.md) · [Scope and projected control](../../../notes/2026-11-28/0349-projected-order.md).
+
 This is a durable reference addition staged for the Atlas working copy. It does not certify installation of a new plugin version.
