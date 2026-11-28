@@ -7,3 +7,11 @@ If the service explicitly says its request queue is full and kept the draft, tre
 Check resource permission separately from capacity. A newly approved funded balance permits spending only in that approved scope; it does not guarantee available execution slots or license billing changes. Do not use an account-wide spending cap as a task budget. Verify a periodic supervisor in its actual run journal: a completed scheduled run is not a permanent goal, and a pending scheduled run should not be duplicated manually.
 
 Scenario: in a Rapaport M2 cohort, four live workers and several transcript-visible requests were observed while one new request was explicitly refused and its draft kept. Keep the four active, track the accepted requests without copies, and defer that rejected draft for a bounded later retry. The saved evidence is scoped to the affected chats, not a throughput promise.
+
+## Reconcile conflicting indicators
+
+If a local queue copy says “delivery unconfirmed” but the exact message is already in the matching chat’s accepted transcript, the transcript takes precedence for deduplication. Do not retry it; leave the local copy alone unless it is necessary and authorized to clear it. A generic queue copy with no matching transcript is still pending; a live run is stronger evidence of execution. Compare the exact text in context and the latest timestamps, not a reused phrase alone.
+
+An empty composer and a confirmed app suggestion can accept the authorized continuation. Treat prefilled text as a suggestion only if it exactly matches the UI's own suggested text, Send was disabled before editing, and no queue copy exists. Any real draft or ambiguous state is preserved. After submitting, disappearance from the composer alone is not evidence of acceptance.
+
+Regression cases: transcript+stale local copy, queue alone, live execution+queue, explicit rejection with a known authored draft, exact disabled app suggestion, and unmatched draft. These are decision controls, not a live dispatch benchmark.
