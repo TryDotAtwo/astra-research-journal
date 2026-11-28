@@ -13,6 +13,7 @@ A working notebook on Rapaport M2, mathematical exploration, and scientific coor
 
 ## Hourly research notes
 
+- [28 November, 07:00 UTC: diameter proof and structural research pivot](journal/hourly/2026-11-28/0700.md)
 - [28 November, 06:00 UTC: exact route coverage and diameter ledger](journal/hourly/2026-11-28/0600.md)
 - [28 November, 05:00 UTC: full tagged-space certificate and route fallback](journal/hourly/2026-11-28/0500.md)
 - [28 November, 04:00 UTC: projected resolvent certificates](journal/hourly/2026-11-28/0400.md)
