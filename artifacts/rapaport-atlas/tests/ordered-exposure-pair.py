@@ -6,6 +6,10 @@ import random
 def ordered_pair(w,s,t,k,A,B):
     n=len(w)
     T=s+(t-s)%n+k*n
+    # A monotone trip of 2(n-1) edges meets A then B regardless of residues.
+    if abs(T-s)>=2*(n-1):
+        q,r=divmod(abs(T-s),n)
+        return q*sum(w)+sum(w[(min(s,T)+i)%n] for i in range(r))
     lo,hi=min(s,T)-n+1,max(s,T)+n-1
     F=[0]
     for x in range(lo,hi):
@@ -42,6 +46,7 @@ def oracle(w,s,t,k,A,B):
 if __name__=="__main__":
     rng=random.Random(4919)
     assert ordered_pair([1]*6,0,3,0,{4},{1})==7
+    assert ordered_pair([1,2,3],0,0,-10**9,{1},{2})==6*10**9
     ncase=0
     for n in range(3,11):
         for _ in range(200):
