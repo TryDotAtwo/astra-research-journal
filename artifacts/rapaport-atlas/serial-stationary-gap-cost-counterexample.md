@@ -21,3 +21,7 @@ Literal words were independently applied to the physical tape:
 - Serial, 54: `IKSKIKIKSKIKSKSIKIKIKIKSKIKSKSIKIKISKSKSIKIKIKISKIKIKS`
 
 The 60-order pilot's best 56 was not a minimum and missed both improved schedules. This exact counterexample locates the failure in forcing stationary work to stay inside one gap at a time, not in the swap-order existence lemma. A general movement result needs interleaving across gaps or a scheme with a proved overhead budget. [Earlier scoped ordering lemma](https://github.com/TryDotAtwo/astra-research-journal/blob/c6cebc2a2842b94a487f325448c18ff108a638f1/notes/2026-11-29/0612.md).
+
+## Hold the active order fixed
+
+The 42-move word has named opposite-sign exchanges (4,8), (2,7), (2,4), (1,5), (5,7), (1,8) in cyclic coordinates. Restrict both domains to that active order. The exact all-reduced minimum remains 42 (the word attains it and the unrestricted reduced search already supplies the lower bound). The serial domain is nonempty by stationary insertion, and its minimum is **at least** 54, the exact minimum over all serial orders. Thus the separation survives without changing the order of any opposite-sign swaps; a changed active order alone is not the remedy. The exact serial price for the fixed order is not asserted. Use this as a scope control before applying a local movement price as a global bound.
