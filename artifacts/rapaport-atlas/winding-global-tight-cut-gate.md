@@ -15,3 +15,9 @@ Next separate tight rows against the candidate direction rather than increasing 
 ## Resolution
 
 The full tight-row pass produced exact short certificates on both fixed walks. [Certificate, explicit rows and source-bound verifier](https://github.com/TryDotAtwo/astra-research-journal/blob/a844390524cb46a388308dd84fbb9021d2d04728/notes/2026-11-29/0528.md). Four tight `d(P)+z(Z)≤0` inequalities and 68 or 69 ordinary coordinate links sum to `Σ d + Σ a_i z_i≤0` with every a_i≥1. This proves uniqueness for these two frozen traces only. The sampled negative preflight remains useful as a failed shortcut, not the final status.
+
+## Five-trace portability control
+
+From the same 78-row archive, I chose the shortest and median length in each represented size (duplicate removed in the singleton size-45 group), before solving. The [standalone exact checker](https://github.com/TryDotAtwo/astra-research-journal/blob/9a0de68393428439585b2befc77d7b4542ca8cdb/artifacts/rapaport-atlas/tests/verify-task9-winding-pilot.py), SHA-256 `72e34ff83f2b0d8cfc4d32c239310376edc0036849dad2b61f61793a356240a2`, certifies all five. Row 1722 uses 8 tight rows; 2002 uses 4; 2001, 2326, and 2217 each use 3. Row 1722 needs rational coefficients in this certificate (halves); the other four proofs use unit multipliers. Thus a unit-multiplier-only shortcut is not the verifier's acceptance criterion.
+
+Each fixed walk's unique admissible lift is its original lift, with exact swap minima 317, 759, 811, 1,405 and 1,494 respectively (total route lengths 1,054, 2,526, 2,725, 4,643 and 5,026). No route gain or universality claim follows from five controls. If the point of the next experiment is to find a better route, prioritize changing movement, not expanding winding tests on these certified traces.
