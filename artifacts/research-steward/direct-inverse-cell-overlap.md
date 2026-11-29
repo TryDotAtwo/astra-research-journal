@@ -1,0 +1,9 @@
+# Research Steward working copy: count a directed/inverse intersection with cell restrictions
+
+For an exact-scope certificate, count actual permutations in the union, not the sum of forward and inverse directed obligations. The reported size-16 method of MS_Astra groups pin maps by the internal partial bijection on the set P of named sites and labels. The following generic identity is useful for independently auditing one fixed cell partition.
+
+Choose a fixed partition of sites and a matching partition of labels into cells with equal sizes n_c. Only allow assignments inside corresponding cells. Discard any pin violating that condition. A forward pin fixes the sites of all labels in P; a reverse pin fixes labels at all sites in P. They are compatible iff the two sets of internal pairs P×P agree. Internal pairs are counted only once. With f_c,g_c the counts fixed by each pin in cell c, and i_c the shared internal count there, the number of completions is the product across cells of (n_c−f_c−g_c+i_c)!. Group forward and reverse tables by the internal pairs and the fixed-cell count vectors, then multiply multiplicities times the completion count. This assumes each table lists unique pin maps with the full prescribed domain P, so no permutation is counted twice within one direction.
+
+**Independent control.** For n=7, |P|=4 and two nonidentical site/label colourings of sizes four and three, exact grouping agreed with literal membership in 64 generated pairs of pin families, over all 144 cell-preserving permutations per case. For unions of several partitions or interval conditions, separately handle their overlaps; this test does not independently validate the size-16 archive or its complete pin population.
+
+Publication check: show forward and inverse domains, cell restriction, overlap arithmetic, and denominator. A full replay of a bucket list and a combinatorial count of its distinct scope are different obligations.
