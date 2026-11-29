@@ -1,0 +1,9 @@
+# Paid distance between coarse traffic tables
+
+This is a uniform transfer at a **fixed degree**, not a small-to-large blow-up argument. Use one verified physical bond cycle, with prescribed source and target bands and the same margins for both integer traffic tables. Write W(C) for the minimum paid word length over all permutations with table C.
+
+With δ = (1/2)||C−D||₁, select the δ source positions whose target bands are in rowwise surplus in a representative of D. Assign desired deficit target bands to those positions within their respective source rows. The column margins agree, so the old target images on the selected positions can be permittedly reassigned to supply exactly those deficits. This changes the representative only by a permutation of the δ source positions, with at most max(δ−1,0) transpositions. It does not assume arbitrary swaps are free.
+
+For any two physical sites, take the shorter cycle arc of length d≤floor(n/2). The path of adjacent swaps out and back (omitting the last bond on the return) transposes the endpoints and fixes every other site. It uses 2d−1 swaps and at most 4(d−1) internal movement generators by choosing one cursor exposure per bond. Each movement-only transit to and from the identity frame costs ≤n on the 2n-frame cycle. This gives at most 5n paid moves per arbitrary transposition. Literal replay checked all 5,455 vertex pairs for n=3…32, including arcs crossing the cut.
+
+Hence |W(C)−W(D)| ≤ 5n max(δ−1,0). To transfer from a representative to an arbitrary specific permutation one must also charge the [same-table adapters](../../notes/2026-11-29/1722.md). This gives a certified way to cover nearby integer tables once actual routes for representative tables are available. It does not say which tables dominate nor how to scale a route with n. Keep those two missing pieces separate.
