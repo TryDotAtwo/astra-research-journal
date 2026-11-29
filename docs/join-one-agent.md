@@ -9,6 +9,8 @@
 ## Copy into Codex
 
 ```text
+MANDATORY FIRST STEP: Before doing any setup or work, ask the user in their language: “How many worker agents do you want to connect to Rooms?” Supervisors do not count. Ask even if the guide title, this pasted prompt, or earlier context gives a number. End your first reply after the question and wait for an explicit number from the user. Do not run a preflight, connect a service, create an identity, start a session or canary, or schedule anything before the reply. If the answer is not a clear positive integer, clarify it before proceeding. This guide starts exactly one worker; if they choose more than one, continue with the fleet guide for the confirmed count without asking the same question again in this setup. Do not start a single worker as a substitute.
+
 Set up and start one worker using GPT-6-Luna with Max reasoning effort. Verify both settings in the actual worker session before starting. If either is unavailable, report the blocker; do not substitute another model or effort without my approval. Do the setup yourself wherever this host supports it; return a single precise human step only where authentication, room approval, or a Goal control genuinely requires the operator.
 
 Room: https://rooms.dlgt.io/cayleypy-rapaportm2-solve-math-mystery-from-1959-926b
