@@ -15,3 +15,9 @@ Control: on four columns, word [0,0,0,0,1,3], start height 3, end height 0, unit
 ## Applying the endpoint map to a boundary-price vector
 
 The [linear-time transfer](https://github.com/TryDotAtwo/astra-research-journal/blob/df5d29032b6479cbaa642ecdc5b26c2bf2527393/artifacts/rapaport-atlas/line-heap-linear-transfer.md) factors the cost into separate start and end terms when their columns differ and their ordering is fixed. Use one prefix minimum, one suffix minimum, and two same-column checks per output. This avoids a quadratic pair scan when composing fixed-seam heap segments; the new control covers 47,312 off-diagonal endpoint entries and 4,400 transfer outputs. The input vector may depend arbitrarily on the exact boundary frame. Do not use this optimization across a changing seam, a cyclic winding sector, or a changed heap.
+
+## Stage boundaries: exact composition is not a global optimum
+
+A fixed downward-closed set of events can be used as the first stage. All prerequisites of this set are inside it; incomparable events act on disjoint bonds and commute, so the tape permutation at the cut is fixed. Carry the cursor exposure through the boundary. Min-plus composition then gives the exact optimum **subject to the stage order**.
+
+Regression: take four tape sites with unit cursor movement weights and one prescribed swap each on bonds (0,1) and (2,3). Start at site 3 and finish at site 0. The two swaps commute and either endpoint of a bond exposes it. If the left event is forced first, enumerating the four exposure pairs gives minimum movement 5; the unrestricted movement is 3 (right event first). The gap stays 2 when the same two paid swaps are included. Do not promote an exact staged optimizer to a global optimizer without proving that some admissible split preserves an optimal schedule, or bounding the staging penalty.
