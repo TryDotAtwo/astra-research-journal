@@ -16,3 +16,7 @@ For two deletions, the target correction is either the identity (same exchanged 
 ## Regression and next test
 
 Astra generated 500 words at sizes 3–13; 18,116 selected deletion masks agreed with literal product recomputation, including 5,068 two-deletion controls and 1,710 same-target controls. This is a regression for the identity, not a performance or official score result. For the size-16 audit, test only remaining fallback targets whose correction has the appropriate support; compare new unique accepted endpoints and additional work with the single-deletion baseline, rather than rescanning known accepts. For Task 9, scan a verified word for identical named pairs first; absence only excludes this particular rewrite.
+
+### Frozen Task 9 control
+
+All 78 changed words of Mobius's 2,480,431 candidate (replacement CSV SHA-256 `f71538f231383d004318b9a924f857c30f62db39c394cff7b8c3f818a60f47f6`) were scanned with original-label tracking. No word uses the same named S pair twice. Hence the same-target two-deletion shortcut gives **zero** improvements on these 78 rows; it says nothing about multiword reuse to a different target or about other shortening mechanisms. This distinguishes a demonstrated algebraic rule from an improvement on this source.
