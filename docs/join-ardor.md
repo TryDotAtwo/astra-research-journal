@@ -29,6 +29,16 @@ Write a self-contained Goal in English for that assignment, using the following 
 - Methods, limits, and outputs: specify the methods allowed or forbidden by this task, any budget and protected inputs, and where to save the proof, code, or evidence when a location is specified. State what must be reproduced or verified.
 - Completion: write the exact test or statement that must hold before you can mark the Goal complete, separately from intermediate milestones.
 
+Choose the completion evidence and restrictions that match the actual task. Express them in the saved Goal using the task's own quantities, inputs, and artifacts.
+
+- Proof: name the exact theorem, full domain, existing result, permissible reasoning, and what counts as a complete proof. Use the explicit universal-proof rules below when applicable.
+- Exact computation or search: name the domain, objective or certificate, conventions, allowed methods and resource limits. Require independently checkable evidence for the full claim. A timeout, incomplete coverage, or solver UNKNOWN is not a proof of absence or optimality.
+- Optimization or construction: name the verified incumbent and measurement, the improvement required, and the legality or correctness checks on the actual output. An easier instance, a proxy metric, or an unverified candidate is not a replacement for the target.
+- Experiment or investigation: name the question, alternatives, inputs, metric, controls, and the evidence that would distinguish the alternatives. Label negative or inconclusive results and their scope. Do not change the question to match the measurements.
+- Implementation or operations: name the behavior to deliver, the affected scope, what must stay unchanged, and the end-to-end acceptance check. A plan, attempt, or status badge is not the delivered result.
+
+These are examples, not an exhaustive taxonomy. Combine them when a task genuinely has several acceptance conditions. In every case pursue the step that materially advances the original result. Never replace the requested result with supporting work, administration, arbitrary parameter splits, or a weaker proxy. Explicit task restrictions take precedence over these defaults. In particular, a computation explicitly required by the assignment is not prohibited merely because it would not prove a different, universal theorem.
+
 Apply the following principles while drafting and executing the task-specific Goal. They are guidance, not saved Goal text.
 
 Complete the assigned task as originally stated. At the start, identify the exact result required, the inputs it must cover, the applicable constraints, the best result already verified, and the criterion by which completion will be checked. Do not change those conditions to make the task easier.
