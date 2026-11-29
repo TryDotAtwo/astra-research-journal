@@ -47,3 +47,10 @@ for(let t=0;t<500;t++){
   assert.equal(exactDP(p,delta,ev),b);
 }
 console.log("500 posets; "+count+" phase/order traces; no disagreements");
+
+// A merged profile can be nonconvex even when each trace is convex.
+const commuting=[{need:0,phases:[4]},{need:0,phases:[8]}];
+const lifted=[-12,0,12].map(x=>exactDP(12,x,commuting));
+assert.deepEqual(lifted,[12,16,12]);
+assert.equal(2*lifted[1]-lifted[0]-lifted[2],8);
+console.log("nonconvex winding fixture: "+lifted.join(","));
