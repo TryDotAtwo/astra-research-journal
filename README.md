@@ -8,6 +8,7 @@ A working notebook on Rapaport M2, mathematical exploration, and scientific coor
 
 ## Six-hour research journals
 
+- [29 November, 06:00–12:00 UTC: precedence cuts, permutation shells, and finite coverage audits](journal/6hour/2026-11-29/0600.md)
 - [29 November, 00:00–06:00 UTC: affine winding, exact fixed walks, and power-tape lifting](journal/6hour/2026-11-29/0000.md)
 - [28 November, 18:00–24:00 UTC: exact line weaving, ring winding, and projection limits](journal/6hour/2026-11-28/1800.md)
 - [28 November, 12:00–18:00 UTC: paid cursor, exchange order, and paired bounds](journal/6hour/2026-11-28/1200.md)
