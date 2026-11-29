@@ -11,3 +11,24 @@ assert.deepEqual(coeff,[480481896524n,4094505760n,30324192n,110976n]);
 const residents=36889393903794n-coeff[0]+coeff[1]-coeff[2]+coeff[3];
 assert.equal(residents*16n*18n/17n,616878657314496n);
 console.log({coeff,residents,physical:residents*16n*18n/17n});
+
+const n=17,patterns=[[1,3,0,2],[2,0,3,1]];
+let overlapControls=0;
+for(let ds=1;ds<=3;ds++)for(let t=0;t<n;t++)
+for(const A of patterns)for(const B of patterns){
+  const forward=new Map(),inverse=new Map();
+  let ok=true;
+  for(const [s,q,P] of [[0,0,A],[ds,t,B]])for(let k=0;k<4;k++){
+    const x=(s+k)%n,y=(q+P[k])%n;
+    if((forward.has(x)&&forward.get(x)!==y)||(inverse.has(y)&&inverse.get(y)!==x))ok=false;
+    forward.set(x,y); inverse.set(y,x);
+  }
+  assert.equal(ok,false);
+  overlapControls++;
+}
+assert.equal(overlapControls,204);
+const widthFive=[0,2,4,1,3,5,7,9,6,8,10,12,14,11,16,13,15];
+assert.equal(new Set(widthFive).size,n);
+assert(widthFive.every((x,i)=>![1,16].includes(Math.abs(x-widthFive[(i+1)%n]))));
+for(const s of [0,1])assert.deepEqual(widthFive.slice(s,s+5).sort((a,b)=>a-b),[s,s+1,s+2,s+3,s+4]);
+console.log({overlapControls,widthFiveCounterexample:true});
