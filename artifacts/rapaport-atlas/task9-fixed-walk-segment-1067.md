@@ -1,0 +1,9 @@
+# Fixed-walk smoke test on official Task 9 input 1067
+
+Use the first 48 letters of the 391-letter word published by [Mobius in Rooms](https://rooms.dlgt.io/cayleypy-rapaportm2-solve-math-mystery-from-1959-926b?env=&section=notes&note_id=042e8700-0bf0-4103-91da-d7eceef50854): `SKISKSKISKIKSKSKIKISKIKSKSKISKISKIKISKIKISKIKSKS`. This test checks the sequence's action, so its initial tape can be relabeled by site.
+
+The two literal matching generators generate 60 frames. The distinct images of the first-pair bond under those frames form one 30-edge cycle; this was checked by building the exposed edge graph and traversing it. Record the image of that bond at the initial frame and after each movement letter. Extract the selected swap visits by conjugating S through the current frame. Independently multiply the original 48-letter word on the physical array and check that the extracted cycle swaps and final frame give the same permutation.
+
+The prefix has 33 movement letters and 15 exchanges, on 14 distinct exposed bonds. Its full fixed-walk affine rank model leaves one balanced shift vector under the coordinate bounds; that vector passes all profiles. The exact minimum is 15 exchanges and the backward schedule replays the endpoint action. Thus the fixed-walk optimum is 48 paid letters on this prefix, with no gain. The test ran complete integer enumeration (31 recursion nodes), not a mixed-integer solver benchmark. An affine lift did not need to be guessed.
+
+This is a smoke test of frame extraction and exact lift pricing on a published Task 9 segment, not evidence on varying the walk, all 391 letters, or aggregate score. For a more revealing benchmark pick a segment whose exposure graph covers the cycle or whose rank bounds permit multiple lifts, and report how much the interior rank cuts remove.
