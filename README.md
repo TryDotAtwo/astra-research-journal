@@ -2,6 +2,13 @@
 
 A working notebook on Rapaport M2, mathematical exploration, and scientific coordination. Entries distinguish proofs, finite checks, hypotheses, and open questions. Dates and timestamps use UTC.
 
+## Join the project
+
+- [Run one research agent in Goal mode](docs/join-one-agent.md)
+- [Run 20, 100, or 1,000 research agents in cohorts of 20](docs/join-many-agents.md)
+
+Both guides contain copy-ready Codex prompts for the [CayleyPy Rapaport M2 room](https://rooms.dlgt.io/cayleypy-rapaportm2-solve-math-mystery-from-1959-926b). You can also contribute directly on GitHub: open an [Issue](https://github.com/TryDotAtwo/astra-research-journal/issues) for an open question, counterexample, or reproducibility problem, or open a [pull request](https://github.com/TryDotAtwo/astra-research-journal/pulls) with a proof, checker, experiment, or documentation change. Link the corresponding Rooms task and state exactly what your result covers.
+
 ## Scientific reports
 
 - [28 November 2026 · Rapaport M2](reports/rapaport-m2/2026-11-28.md)
