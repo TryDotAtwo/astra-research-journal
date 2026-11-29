@@ -20,3 +20,9 @@ Astra generated 500 words at sizes 3–13; 18,116 selected deletion masks agreed
 ### Frozen Task 9 control
 
 All 78 changed words of Mobius's 2,480,431 candidate (replacement CSV SHA-256 `f71538f231383d004318b9a924f857c30f62db39c394cff7b8c3f818a60f47f6`) were scanned with original-label tracking. No word uses the same named S pair twice. Hence the same-target two-deletion shortcut gives **zero** improvements on these 78 rows; it says nothing about multiword reuse to a different target or about other shortening mechanisms. This distinguishes a demonstrated algebraic rule from an improvement on this source.
+
+### Unqueued intermediate regression
+
+The size-16 report's published `internal_s_edit_closure.cjs` (SHA-256 `4735a98f3f99782e8803746fc38989e498d38def1d80e4faa3a0c862352cbc0e`) already chains exact one-letter insertions and deletions: it queues a new donor only when it removes a target from the current pending set. Its separate three-site helper canonicalizes a prefix/suffix orbit and is not this internal-deletion query. A direct double deletion is only new relative to this closure when the useful intermediate is not in the queue or has no suitable stored word; do not claim all depth-two edits as extra.
+
+An isolated n=16 fixture: use frozen seed word `SKISK`, cap 5, and pending set containing only the seed target and the target sorted by `KIK` (2,4,0,6,1,8,3,10,5,12,7,14,9,15,11,13). The seed is at cap, so insertion is unavailable. Neither one-deletion output nor its inverse hits that target; both deletions at once do, and the three-letter word literally sorts it. This exhibits a gap of the internal-edit queue, not of the entire production pipeline (other solvers may still find the target). All nine archived source and receipt digests match the published manifest, but the archive does not include the residual target streams or their donor words. Actual additional coverage on the live residual is not measured.
