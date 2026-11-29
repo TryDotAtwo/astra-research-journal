@@ -22,3 +22,22 @@ assert.deepEqual([a.old,a.full,a.exact],[3,5,5]);
 assert.deepEqual([b.old,b.full,b.exact],[7,9,11]);
 assert.deepEqual(b.vectors,[{f:[1,1,1,1,1,1,1,0],x:[0,0,0,0,0,0,0,1]}]);
 console.log({a,b});
+
+const cuts=[1,5,7], f=[1,1,0], x=[0,0,1], p=b.P, traces=[];
+const exposure=b.bonds.map(j=>[2*j,2*j+1].map(h=>cuts.findIndex(c=>h<=c)));
+function go(v,F,B,A){
+ if(v===2 && F.every((q,k)=>q-B[k]===f[k])){
+   let m=0;
+   for(const r of A)for(let j=0;j<4;j++)
+     if(exposure[j].includes(r)&&(p[j]&m)===p[j])m|=1<<j;
+   traces.push([A.join(""),m]);
+ }
+ for(let j=0;j<3;j++){
+   const k=(j+1)%3;
+   if(v===j&&F[j]<f[j]+x[j]){F[j]++;go(k,F,B,[...A,k]);F[j]--}
+   if(v===k&&B[j]<x[j]){B[j]++;go(j,F,B,[...A,j]);B[j]--}
+ }
+}
+go(0,[0,0,0],[0,0,0],[0]);
+assert.deepEqual(traces,[["012",3],["01202",7],["02012",11]]);
+console.log("terminal triangle traces",traces);
