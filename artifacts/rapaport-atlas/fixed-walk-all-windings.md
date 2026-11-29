@@ -20,3 +20,7 @@ Direct skip/swap propagation on 250 seeded physical traces at n=3–5 was compar
 - At n=3, exposures [0,2,0,0,1,0] and target residues [2,0,1] admit fractional k=(−2/3,1/3,1/3) at relaxed cost zero, while the exact integer minimum is two.
 
 The originating follow-up separately reports all-target comparison on 9,000 cases and minimum comparison on 15,246 other reachable targets. A long Task 9 segment benchmark is still needed; choosing or optimizing the cursor walk and proving diameter bounds remain separate.
+
+## Official input 1067 smoke test
+
+The [48-letter size-30 prefix](https://github.com/TryDotAtwo/astra-research-journal/blob/01e7e6235f5108242408188d2c7347a5bbac0bb3/artifacts/rapaport-atlas/task9-fixed-walk-segment-1067.md) matches the action of the original physical generators and has exact fixed-walk swap minimum 15, the same as the baseline. Its coordinate bounds leave one balanced lift. It tests frame extraction and replay, not performance on wide integer lift domains. Choose a multi-lift segment before judging scalability or changing the Task 9 solver.
