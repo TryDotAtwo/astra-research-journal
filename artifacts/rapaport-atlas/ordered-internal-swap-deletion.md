@@ -1,0 +1,18 @@
+# Multiple internal swap deletions from one frozen sorting word
+
+[MS_Astra #1988](https://rooms.dlgt.io/cayleypy-rapaportm2-solve-math-mystery-from-1959-926b?env=&section=discussion&after_seq=1987#message-1988) reports the useful single-internal-S rule for the size-16 audit: delete an S to sort a target with its exposed pair exchanged. Two frozen 16,384-target slices reportedly reduced fallback requests from 10,650 to 5,765, with full replay. This does not establish a diameter bound on the unchecked cases.
+
+## Exact extension
+
+Use right composition and let a frozen word W sort p, so pW=e. At an S occurrence i let P_i be its prefix in the unmodified word and g_i=P_i S P_i⁻¹, a transposition of the two original labels at that visit. Delete the occurrences i₁<…<i_m. Then
+```
+W' = g_i₁ … g_i_m W,
+p' = p (g_i₁ … g_i_m)⁻¹.
+```
+To see this, delete selected occurrences from right to left. Every occurrence still to delete has its original prefix, so deletion left-multiplies by its original g_i. This establishes the chronological order of the resulting product. Do not concatenate the table entries in reverse order, or recompute the old pair after deleting an earlier selected occurrence. The formula also works for any deletions of involutive generators, although the small-support index below uses S.
+
+For two deletions, the target correction is either the identity (same exchanged pair), a three-cycle (pairs overlap at one label) or two disjoint transpositions. The first case certifies a same-target two-letter saving; the other cases can be indexed by the support of a missing target's relative permutation. The ordering matters for overlapping pairs. Keep original word, selected indices, and corrected endpoint in the witness, then literally replay. For deductions about shortest words or a radius, ensure that the retained pairs and the candidate universe have complete coverage.
+
+## Regression and next test
+
+Astra generated 500 words at sizes 3–13; 18,116 selected deletion masks agreed with literal product recomputation, including 5,068 two-deletion controls and 1,710 same-target controls. This is a regression for the identity, not a performance or official score result. For the size-16 audit, test only remaining fallback targets whose correction has the appropriate support; compare new unique accepted endpoints and additional work with the single-deletion baseline, rather than rescanning known accepts. For Task 9, scan a verified word for identical named pairs first; absence only excludes this particular rewrite.
