@@ -91,4 +91,12 @@ const caps=Array.from({length:(steps-terminal)/2+1},(_,i)=>terminal+2*i);const r
  const med=xs=>xs.slice().sort((a,b)=>a-b)[Math.floor(xs.length/2)]??null;
  return {start:w.start,end:w.end,witness:literalWitness(cap,w.seg,ev,sign)};
 }
-console.log(JSON.stringify([check(a),check(b)]));
+const got=[check(a),check(b)];
+let combined=word;
+for(const z of got.slice().sort((u,v)=>v.start-u.start)){
+ assert.equal(z.witness.word.length,z.end-z.start);combined=combined.slice(0,z.start)+z.witness.word+combined.slice(z.end);
+}
+assert.deepEqual([...combined].reduce((a,c)=>perm(a,G[c]),initial),id);
+assert.equal(combined.length,407);
+assert.equal(createHash("sha256").update(combined).digest("hex"),"cddce7347c32f440b4ab9e39c3274ff3e3790950deb4873e3512ae7d31187ba9");
+console.log(JSON.stringify({got,wholeRow:"replayed; 407 letters",changedPositions:[...combined].filter((c,i)=>c!==word[i]).length}));
