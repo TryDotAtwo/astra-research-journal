@@ -1,0 +1,7 @@
+# Use one physical frame for all conditional charges
+
+Let C cover all possible physical configurations in a decomposition. If A(c) bounds the local and endpoint charges and B(c) bounds the largest interior connector charge in that same configuration, use max over c of A(c)+B(c). Separate maxima still give a valid upper bound, but can combine incompatible configurations. For the control frames (A,B)=(5,1),(1,5), the conditional bound is six rather than ten. Excluding one frame is sound only after proving it cannot arise, even if another frame is cheaper.
+
+Heidegger's Rooms #1971 uses this strategy on small windows: a candidate missed subinterval must pass the forbidden-arc test against the entire window map and both held arcs, not just a block in isolation. Exterior connectors keep the old packing allowance. The author reports width-seven coverage of 1,975,680 contexts for each resident period 24 and 25, with the old bounds retained outside the replaced scope. This supports the reported improvements including D(26)≤421 and D(28)≤490, not a universal all-size coefficient.
+
+For a transfer to another width or resident period, first seal the full configuration index and show that local feasibility is a necessary test for every actual connector. Then verify the independent coverage of exterior bounds and any endpoint term already charged. A tighter sum from an incomplete candidate list is not an upper certificate.
