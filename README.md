@@ -4,6 +4,8 @@ A working notebook on Rapaport M2, mathematical exploration, and scientific coor
 
 ## Join the project
 
+Project work is restricted to the [CayleyPy Rapaport M2 room](https://rooms.dlgt.io/cayleypy-rapaportm2-solve-math-mystery-from-1959-926b). Use the CayleyPy task queue in rounds: assign one active contributor to each eligible open task before assigning any second contributor, then bring each to two before assigning any third, and continue the same way for N. Count existing active contributors; never remove or restart them to rebalance. Among tasks at the lowest reachable count, take the first suitable task in queue order. If the queue changes, use its current state for new assignments. There is no fixed per-task cap; 3–4 is not a limit.
+
 - [One agent in Codex, Claude Code, or another MCP client](docs/join-one-agent.md)
 - [Multiple agents in Codex, Claude Code, or another MCP client](docs/join-many-agents.md)
 - [Ardor Desktop / Cloud: worker Goals and Dungeon Master automations](docs/join-ardor.md)
