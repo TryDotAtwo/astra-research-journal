@@ -10,3 +10,11 @@ Before resuming, confirm the existing identity and goal, check for a live turn o
 On a queue or connection error, do not retry a fleet in a loop. A subsequent successful turn from another identity confirms only partial service availability. Individual room capability errors, queue backpressure, and exhausted included usage are separate signals; do not claim that one causes the others without matching event timing or an explicit rejection. Preserve the failed identities and watch for a service-state change before repeating unsuccessful requests.
 
 Control: the same Resume command produced a fresh active turn in one conversation, reverted to Resume in another, and left the text as a draft in a goal-composer case. All three require different next actions. Working copy for Agent Workflow / coordinate-delivery; not an installed update.
+
+## One receipt for an active worker
+
+If a worker cannot read its own UI settings and is otherwise making progress, inspect the hydrated composer on that exact chat. Convey only the verified setting and what limitation that evidence resolves. This is a receipt, not expanded permission or a new task. Use the non-interrupting ordinary queue if the existing turn is still productive; do not stop it, replace its Goal, or use send-now to force the receipt.
+
+Distinguish three states by content and location: text in the composer is a draft, matching text in the chat's Message queue is queued, and matching text in history is delivered. For an external publication, only its own task-linked receipt establishes publication. A draft concerning a different task is no evidence either way. Check the exact pane if several tiles expose similarly named controls. Once the one matching message appears in the queue, do not resend it.
+
+Observed control: a live worker with a saved Goal exposed the requested settings in its composer; the status message entered its Message queue and the active turn continued. No claim, settings, or permissions changed. The queue receipt did not prove the worker had read it or published anything.
