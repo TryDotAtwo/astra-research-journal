@@ -14,3 +14,5 @@ Consecutive repetitions of an optional bond can be collapsed for budgeted feasib
 | 30 | 105 | 1 | 104 | 0 |
 
 First pass: 350 ms solver cap per tape. Unknown is not a negative result. It warrants a staged longer test or tighter constraints, not an optimality claim. No Kaggle upload or score change. General diameter remains open.
+
+**Follow-up at n=20.** Rechecked the same 10 remaining tapes with an 8 s cap each. All 10 returned unsatisfiable, with no unknowns and no shorter witness. Together with the earlier projection exclusions, this closes the tested n=20 strictly-shorter-motion class at 80 short excursion sites under unchanged outer head walk and exit. It does not establish whole-route optimality or exclude improvements at the same movement cost. The n=30 unknowns remain open.
