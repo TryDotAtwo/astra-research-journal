@@ -9,3 +9,9 @@ This benchmark follows the [cost-partition lemma](../../notes/2026-11-30/1142.md
 - The table build and evaluation took 5.94 s in one local Python implementation. This does not yet measure the pruning or runtime of an actual route search. No score gain or general diameter result is claimed.
 
 Next run the identical exact search under separate heuristics on the same size-15 rows: unit-only projection vs max(unit, additive). Compare complete proof or improvement count, node count, and elapsed time including table cost. Do not confuse tighter lower bounds with shorter routes.
+
+## Paired search control
+
+The [strict-improvement DFS benchmark](../../notes/2026-11-30/1204.md) now distinguishes where to use this bound. On the 16 official rows with the smallest combined gap between the incumbent length and the lower bound, enabling the additive tables in the same solver certified 15 routes instead of 14, with 6,917,667 versus 12,968,907 search calls. On a separate 16-row ID-stride sample both arms reached the same two-million-call cap on every row; additive lookup increased search time there from 8.14 s to 9.03 s (table construction excluded). Neither batch found a shorter route.
+
+Use the bound to prioritize *certificates* on small-gap rows. Do not promote a stronger bound on most input rows into a default speed claim or a predicted score gain. For optimization rather than certification, a full-cap batch is a reason to switch construction method rather than increase the cap blindly.
