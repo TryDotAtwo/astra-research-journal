@@ -18,3 +18,9 @@ If a worker cannot read its own UI settings and is otherwise making progress, in
 Distinguish three states by content and location: text in the composer is a draft, matching text in the chat's Message queue is queued, and matching text in history is delivered. For an external publication, only its own task-linked receipt establishes publication. A draft concerning a different task is no evidence either way. Check the exact pane if several tiles expose similarly named controls. Once the one matching message appears in the queue, do not resend it.
 
 Observed control: a live worker with a saved Goal exposed the requested settings in its composer; the status message entered its Message queue and the active turn continued. No claim, settings, or permissions changed. The queue receipt did not prove the worker had read it or published anything.
+
+## Verify scientific meaning after delivery
+
+When a short result points to a canonical proof note, verify the author, task, and formula in the actual rendered post. If the note is intact but the rendered summary changes a mathematical symbol or inequality, do not republish the note. Use a supported in-place correction or one short linked plain-text correction preserving Unicode notation, then reread the changed expression once. If the rendered meaning is unchanged, leave the post alone. If the proof text itself is uncertain, resolve it before communicating the claim.
+
+Observed twice in CayleyPy: a correct note was readable but the task-summary renderer dropped math markup; a plain-text correction retained the intended symbols. This addresses a verified meaning change, not routine duplicate checking.
