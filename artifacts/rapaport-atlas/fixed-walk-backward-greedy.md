@@ -1,0 +1,23 @@
+# Fixed line walk: exact exchange existence by a backward scan
+
+**Input.** An ordered line of n distinct labels, the target rank array p, and a fixed visited bond list b₀,…,bₕ₋₁. A visit to b allows an optional exchange of sites b,b+1. The movement route and costs are already fixed. Rank the initial labels in their initial order so the initial array is the identity.
+
+**Algorithm.** Scan visits backward. If the current target has a descent at the visited bond, swap its two entries and record that visit. Otherwise skip. At the end accept iff the target has become the identity. Execute recorded exchanges in forward order. This takes O(n+H) time with O(n) working memory plus the witness output. On success the number of recorded exchanges is the inversion count, which is the minimum possible; a swap cap can therefore be checked on the output.
+
+**Why it works.** First, from any feasible exchange subword one can remove both crossings of any pair of named labels that crosses twice, keeping the endpoints: between the two removed crossings the same swaps occur at the same positions with just those names interchanged. Repeat. If no pair crosses twice, exactly the inverted pairs at the endpoint have crossed, so the remaining word is reduced. It is still a subword of the visit list.
+
+At the last visit s, consider reachability by a reduced subword. If the target has an ascent at s, no reduced word for it can end with s, so skipping is necessary. If it has a descent, a reduced subword using the last visit immediately gives a prefix subword for target·s. If a reduced subword does not use the last visit, look at the two labels ending at the adjacent descending positions: they crossed exactly once. Delete that crossing from the subword; the same subsequent index swaps now carry those two labels interchanged and leave every other final entry unchanged. This gives a reduced prefix subword for target·s. Conversely append s to a prefix witness for target·s. The two cases prove the backward recurrence by induction on the visit list. No search over intermediate permutations is needed.
+
+```text
+chosen = []
+for j from H−1 down to 0:
+    i = bond[j]
+    if p[i] > p[i+1]:
+        swap p[i], p[i+1]
+        append j to chosen
+return failure if p is not identity else reverse(chosen)
+```
+
+**Controls.** Compared with literal enumeration of all swap subwords on 3,000 seeded schedules on 2–6 sites of at most 12 visits, including positive and arbitrary targets; all decisions and positive replays agreed. Seed 843719; unsigned LCG multiplier 1664525, increment 1013904223, random draw (state >>> 8) mod bound. The [32 near-tight walks of the real row-1067 prefix](../../notes/2026-11-30/0428.md) are all rejected. The [original 33-movement walk](task9-fixed-walk-segment-1067.md) accepts with 15 exchanges, at zero-based visits `0,2,3,5,8,9,13,16,17,19,21,25,29,32,33`. The exact physical prefix distance remains 48.
+
+**Scope.** An exposure interval that is a proper path in the physical cycle can be cut and relabeled into this model, but a schedule using the whole cycle cannot simply be processed with the same line descent criterion. The result is not yet an all-walk optimizer, a quotient solution, or a new score.
