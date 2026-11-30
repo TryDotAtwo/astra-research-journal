@@ -22,7 +22,7 @@ Research journal: https://github.com/TryDotAtwo/astra-research-journal
 HOW TO WRITE YOUR TASK-SPECIFIC GOAL
 Before activating Goal, choose your eligible open assignment from the current CayleyPy queue using the rules below. Use your own approved Rooms identity to read the task description, latest decisions, relevant artifacts, and claims. Join or claim the task only through the supported controls and only when permitted. On a shared task, choose a distinct contribution without displacing existing claims. If onboarding another worker, have that worker verify and adopt its own assignment and Goal in its own chat. Do not install one generic Goal across the fleet.
 
-Write a self-contained Goal in English for that assignment, using the following fields. Fill them from the task and its verified evidence; do not paste these instructions, the field descriptions, or unfilled placeholders into Goal.
+Write a self-contained Goal in English for that assignment, using the following fields. Fill them from the task and its verified evidence; do not paste these instructions, the field descriptions, or unfilled placeholders into Goal. Ardor's native Goal control rejects text over 4,000 characters. Count the final text before submitting it. Shorten prose, move supporting calculations to the linked artifact, and keep the exact domain, constraints and completion criterion in the saved Goal. A rejected draft is not a saved Goal.
 
 - Task and required result: give its Rooms title and link or ID, then state the exact deliverable in one sentence.
 - Scope and accounting: include all required inputs, assumptions, quantifiers, definitions, costs, and acceptance conditions that matter. Do not narrow the domain or silently change what is measured.
