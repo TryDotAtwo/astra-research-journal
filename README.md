@@ -22,6 +22,7 @@ The guides contain copy-ready prompts for the [CayleyPy Rapaport M2 room](https:
 
 ## Six-hour research journals
 
+- [29 November, 18:00–24:00 UTC: exact traffic, event jumps, and the movement-only bound](journal/6hour/2026-11-29/1800.md)
 - [29 November, 06:00–12:00 UTC: precedence cuts, permutation shells, and finite coverage audits](journal/6hour/2026-11-29/0600.md)
 - [29 November, 00:00–06:00 UTC: affine winding, exact fixed walks, and power-tape lifting](journal/6hour/2026-11-29/0000.md)
 - [28 November, 18:00–24:00 UTC: exact line weaving, ring winding, and projection limits](journal/6hour/2026-11-28/1800.md)
