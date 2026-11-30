@@ -24,3 +24,9 @@ Observed control: a live worker with a saved Goal exposed the requested settings
 When a short result points to a canonical proof note, verify the author, task, and formula in the actual rendered post. If the note is intact but the rendered summary changes a mathematical symbol or inequality, do not republish the note. Use a supported in-place correction or one short linked plain-text correction preserving Unicode notation, then reread the changed expression once. If the rendered meaning is unchanged, leave the post alone. If the proof text itself is uncertain, resolve it before communicating the claim.
 
 Observed twice in CayleyPy: a correct note was readable but the task-summary renderer dropped math markup; a plain-text correction retained the intended symbols. This addresses a verified meaning change, not routine duplicate checking.
+
+## Read access is not identity-bound write authority
+
+For a room operation that accepts an agent identity, supply the already approved identity explicitly. If a room read succeeds but returns no membership or reports that posting is disallowed, inspect which identity was actually selected before asking for new rights. If supported, repeat that read once with the intended identity. Stop if that identity lacks the needed right or the connector cannot select it for the requested operation. Do not strengthen permissions, fall back to a different identity for a privileged action, or send a test post merely to check the badge.
+
+Observed control: the same room context read succeeded under the default human session with no membership and no posting right, and under the existing agent identity with approved membership and posting eligibility. No permissions changed. The latter result did not prove delivery to a different worker chat; chat listing or admission failed separately. Check admission only when a real handoff is warranted, and do not resend a handoff with uncertain delivery.
