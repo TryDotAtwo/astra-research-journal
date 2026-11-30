@@ -14,3 +14,5 @@ There are at most two minimum-length geometric candidates; each has at most thre
 ## Strict replacement budget: preserve both endpoint invariants
 
 If a patch must preserve both its literal endpoint permutation and its signed head phase modulo 2n, its length parity cannot change. The phase fixes movement parity and the cursor-frame action; the literal permutation and frame action fix S parity. Start a strict search at incumbent length minus two **only** in that fixed-frame class. For literal-equivalent patches with a different internal frame on exit, do not discard odd savings on this argument. Count each S once and replay any replacement through the original suffix. See the [parity proof and 48,769 literal checks](../../notes/2026-11-30/1312.md).
+
+For literal-equivalent replacements that change the phase, use the separate [reachable-bond screen](changed-frame-bond-screen.md). Do not apply the fixed-frame parity rule across those phases.
