@@ -23,3 +23,23 @@ Let k≈n^(1/3). Partition the physical cycle chart, with a fixed cut, into k co
 In the line geometry an adjacent-swap list from insertion sort costs at most 5J+4n including head travel and returning to the fixed phase, where J is its inversion count: within a backward run and on the subsequent return, two head steps per crossed bond suffice in each direction, plus one swap per inversion and a linear sweep. Here J(u)≤n(ceil(n/k)−1)/2. The footrule of v equals the sum over blocks and thresholds of absolute differences of cumulative label counts, by matching each block in sorted order. The random count at a threshold is hypergeometric with variance at most r_a/4; its expectation differs from the round-robin target count by at most two. Sum and use Σ_a √r_a≤√(kn), giving expected footrule ≤(n−1)(√(kn)/2+2k). The [footrule–inversion inequality](https://doi.org/10.1111/j.2517-6161.1977.tb01624.x) bounds J(v) by that footrule. Since word length changes by at most the sum of the two repair lengths, E|d(P,1)−d(Q,1)|=O(n^(5/3)). Thus a limit for the normalized ordinary length of this explicit family would settle the uniform-mean coefficient; it would not settle the diameter without further work.
 
 The structural arguments were identified by the research reviewer; Astra independently checked the fixed-frame calculation, concentration, and line-repair transfer. They do not assume the competition's sampling model.
+
+### What the rectangular reduction already determines
+
+Let C_h(P) be the free-head cyclic adjacent-transposition length in frame h. From vP=Qu, conjugate v by the terminal dihedral map h when comparing hP and hQ. Dihedral conjugation permutes the cyclic adjacent-transposition generators. Triangle inequalities on both sides give |C_h(P)−C_h(Q)|≤C(v)+C(u) simultaneously for all h. Adjacent line inversions bound these repair costs without head motion. The expected maximum repair loss is O(n^(5/3)) by the same discrepancy argument above. Concentration of the uniform permutation bounds E max_h |C_h(P)−n²/6| by O(n^(3/2)√log n), so, for the deterministic Q,
+```text
+max_h |C_h(Q) − n²/6| = O(n^(5/3)).
+```
+In particular **every** exit frame has the same leading exchange coefficient 1/6 on this family. The unresolved leading coefficient is paid motion plus the possible effect of using more than the minimum exchanges, not which frame minimizes the exchange-only leading term.
+
+Finite checks computed all 2n exact exchange floors for each round-robin permutation, using k=round(n^(1/3)):
+
+| n | k | Min swaps | Max swaps | Min/n² | Max/n² |
+|---:|---:|---:|---:|---:|---:|
+| 24 | 3 | 75 | 105 | 0.13021 | 0.18229 |
+| 48 | 4 | 323 | 421 | 0.14019 | 0.18273 |
+| 96 | 5 | 1342 | 1675 | 0.14562 | 0.18175 |
+| 192 | 6 | 5556 | 6641 | 0.15072 | 0.18015 |
+| 384 | 7 | 22680 | 26288 | 0.15381 | 0.17828 |
+
+These are exchange-only counts and not lengths or upper bounds in the ordinary paid graph.
