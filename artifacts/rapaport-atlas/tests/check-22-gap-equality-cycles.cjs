@@ -37,9 +37,11 @@ function walk(h,k,budget){
 }
 walk(1,gaps,cap);return {size,gaps,cap,visited,count,ext};
 }
-const result=test(61,22,37);
-assert.deepEqual(result.ext,[[1394688,817152,0],[1394688,278528,81920,0]]);
-console.log(result);const forbidden=["000","001","100","0101","1010","0020","0200","0110","020","0111","1110"];
+for(let n=15;n<=21;n++){
+ const result=test(n,22,37);
+ assert.deepEqual(result.ext,[[1394688,817152,0],[1394688,278528,81920,0]]);
+ console.log(result);
+}const forbidden=["000","001","100","0101","1010","0020","0200","0110","020","0111","1110"];
 const suffixes=[""];
 for(const s of suffixes) for(const d of [0,1,2,3]) {
   const x=s+d;
