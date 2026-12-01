@@ -1,6 +1,6 @@
 # Rapaport M2 · empirical diameter and Kaggle optimum forecast
 
-Snapshot: 2026-12-01 UTC. **2,480,593 moves replayed; 2,345,706 modeled; strict interval 2,008,735–2,480,593.** These are three different statements. No new submission is implied.
+Snapshot: 2026-12-01 UTC. **2,480,593 moves replayed; 2,345,706 modeled; strict interval 2,011,607–2,480,593.** These are three different statements. No new submission is implied.
 
 ## Actual competition inputs
 
@@ -13,21 +13,21 @@ The [active Kaggle competition](https://www.kaggle.com/competitions/cayley-py-ra
 | 15 | 200 | 13,757 | 18,057 | 18,047 | 10 |
 | 16 | 200 | 15,235 | 20,932 | 20,749 | 183 |
 | 20 | 200 | 29,151 | 34,404 | 33,643 | 761 |
-| 25 | 200 | 42,943 | 55,256 | 54,095 | 1,161 |
-| 30 | 200 | 64,405 | 81,451 | 79,364 | 2,087 |
-| 35 | 200 | 89,840 | 112,039 | 109,450 | 2,589 |
-| 40 | 200 | 120,650 | 150,485 | 144,352 | 6,133 |
-| 45 | 200 | 154,705 | 191,962 | 184,071 | 7,891 |
-| 50 | 200 | 193,144 | 238,882 | 228,606 | 10,276 |
-| 75 | 200 | 451,156 | 555,407 | 523,533 | 31,874 |
-| 100 | 200 | 822,828 | 1,010,797 | 938,875 | 71,922 |
-| **All** | **2,401** | **2,008,735** | **2,480,593** | **2,345,706** | **134,887** |
+| 25 | 200 | 42,997 | 55,256 | 54,095 | 1,161 |
+| 30 | 200 | 64,502 | 81,451 | 79,364 | 2,087 |
+| 35 | 200 | 89,970 | 112,039 | 109,450 | 2,589 |
+| 40 | 200 | 120,821 | 150,485 | 144,352 | 6,133 |
+| 45 | 200 | 154,930 | 191,962 | 184,071 | 7,891 |
+| 50 | 200 | 193,423 | 238,882 | 228,606 | 10,276 |
+| 75 | 200 | 451,831 | 555,407 | 523,533 | 31,874 |
+| 100 | 200 | 824,069 | 1,010,797 | 938,875 | 71,922 |
+| **All** | **2,401** | **2,011,607** | **2,480,593** | **2,345,706** | **134,887** |
 
-The strict lower column takes the row-wise maximum of the earlier [paid swap-and-motion floor](exact-free-cursor-swap-floor.md), [literal endpoint access](../../notes/2026-12-01/1422.md), all previously verified individual certificates, and the new [22-gap signed-history bound and cyclic verification](../../notes/2026-12-01/1720.md). The last bound is available for n≥15 and certified swap floor at least 23; its internal cost is monotone in swaps. It raised 1,897 of the preceding row floors. A second [signed-history refinement](../../notes/2026-12-01/1726.md) then raised 1,206 by 2,603 further moves. The [latest cyclic certificate](../../notes/2026-12-01/1732.md#small-cycle-and-competition-verification-at-1738-utc) raises another 1,289 floors by 3,308, yielding the preceding explicit sum 2,003,647. The [38-mean refinement](../../notes/2026-12-01/1822.md) raises 1,389 more floors by 4,348, giving the current explicit sum 2,007,995. No bound exceeds its incumbent or point model and no new row closes. At n=15 the [certificate register](kaggle-optimality-register.md) documents 38 exact rows without publicly identified IDs. Add only the 38 smallest remaining gaps, totaling 740, without guessing their identities. At n=30 the explicit sum 64,405 already dominates the [historical whole-cohort bound 60,353](../../notes/2026-12-01/0502.md); take the maximum, not the sum. The exact input and submission files, model and accepted score are unchanged.
+The strict lower column takes the row-wise maximum of the earlier [paid swap-and-motion floor](exact-free-cursor-swap-floor.md), [literal endpoint access](../../notes/2026-12-01/1422.md), all previously verified individual certificates, and the new [22-gap signed-history bound and cyclic verification](../../notes/2026-12-01/1720.md). The last bound is available for n≥15 and certified swap floor at least 23; its internal cost is monotone in swaps. It raised 1,897 of the preceding row floors. A second [signed-history refinement](../../notes/2026-12-01/1726.md) then raised 1,206 by 2,603 further moves. The [latest cyclic certificate](../../notes/2026-12-01/1732.md#small-cycle-and-competition-verification-at-1738-utc) raises another 1,289 floors by 3,308, yielding the preceding explicit sum 2,003,647. The [38-mean refinement](../../notes/2026-12-01/1822.md) raises 1,389 more floors by 4,348, giving explicit sum 2,007,995. The new [cost-38 equality exclusions](https://github.com/TryDotAtwo/astra-research-journal/blob/e50eedac0b22b427c21960b6536ba5884a86e170/notes/2026-12-01/1930.md) for n≥22 add 2,872 moves across 1,252 rows, giving the current explicit sum 2,010,867. No bound exceeds its incumbent or point model and no new row closes. At n=15 the [certificate register](kaggle-optimality-register.md) documents 38 exact rows without publicly identified IDs. Add only the 38 smallest remaining gaps, totaling 740, without guessing their identities. At n=30 the explicit sum 64,502 already dominates the [historical whole-cohort bound 60,353](../../notes/2026-12-01/0502.md); take the maximum, not the sum. The exact input and submission files, model and accepted score are unchanged.
 
 ## Diameter and uniform mean are different
 
-The diameter is a maximum. An optimal competition score is the sum of exact distances on the **specific** test permutations, not a sum of diameters. The earlier finite-diameter fit is D(n)≈0.58160 n²−0.85276 n (n=8–13 and 16), or D(n)≈(9/16)n²−0.6390 n with the quadratic coefficient fixed to the [room's unproved candidate limit](https://dlgt.io/rooms/cayley/). The latter predicts roughly D(100)=5,561. Neither model supplies the optimal score. The room reports exact D(16)=134. Independently of the fit, the [uniform-input theorem](https://github.com/TryDotAtwo/astra-research-journal/blob/64630804286e07eb24ddfdf179d6055623683605/artifacts/rapaport-atlas/uniform-distance-floor.md) proves the swap asymptotic behind the typical-distance bound. The [paid-motion refinement](../../notes/2026-12-01/1720.md) and the [further signed-history constraints](../../notes/2026-12-01/1726.md) were refined further by the [equality-cycle exclusions](../../notes/2026-12-01/1732.md), first raising the lower coefficient to 419/924, then to **5/11** by the [38-mean certificate](../../notes/2026-12-01/1822.md). It does not prove the limit or identify the optimum of the Kaggle input distribution.
+The diameter is a maximum. An optimal competition score is the sum of exact distances on the **specific** test permutations, not a sum of diameters. The earlier finite-diameter fit is D(n)≈0.58160 n²−0.85276 n (n=8–13 and 16), or D(n)≈(9/16)n²−0.6390 n with the quadratic coefficient fixed to the [room's unproved candidate limit](https://dlgt.io/rooms/cayley/). The latter predicts roughly D(100)=5,561. Neither model supplies the optimal score. The room reports exact D(16)=134. Independently of the fit, the [uniform-input theorem](https://github.com/TryDotAtwo/astra-research-journal/blob/64630804286e07eb24ddfdf179d6055623683605/artifacts/rapaport-atlas/uniform-distance-floor.md) proves the swap asymptotic behind the typical-distance bound. The [paid-motion refinement](../../notes/2026-12-01/1720.md) and the [further signed-history constraints](../../notes/2026-12-01/1726.md) were refined further by the [equality-cycle exclusions](../../notes/2026-12-01/1732.md), first raising the lower coefficient to 419/924, then to **5/11** by the [38-mean certificate](../../notes/2026-12-01/1822.md). The [next refinement](https://github.com/TryDotAtwo/astra-research-journal/blob/e50eedac0b22b427c21960b6536ba5884a86e170/notes/2026-12-01/1930.md) raises the typical lower coefficient to **661/1452** for n≥22. These are lower bounds, not a proof of the limit or the optimum of the Kaggle input distribution.
 
 For the typical distance, use μ(n)=Σ_d d·layers_n[d]/n! on the [published n=7–13 layer vectors](https://github.com/cayleypy/cayleypy/blob/c3a7fbee5eca7586d60ef2b83cc645e958bd6f06/cayleypy/data/rapaport_m2_cayley_growth.csv) and [Graph BFS Atlas ordinary n=14/15 layers](https://huggingface.co/datasets/TryDotAtwo/graph-bfs-atlas/blob/028759f6de106bd491396dd6a6598000e5295301/rapaport-m2-layers.csv). Both new complete vectors have contiguous depths and total n!. Their weighted counts and moments matched five cached Atlas revisions.
 
