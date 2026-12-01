@@ -37,7 +37,7 @@ These 1,000 rows cost 1,920,941 moves in the accepted file. **Holding the other 
 
 The [official competition data description](https://www.kaggle.com/competitions/cayley-py-rapaport-m-2-competition/data) defines each task by `initial_state_id`, `state_size`, and the literal permutation `initial_state`. The [official evaluation](https://www.kaggle.com/competitions/cayley-py-rapaport-m-2-competition/overview) costs each legal move one unit and sums lengths over the test rows. Some sample words were used in generating inputs; this does not establish uniform sampling or distinguish generation families row by row. Group by the official `state_size` field rather than infer difficulty from row IDs or assume equal size. The public page describes the schema but requires a signed-in account that has accepted the competition rules to read the CSV.
 
-The previously replayed [baseline audit](https://github.com/TryDotAtwo/astra-research-journal/blob/6b85733a3c36e3ad63488e93a582559d0b8ab860/notes/2026-11-30/1140.md) covers 2,401 rows. The [paid-word lower-bound audit](exact-free-cursor-swap-floor.md) recorded twelve 200-row strata at n≥12 and gives the per-size means below where published. Combined with the exact-route registry, it identifies the following nine groups; the other four strata cannot yet be identified from the recovered evidence. No per-row extrapolation is being presented as run against the missing file.
+The previously replayed [baseline audit](https://github.com/TryDotAtwo/astra-research-journal/blob/6b85733a3c36e3ad63488e93a582559d0b8ab860/notes/2026-11-30/1140.md) covers 2,401 rows. The [paid-word lower-bound audit](exact-free-cursor-swap-floor.md) recorded twelve 200-row strata at n≥12 and gives the per-size means below where published. The current baseline and exact-route sources directly identify nine groups. A [literal replay of the older 2,481,103 release](../../notes/2026-11-28/0112.md) identifies n=40 and n=45 as well. If the input population is unchanged, those account for 400 more rows. Current-baseline subtotals for those two sizes still need verification. No per-row extrapolation is being presented as run against the missing file.
 
 | n | Rows | Mean optimum: proven lower–upper | Mean forecast | Projected saving in moves |
 |---:|---:|---:|---:|---:|
@@ -47,10 +47,14 @@ The previously replayed [baseline audit](https://github.com/TryDotAtwo/astra-res
 | 20 | 200 | 141.850–172.020 | 167.91 | 822 |
 | 25 | 200 | 200.505–276.280 | 269.92 | 1,271 |
 | 30 | 200 | 301.765–407.255 | 395.96 | 2,259 |
+| 40 (archived) | 200 if same inputs | Not recovered | 720.07 | — |
+| 45 (archived) | 200 if same inputs | Not recovered | 918.15 | — |
 | 50 | 200 | 888.950–1,194.410 | 1,140.25 | 10,831 |
 | 75 | 200 | 2,071.595–2,777.035 | 2,610.98 | 33,210 |
 | 100 | 200 | 3,775.095–5,053.985 | 4,682.12 | 74,373 |
-| Four other strata | 800 total | Not available per stratum | Not calculated | — |
+| Two still-unidentified strata | 400 total if same inputs | Not available per stratum | Not calculated | — |
+
+Two archived full-replay counts, [2,200 inputs with n≥13 and 1,800 with n≥19](https://github.com/TryDotAtwo/astra-research-journal/blob/d940e4a2bbe6f679ca368a67de039beaa3c26c0c/notes/2026-11-27/2316.md), together with [1,600 at n≥25](https://github.com/TryDotAtwo/astra-research-journal/commit/808aad9abe023d63c9be63db3491079c36125ba1), narrow the missing sizes to one in 13–18 excluding 15, and one at least 25 distinct from all already listed sizes, conditional on the same population. The n=40/45 numbers are uniform-model means, not estimates evaluated on 400 individual starts. Their combined model subtotal is about 327,644 moves, and they are not added to the overall replacement scenario until their accepted subtotals are recovered.
 
 The [n=15 floor](../../notes/2026-12-01/1212.md) uses all 200 inputs, not just the certified subset. Summing the recovered disjoint group floors gives a conservative full-score interval **[1,487,017, 2,480,593]**; five groups still contribute only a zero lower bound to this bookkeeping. This is separate from the model forecast and does not establish a gap of five percent.
 
