@@ -64,3 +64,18 @@ The n=20 aggregate lower bound is conservative and predates the last three exact
 ## Update rule
 
 Check the [baseline-specific certificate register](kaggle-optimality-register.md). Freeze a representative sample by official row IDs within each size before running exact checks, ideally giving priority to n=75 and n=100, together 63.14% of accepted moves. Record lower and upper bounds for every sampled row, not just completed ones; a faster verified route updates the upper bound, and an exact distance updates both. Compare sample residuals with the forecast by size, update the fit and weight by the official row counts; retain previous dated forecasts and cite changed inputs. For inaccessible inputs, retain the previous estimate and do not treat synthetic cases or tractability-selected certificates as representative data.
+
+## Per-instance pilot
+
+A size-only estimate assigns the same length to every row, so cannot prioritize instances. As an inexpensive input-specific feature, compute the minimum free-head cyclic adjacent swap count across all I/K terminal frames. It ignores paid head motion and by itself is not a paid-distance prediction. Compute the cycle from the product of the even and odd adjacent matchings starting at physical position 0, with direction chosen so physical position 1 is its successor. At every dihedral frame map the residual into those cycle coordinates, balance its displacements by subtracting n from the largest residues as in [the exact swap-floor derivation](exact-free-cursor-swap-floor.md), and count periodic inversions.
+
+On the complete n=5–8 permutation spaces, literal BFS reproduced the published diameters and uniform means. A one-feature linear fit of exact distance versus the swap floor, separately at each size, gave:
+
+| n | States | Distance R² versus size-only mean |
+|---:|---:|---:|
+| 5 | 120 | 0.400 |
+| 6 | 720 | 0.440 |
+| 7 | 5,040 | 0.532 |
+| 8 | 40,320 | 0.651 |
+
+These are descriptive fits to complete small spaces, not held-out large-n accuracy. A row-specific optimum estimate should be calibrated on independent exact cases and clipped to that row's certified lower and valid upper bounds. Do not copy a fitted small-n slope to n=100 or infer that the official instances are uniformly distributed.
