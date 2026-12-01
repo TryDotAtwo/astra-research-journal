@@ -9,13 +9,16 @@ Snapshot: 2026-12-01 UTC. Applies to the accepted **2,480,593-move** submission,
 | 5 | 1 / 1 (4 moves) | 0 | 0 |
 | 12 | 200 / 200 | 0 | 0 |
 | 15 | 38 / 200 | 0 | 162 |
+| 16 | 0 / 200 | 0 | 200 |
 | 20 | 81 / 200 | 0 | 119 |
 | 25 | 0 / 200 | 0 | 200 |
 | 30 | 0 / 200 | 0 | 200 |
+| 35 | 0 / 200 | 0 | 200 |
+| 40 | 0 / 200 | 0 | 200 |
+| 45 | 0 / 200 | 0 | 200 |
 | 50 | 0 / 200 | 0 | 200 |
 | 75 | 0 / 200 | 0 | 200 |
 | 100 | 0 / 200 | 0 | 200 |
-| Other sizes, combined | 0 / 800 recorded | 0 | 800 |
 | **Total** | **320 / 2,401 (13.33%)** | **0 recorded** | **2,081** |
 
 **How many are non-optimal?** The independently confirmed row-level interval is **0–2,081**; zero recorded witnesses does not mean zero non-optimal routes. The room reported a [2,480,250-move alternative](https://github.com/TryDotAtwo/astra-research-journal/blob/b4e1b90b941fd0df4e347e36a41c6e1147df8154/notes/2026-11-29/2142.md) with all 2,401 rows replayed, **343 moves below** this accepted file. If that archive replays against exactly these official inputs and the same metric, it implies at least one non-optimal row and at least 343 moves of total room for improvement; the number of such rows is not recoverable from the aggregate. The reported 115 replacements used a different, 2,480,611-move reference and must not be used as the current count. No defensible point estimate is available: the certified subsets were chosen for search tractability, not at random. Compare both exact files by official row ID and replay every shorter word to count proven non-optima. For an estimate beyond the witnesses, use a preselected stratified sample and report unresolved checks separately.
