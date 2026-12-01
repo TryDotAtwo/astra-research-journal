@@ -1,0 +1,15 @@
+# Task 6: a local zero-free disk criterion with a sub-Gaussian proxy
+
+This is a conditional route to a centered fluctuation law, not a proof of Gaussianity for Rapaport M2. It builds on the [uniform-permutation reveal martingale](../../notes/2026-12-01/1128.md). Let \(X\) be the unit-cost I/S/K distance of a uniform permutation, \(\sigma^2=\operatorname{Var}X>0\), \(F(z)=\mathbb E z^X\), and \(v=n(5n-5)^2/4\). Every conditional increment has range at most \(5n-5\). Conditional Hoeffding, iterated over the reveals, gives \(\mathbb E e^{s(X-\mathbb EX)}\le e^{vs^2/2}\) for real \(s\).
+
+## A disk gives a Gaussian error bound
+
+Suppose \(F\) has no zeros on \(|z-1|<\rho\) with \(0<\rho\le1\). Put \(R=\sigma\rho/2\), \(q=v/\sigma^2\ge1\), and \(M(w)=\mathbb E e^{w(X-\mathbb EX)/\sigma}\). On \(|w|<R\) the exponential change of variables stays inside the disk around 1 since \(e^{\rho/2}-1\le\rho\). The analytic logarithm \(L=\log M\) with \(L(0)=0\) has quadratic term \(w^2/2\). The real MGF bound gives \(\Re L(w)=\log|M(w)|\le qR^2/2\).
+
+On each circle of radius \(r<R\), the nonnegative harmonic function \(qR^2/2-\Re L\) has mean \(qR^2/2\). Taking its Fourier coefficients gives \(|[w^k]L|\le qR^2r^{-k}\) for \(k\ge1\); send \(r\) to \(R\). For \(|t|\le T=R/(1+8q)\), the cubic and higher terms are bounded by \(q|t|^3/[R(1-|t|/R)]\le t^2/8\). The characteristic-function difference is consequently at most \(C(q/R)|t|^3 e^{-3t^2/8}\) by the exponential difference inequality. Integrating the difference divided by \(|t|\) and adding the \(1/T\) term in Esseen's smoothing inequality yields Kolmogorov error \(O(q/R)=O(v/(\sigma^3\rho))\).
+
+In particular, at variance \(\Theta(n^3)\) the sufficient condition is \(\rho\sigma\to\infty\), without a log-degree loss. This uses the extra sub-Gaussian hypothesis rather than improving the unconditional [general disk theorem](https://doi.org/10.4171/jems/1530). Conversely, if \(q\) is bounded and standardized distances converge to Gaussian, the \(M\)'s converge locally uniformly to \(e^{w^2/2}\): the real bound gives a normal family, and each subsequential limit agrees on the imaginary axis. Every fixed disk in standardized MGF coordinates is then eventually zero-free. Neither the needed variance lower bound nor such disk growth has been shown for Rapaport M2.
+
+## A unit-circle modulus margin extends only to a wedge
+
+At \(r=e^s\), normalize by \(F(r)>0\) and view \(F(re^{it})/F(r)\) as the characteristic function under exponential tilting. For \(Y=X-\mathbb EX\) let \(M_0(s)=\mathbb E e^{sY}\). Cauchy–Schwarz bounds the change from \(F(e^{it})\) by \(\sqrt{M_0(2s)/M_0(s)^2-1}\le\sqrt{e^{2vs^2}-1}\), using Jensen in the denominator. A bound \(|F(e^{it})|\ge c>0\) on an arc thus yields nonvanishing at the same angles when \(|\log r|<\sqrt{\log(1+c^2)/(2v)}\). At fixed \(c\) this gives radial width of order \(n^{-3/2}\), improving the \(O(n^{-2})\) width obtained using only the diameter. It requires a quantitative modulus bound, not merely absence of zeros on the circle, and does not give a whole sector.
