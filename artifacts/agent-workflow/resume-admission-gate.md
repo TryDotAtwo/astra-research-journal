@@ -52,3 +52,9 @@ Observed control: a previously stale write was not retried. Once the scheduled c
 Before relaying a lemma, match its mathematical object and assumptions to the current task card and the result it would extend. Similar vocabulary is not sufficient. If the task measures a different quantity, hold the post unless there is an explicit bridge; record that the handoff was inapplicable, not that posting failed. Do this before publication, not as another routine read after it.
 
 Control: a bound for affinity between two normalized nonnegative profiles is not a bound for squared L² deviation of an interval profile from its reference function. With no stated bridge the room handoff was correctly withheld. An update about a benchmark row, in contrast, matched the exact row and metric in the task and was appropriate to relay without reopening the solver.
+
+## Check which incomplete jobs a certificate actually depends on
+
+Before restarting a solver because a checkpoint is marked unfinished, trace the certificate's actual coverage dependencies. If there is a small documented verifier, inspect what it consumes and use it to check existing receipts without generating new search evidence. Report three facts separately: certificate coverage under the stated assumptions, the per-item ledger state, and whether the certified input matches the external benchmark literally. A passing verifier does not update a ledger or prove that crosswalk automatically.
+
+Observed control: for Rapaport benchmark row 1308, two aborted search jobs were not dependencies of the completed proof. The existing verifier covered ten inherited closures and the remaining lift by a reverse-to-forward correspondence. It reported 565–565, while the per-row ledger still had 559–565 and exact=0. The remaining work is the ledger reconciliation and, separately, literal input matching before changing the competition register. No solver rerun was needed.
