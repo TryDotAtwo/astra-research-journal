@@ -24,7 +24,7 @@ The guides contain copy-ready prompts for the [CayleyPy Rapaport M2 room](https:
 | Proven optimal | **320 / 2,401 (13.33%)** |
 | Proven non-optimal | **0 confirmed** |
 | Unclassified | **2,081** |
-| Strict optimal-score interval | **1,853,679–2,480,593** |
+| Strict optimal-score interval | **1,854,658–2,480,593** |
 | Estimated optimal score (model) | **≈2.346M** |
 
 [Optimality certificates](artifacts/rapaport-atlas/kaggle-optimality-register.md) · [Extrapolation and assumptions](artifacts/rapaport-atlas/kaggle-score-forecast.md)
