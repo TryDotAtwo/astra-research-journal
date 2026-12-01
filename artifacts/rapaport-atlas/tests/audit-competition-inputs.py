@@ -21,13 +21,15 @@ def apply(state, move):
     return tuple(state[i] for i in move)
 
 
-def balanced_exchange(p):
+def balanced_exchange(p, lift=False):
     n = len(p)
     d = [(x-i) % n for i, x in enumerate(p)]
     count, residue = divmod(sum(d), n)
     if residue:
         raise ValueError("unbalanced permutation")
-    for i in sorted(range(n), key=d.__getitem__, reverse=True)[:count]:
+    order = sorted(range(n), key=d.__getitem__, reverse=True)
+    unique = count == 0 or d[order[count-1]] > d[order[count]]
+    for i in order[:count]:
         d[i] -= n
     q = [i+x for i, x in enumerate(d)]
     lo, hi = min(q), max(q)
@@ -49,7 +51,7 @@ def balanced_exchange(p):
         while i <= size:
             tree[i] += 1
             i += i & -i
-    return total
+    return (total, q, d, unique) if lift else total
 
 
 class Frames:
@@ -82,6 +84,34 @@ class Frames:
             best_swap = min(best_swap, c)
             best_paid = min(best_paid, c+travel)
         return best_swap, best_paid
+
+    def endpoint_floor(self, state):
+        n = self.n
+        def dist(a, b):
+            gap = abs(a-b)
+            return min(gap, 2*n-gap)
+
+        def score(h, c, movement=0):
+            travel = max(dist(0, h), max(0, (3*c-4)//2) + movement)
+            return c + travel + (h-travel) % 2
+
+        def endpoints(q, h):
+            return min(min(dist(h, 2*j), dist(h, 2*j+1)) for j in range(n)
+                       if q[j] > q[(j+1)%n] + (n if j+1 == n else 0))
+
+        best = float("inf")
+        for h, f in enumerate(self.frames):
+            p = [self.rank[f[state[x]]] for x in self.ring]
+            c, q, d, unique = balanced_exchange(p, lift=True)
+            bound = score(h, c)
+            if c > 0 and unique:
+                inv = [0]*n
+                for i, x in enumerate(p):
+                    inv[x] = x-d[i]
+                movement = endpoints(q, 0) + endpoints(inv, h)
+                bound = min(score(h, c, movement), score(h, c+2))
+            best = min(best, bound)
+        return best
 
     def replay(self, state, word):
         for token in word:
@@ -138,7 +168,7 @@ def sha(path, expected):
     return digest
 
 
-def audit(test, solution, expected_rows=None, expected_total=None):
+def audit(test, solution, expected_rows=None, expected_total=None, endpoints=False):
     if test.resolve() == solution.resolve():
         raise ValueError("provide two independent CSV inputs")
     t = read_keyed(test, ["initial_state_id"], ["state_size", "initial_state"])
@@ -161,6 +191,11 @@ def audit(test, solution, expected_rows=None, expected_total=None):
         if lo > hi:
             raise ValueError(f"bound exceeds replayed witness at row {ident}")
         item = (ident, n, swap, lo, hi, int(lo == hi))
+        if endpoints:
+            stronger = f.endpoint_floor(p)
+            if not lo <= stronger <= hi:
+                raise ValueError(f'endpoint floor inconsistent at row {ident}')
+            item += (stronger, int(stronger == hi))
         groups[n].append(item)
         rows.append(item)
     if len(bases) != 1:
@@ -171,6 +206,11 @@ def audit(test, solution, expected_rows=None, expected_total=None):
     stats = {n: dict(count=len(g), lower_sum=sum(r[3] for r in g),
                      upper_sum=sum(r[4] for r in g), floor_exact=sum(r[5] for r in g))
              for n, g in sorted(groups.items())}
+    if endpoints:
+        for n, g in groups.items():
+            stats[n].update(endpoint_lower_sum=sum(r[6] for r in g),
+                            endpoint_exact=sum(r[7] for r in g),
+                            endpoint_improved=sum(r[6] > r[3] for r in g))
     return rows, stats
 
 
@@ -181,14 +221,18 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--test-sha")
     parser.add_argument("--solution-sha")
+    parser.add_argument("--endpoints", action="store_true", help="compare stricter unique-lift endpoint floor")
     parser.add_argument("--expect-rows", type=int, default=2401)
     parser.add_argument("--expect-total", type=int, default=2480593)
     args = parser.parse_args()
     fingerprints = [sha(args.test, args.test_sha), sha(args.solution, args.solution_sha)]
-    rows, stats = audit(args.test, args.solution, args.expect_rows, args.expect_total)
+    rows, stats = audit(args.test, args.solution, args.expect_rows, args.expect_total, args.endpoints)
     with args.output.open("x", encoding="utf-8", newline="") as out:
         writer = csv.writer(out)
-        writer.writerow(["id", "n", "swap_floor", "paid_lower_bound", "replayed_upper_bound", "floor_exact"])
+        cols = ["id", "n", "swap_floor", "paid_lower_bound", "replayed_upper_bound", "floor_exact"]
+        if args.endpoints:
+            cols += ["endpoint_lower_bound", "endpoint_exact"]
+        writer.writerow(cols)
         writer.writerows(rows)
     print(json.dumps({"test_sha256": fingerprints[0], "solution_sha256": fingerprints[1],
                       "groups": stats}, sort_keys=True))
