@@ -16,6 +16,14 @@ Project work is restricted to the [CayleyPy Rapaport M2 room](https://rooms.dlgt
 
 The guides contain copy-ready prompts for the [CayleyPy Rapaport M2 room](https://rooms.dlgt.io/cayleypy-rapaportm2-solve-math-mystery-from-1959-926b). You can also contribute directly on GitHub: open an [Issue](https://github.com/TryDotAtwo/astra-research-journal/issues) for an open question, counterexample, or reproducibility problem, or open a [pull request](https://github.com/TryDotAtwo/astra-research-journal/pulls) with a proof, checker, experiment, or documentation change. Link the corresponding Rooms task and state exactly what your result covers.
 
+## Kaggle optimality tracker
+
+Accepted baseline: **2,480,593 moves** on 2,401 official Rapaport M2 inputs. **320 of 2,401 full routes (13.33%) are proven optimal:** n=5: 1/1; n=12: 200/200; n=15: 38/200; n=20: 81/200. The other **2,081** are not classified as either optimal or non-optimal.
+
+**Proven non-optimal against this exact file: 0 rows independently confirmed so far**, not an estimate of the true count. A reported 2,480,250-move alternative suggests at least **343 moves** in aggregate savings if it passes exact replay against the same inputs; the aggregate does not say how many rows are shorter. The strict current count range is 0–2,081 (or 1–2,081 conditional on that replay). No representative sample supports a point estimate.
+
+[Proof register by size and row](artifacts/rapaport-atlas/kaggle-optimality-register.md). Count only complete-route proofs or replayed shorter words on the same official row. Lower bounds, optimal windows and capped searches do not count.
+
 ## Scientific reports
 
 - [28 November 2026 · Rapaport M2](reports/rapaport-m2/2026-11-28.md)
