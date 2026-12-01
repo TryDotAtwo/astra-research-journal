@@ -24,6 +24,8 @@ Accepted baseline: **2,480,593 moves** on 2,401 official Rapaport M2 inputs. **3
 
 [Proof register by size and row](artifacts/rapaport-atlas/kaggle-optimality-register.md). Count only complete-route proofs or replayed shorter words on the same official row. Lower bounds, optimal windows and capped searches do not count.
 
+[Empirical diameter and score forecast](artifacts/rapaport-atlas/kaggle-score-forecast.md): about **2.36M** in a first model, assuming representative inputs at five sizes and leaving the other rows unchanged; neither a certificate nor a leaderboard score.
+
 ## Scientific reports
 
 - [28 November 2026 · Rapaport M2](reports/rapaport-m2/2026-11-28.md)
