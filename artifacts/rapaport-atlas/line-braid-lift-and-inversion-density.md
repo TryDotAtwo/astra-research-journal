@@ -28,3 +28,11 @@ This works for any chosen single triangle, regardless of spacing in source and t
 Let the source be A X Y B C and the target C Y B A X, where A,B,C are distinct single labels and X,Y are ordered blocks of m other labels each. Choose A,B,C as the triangle. Before its consecutive reversal in a reduced word, Y must be on the left of the whole triple, since every Y label must remain before B. Likewise X must be on the right, since A must remain before every X. Thus m² pairs between X and Y, and 3m more pairs consisting of A with Y and B or C with X, must have crossed **before** the triangle. The intermediate order Y A B C X attains the prefix count m²+3m and uses only target inversions. At m=100 this prefix is 10,300 of 10,403 required exchanges, consistent with named-label checks for m=1…100.
 
 This is a lower bound on the time of the chosen block exposure in any reduced word, not additional exchanges in total and not a lower bound on extra paid cursor motion. It shows why the poset existence construction cannot be treated as a uniformly local modification of an arbitrary trace.
+
+## Bound feasible placement of one reversal in exchange count
+
+The [minimum-cut construction](../../notes/2026-12-01/0902.md) finds the earliest possible exposure in swap count. Apply it in reverse to get the exact latest start: total required swaps minus block-internal swaps minus the reverse earliest start. The feasible starts can have holes: for 0123 → 3210 with designated triple 012, only 0 and 3 are possible.
+
+For a block of b labels, a gap between successive attainable swap counts is at most b, and this is sharp when reversing b+1 labels with the first b designated as the block. The expanded linear extensions of the contracted non-inversion poset are exactly the feasible pre-reversal states. Their extension graph is connected, and an adjacent exchange of incomparable objects changes the count by 1 for two labels or by at most b for label and block. Exhaustive six-label tests covered 8,286 target/block pairs and reached the bound at every tested b from 2 to 5. [Proof and sharp control](../../notes/2026-12-01/0912.md).
+
+Use these as necessary timing checks in swap count. Do not equate any overlap of allowable windows with simultaneously feasible groups, and do not treat swap count as paid head cost.
