@@ -8,3 +8,11 @@
 4. The balanced exchange of two increasing blocks gives floor(n²/4) inverted pairs and zero triples. Thus a quadratic number of exchanges alone does not force any literal braid in a reduced word. For the graph threshold to lead to a diameter result, prove realizability or quantify the price of changing the coarse trace, and address the low-density range and cyclic seam separately.
 
 See [mixed-direction literal line replay](tests/check-mixed-block-sweeps.mjs). No result of an Atlas replay is evidence that the underlying plugin was installed or updated in any runtime.
+
+## Test a proposed packing in one fixed commutation class
+
+Build a dependency DAG from one realizable reduced line trace: along each named label, add edges between consecutive events touching that label. Pick pair-disjoint inversion triples and contract the three events of each triple into one group. Removing arcs internal to a group, the quotient is acyclic **if and only if** the triples can simultaneously be made contiguous while preserving every per-label event order.
+
+Necessity follows because a real contiguous schedule orders the groups. Sufficiency follows by expanding a topological ordering of the quotient into each group's original event order. This produces a linear extension of the dependency DAG. Any linear extension is physically legal: it is reachable from the original one by swapping consecutive incomparable events, which share no label and therefore use disjoint adjacent bonds when consecutive in a legal trace. Constructing and sorting the quotient is linear in the number of events and dependencies once the groups are given.
+
+This test is exact only inside the fixed commutation class. It does not choose the best groups, permit braid changes as a way to create them, handle the circular seam, or bound the new paid head cost. It agreed with explicit grouped-order search on 1,000 six-label reversal traces with randomly selected groups: 22 feasible, 978 not feasible. These are sample counts, not a general prevalence estimate. The small [pair-disjoint but incompatible example](../../notes/2026-12-01/0832.md) fails even without fixing the commutation class.
