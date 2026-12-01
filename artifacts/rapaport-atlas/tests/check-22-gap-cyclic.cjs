@@ -1,0 +1,47 @@
+// Run with Node.js. Travel is on a lifted port line; swaps are on floor(h/2).
+"use strict";
+const assert = require("node:assert/strict");
+let n, labels, used;
+const ports=[1];
+function step(h, q, visit) {
+  const b = Math.floor(q / 2);
+  if (b === Math.floor(h / 2)) return;
+  const j = (b%n+n)%n, next=(j+1)%n;
+  const a=labels[j], c=labels[next];
+  const key=n*Math.min(a,c)+Math.max(a,c);
+  if (used[key]) return;
+  used[key]=1; labels[j]=c; labels[next]=a;
+  ports.push(q); visit(q); ports.pop();
+  labels[j]=a; labels[next]=c; used[key]=0;
+}
+
+
+function test(size,gaps,cap){
+n=size; labels=Array.from({length:n},(_,i)=>i);
+used=new Uint8Array(n*n);used[1]=1;labels[0]=1;labels[1]=0;
+let visited=0, count=0; const result=[];
+const patterns=[[37,37,37],[37,37,38],[37,38,37,38]];
+const ext=patterns.map(p=>Array(p.length).fill(0));
+function extend(h,p,i){
+ ext[p][i]++;
+ if(i+1===patterns[p].length)return;
+ const g=Math.abs(ports[i+1]-ports[i])+patterns[p][i+1]-patterns[p][i];
+ if(g<1)return;
+ for(const sign of [-1,1])step(h,h+sign*g,q=>extend(q,p,i+1));
+}
+function walk(h,k,budget){
+ visited++;
+ if(!k){count++;if(gaps===22&&cap===37)for(let p=0;p<patterns.length;p++)extend(h,p,0);return}
+ const lower=Math.max(0,Math.ceil((3*(k-1)-2)/2));
+ for(let g=1;g<=budget-lower;g++)for(const sign of [-1,1])step(h,h+sign*g,q=>walk(q,k-1,budget-g));
+}
+walk(1,gaps,cap);return {size,gaps,cap,visited,count,ext};
+}
+for(let n=15;n<=21;n++) {
+ const r=test(n,22,37);
+ assert.deepEqual(r.ext,[[1394688,65536,0],[1394688,65536,0],[1394688,278528,32768,0]]);
+ console.log(r);
+}
+for(const [n,g,c] of [[15,21,34],[15,22,36],[16,22,36]]) {
+ const r=test(n,g,c); assert.equal(r.count,0);console.log(r);
+}
