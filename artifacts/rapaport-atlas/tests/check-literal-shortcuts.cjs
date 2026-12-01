@@ -1,5 +1,6 @@
 // node check-literal-shortcuts.cjs rows.json
 // Input [{id,p: comma-separated n=16 permutation,w: dot-separated I/S/K word}].
+// Interior targets are relabelled to identity to share a reverse BFS ball across windows.
 
 function suffix(rows) {
 const n=16,alpha=String.fromCharCode(...Array.from({length:n},(_,i)=>65+i));
@@ -43,11 +44,11 @@ for(const row of rows){const {id}=row,word=row.w.replaceAll('.','');const p=Stri
 const states=[p];for(const c of word)states.push(apply(states.at(-1),c));
 if(states.at(-1)!==alpha)throw Error("incumbent replay");
 let best=word,results=[];
-for(const r of [24,30])for(let j=0;j+r<word.length;j+=Math.floor(r/3)){const start=states[j],target=states[j+r],B=balls(target,14),F=balls(start,Math.max(0,r-15));
+for(const r of [24,30])for(let j=0;j+r<word.length;j+=Math.floor(r/3)){const target=states[j+r],labelToId=Object.fromEntries(Array.from(target, (c,i)=>[c,alpha[i]])),start=Array.from(states[j],c=>labelToId[c]).join(''),F=balls(start,Math.max(0,r-15));
 let shortest=null;
 for(const [x,s] of F){const t=B.get(x);if(t===undefined)continue;const v=s+t.split('').reverse().join('');if(v.length>=r)continue;if(shortest===null||v.length<shortest.length)shortest=v;}
 if(shortest!==null){const v=word.slice(0,j)+shortest+word.slice(j+r);let u=p;for(const c of v)u=apply(u,c);if(u!==alpha)throw Error("candidate replay");if(v.length<best.length)best=v;}
-results.push([r,F.size+B.size,shortest?.length??r,j]);}
+results.push([r,F.size,shortest?.length??r,j]);}
 ans.push({id,U:word.length,L:best.length,results,word:best});}
 return {reverse:B.size,ans};}
 
