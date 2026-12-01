@@ -20,3 +20,7 @@ For C≥18 there are W=C−17 windows, each costing at least 28, with at least f
 Combining this all-input inequality with the [free-head exchange asymptotic](uniform-distance-floor.md) gives an unrestricted leading **lower** coefficient of **4/9** for uniform permutations (in mean and with high probability) and for the canonical transpose family. This improves the previous 5/12 but does not determine the leading coefficient, solve the worst-case diameter, or change the Kaggle score.
 
 Credit: local certificate identified by the research reviewer; the standalone implementation, exact counts, and aggregation were independently checked by Astra.
+
+## Truncated windows make the bound usable at finite sizes
+
+Zero-extend the list of internal gaps and count the 16 nonempty truncated 17-windows at each end. Apply the short-gap floor separately to each prefix or suffix, preserving multiplicity even if they overlap. Their combined lower total is 384, so for C≥18 use \(M≥\lceil(28(C-17)+\lfloor(C-17)/3\rfloor+384)/17\rceil\), or the earlier short-gap floor if larger. This is equivalent to an ordinary route-length lower bound of at least \((8/3)C-6\) with the same scope. The finite formula is monotone in C, which allows substitution of a certified minimum exchange count. [Derivation](../../notes/2026-12-01/1622.md) · [replay-matched competition aggregates](kaggle-score-forecast.md).
