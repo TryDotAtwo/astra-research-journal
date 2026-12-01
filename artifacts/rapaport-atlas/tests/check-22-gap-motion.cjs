@@ -19,7 +19,7 @@ function step(h, q, visit) {
   labels[j]=a; labels[j+1]=c; used[key]=0;
 }
 function count(cap,n=22) {
-  let visits=0, tight=0, two=0, three=0;
+  let visits=0, tight=0, two=0, three=0, plusOne=0;
   function walk(h,k,budget) {
     visits++;
     if (!k) {
@@ -28,7 +28,10 @@ function count(cap,n=22) {
       const g2=Math.abs(ports[2]-ports[1]);
       for (const sign of [-1,1]) step(h,h+sign*g1,q=>{
         two++;
-        for (const next of [-1,1]) step(q,q+next*g2,()=>three++);
+        for (const next of [-1,1]) {
+          step(q,q+next*g2,()=>three++);
+          step(q,q+next*(g2+1),()=>plusOne++);
+        }
       });
       return;
     }
@@ -38,11 +41,11 @@ function count(cap,n=22) {
     }
   }
   walk(1,n,cap);
-  return {visits,tight,two,three};
+  return {visits,tight,two,three,plusOne};
 }
 const a=count(36), b=count(37);
-assert.deepEqual(a,{visits:6962572,tight:0,two:0,three:0});
-assert.deepEqual(b,{visits:94281775,tight:1394688,two:65536,three:0});
+assert.deepEqual(a,{visits:6962572,tight:0,two:0,three:0,plusOne:0});
+assert.deepEqual(b,{visits:94281775,tight:1394688,two:65536,three:0,plusOne:0});
 console.log({cap36:a,cap37:b});
 
 for(const [n,cap,visits] of [[19,30,104621],[20,32,447718],[21,34,1785550]]) {
