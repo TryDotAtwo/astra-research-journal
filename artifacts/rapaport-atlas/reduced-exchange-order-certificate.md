@@ -8,3 +8,9 @@
 4. Do not infer optimality from one topological order. Conditional on the lift and a valid completed subset, each copy's position is determined by the signed incidence count of its completed events. An exact paid model can use the subset plus cursor as state, but the generic subset space is exponential and the endpoint frame must still be carried.
 
 **Control.** For reversal on three labels, `ab,bc,ac` uses each required pair exactly once but cannot be played. After `ab`, the labels `b,c` are separated by `a`. Both `ab,ac,bc` and its opposite orientation can be played. The independent [linear control](https://github.com/TryDotAtwo/astra-research-journal/blob/6d2137bc9198d62cac0130b98d2ff0de351a070e/notes/2026-11-29/0812.md) compared all 1,265 candidate inversion orders on two through four labels: 75 accepted, 1,190 rejected, zero differences from literal replay. This did not independently verify the periodic paid solver.
+
+## Do not use reducedness as a paid-route pruning rule
+
+A window can get shorter by using **more** exchanges if it saves enough head motion. In a controlled sample of 100 size-8 routes projected from one public size-30 witness, 96 were initially nonoptimal. For 15 of those 96, at the smallest window length allowing any strict improvement, **every** improving replacement of **every** eligible window uses more S moves than its original subword. This is not a tie-breaking artifact: the check minimizes S among all replacement words within the strictly shorter length budget, not just among geodesics. It neither describes larger competition rows nor contradicts minimality for a prescribed lift and exchange-only objective.
+
+[Reproduce the exact length-versus-exchange check](tests/check-projected-first-improving-window.mjs).
