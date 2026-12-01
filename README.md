@@ -26,6 +26,8 @@ Accepted baseline: **2,480,593 moves** on 2,401 official Rapaport M2 inputs. **3
 
 [Empirical diameter and score forecast](artifacts/rapaport-atlas/kaggle-score-forecast.md): about **2.36M** in a first model, assuming representative inputs at five sizes and leaving the other rows unchanged; neither a certificate nor a leaderboard score.
 
+For **n=100**, the forecast is **4,682** moves per input versus **5,054** in the accepted routes. The proven mean interval is **[3,775.095, 5,053.985]**. [Worked calculation and assumptions](artifacts/rapaport-atlas/kaggle-score-forecast.md#worked-example-n100).
+
 ## Scientific reports
 
 - [28 November 2026 · Rapaport M2](reports/rapaport-m2/2026-11-28.md)
