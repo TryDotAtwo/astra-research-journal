@@ -33,6 +33,27 @@ On the exact n=7–13 distributions, fit μ(n)/n² by a+b/n using unweighted lea
 
 These 1,000 rows cost 1,920,941 moves in the accepted file. **Holding the other 1,401 rows at their existing 559,652 moves, the model gives ≈2,359,096** (≈121,497 fewer moves, 4.90%). This is a partial-replacement forecast; it is not a bound on the actual optimum and assumes the five Kaggle groups are representative of uniform permutations for shortest distance. The per-size current means are in the [official-route analysis](https://github.com/TryDotAtwo/astra-research-journal/blob/fe9861befa96da5e60e39e4867844ef2b530cb4c/journal/6hour/2026-11-30/1200.md#exact-optimality-and-size-dependent-gaps). The same score construction with linear 1/n fits starting at n=7,8,9,10 gives 2.358–2.367M; adding a 1/n² term gives 2.363–2.417M. A simple 1/√n model also fits small sizes reasonably but predicts means above incumbents at large sizes under the representative-input assumption. These alternatives illustrate model uncertainty, not a confidence interval. There is no verified representative large-n sample to calibrate the extrapolation yet.
 
+## Verified competition coverage
+
+The [official competition data description](https://www.kaggle.com/competitions/cayley-py-rapaport-m-2-competition/data) defines each task by `initial_state_id`, `state_size`, and the literal permutation `initial_state`. The [official evaluation](https://www.kaggle.com/competitions/cayley-py-rapaport-m-2-competition/overview) costs each legal move one unit and sums lengths over the test rows. Some sample words were used in generating inputs; this does not establish uniform sampling or distinguish generation families row by row. Group by the official `state_size` field rather than infer difficulty from row IDs or assume equal size. The public page describes the schema but requires a signed-in account that has accepted the competition rules to read the CSV.
+
+The previously replayed [baseline audit](https://github.com/TryDotAtwo/astra-research-journal/blob/6b85733a3c36e3ad63488e93a582559d0b8ab860/notes/2026-11-30/1140.md) covers 2,401 rows. The [paid-word lower-bound audit](exact-free-cursor-swap-floor.md) recorded twelve 200-row strata at n≥12 and gives the per-size means below where published. Combined with the exact-route registry, it identifies the following nine groups; the other four strata cannot yet be identified from the recovered evidence. No per-row extrapolation is being presented as run against the missing file.
+
+| n | Rows | Mean optimum: proven lower–upper | Mean forecast | Projected saving in moves |
+|---:|---:|---:|---:|---:|
+| 5 | 1 | 4–4 | 4 exact | 0 |
+| 12 | 200 | All accepted routes exact | Use the exact accepted subtotal | 0 |
+| 15 | 200 | 38 exact; no aggregate here | Not estimated from a biased exact subset | — |
+| 20 | 200 | 141.850–172.020 | 167.91 | 822 |
+| 25 | 200 | 200.505–276.280 | 269.92 | 1,271 |
+| 30 | 200 | 301.765–407.255 | 395.96 | 2,259 |
+| 50 | 200 | 888.950–1,194.410 | 1,140.25 | 10,831 |
+| 75 | 200 | 2,071.595–2,777.035 | 2,610.98 | 33,210 |
+| 100 | 200 | 3,775.095–5,053.985 | 4,682.12 | 74,373 |
+| Four other strata | 800 total | Not available per stratum | Not calculated | — |
+
+The n=20 aggregate lower bound is conservative and predates the last three exact rows. Extending the same model to the verified n=25 stratum gives **2,357,825** in place of the earlier five-size **2,359,096** scenario, with **1,201** other rows held at incumbent lengths. Both round to ≈2.36M. The smaller number is not evidence that a better route was found. To complete the breakdown, load the official test and accepted submission, join by `initial_state_id`, validate each permutation and replay, then publish counts and strict intervals per size and per row; do not copy the same mean onto every row as an instance-specific estimate.
+
 ## Worked example: n=100
 
 1. **Calibrate on exact small graphs.** For each n from 7 to 13, multiply the number of permutations at distance d by d, sum over all layers and divide by n!. Regress y=μ(n)/n² on x=1/n with equal weight per size. The intercept is 0.4803226033 and the slope is −1.211074808. This is a fit to **uniform-permutation means**, not diameters or heuristic solution lengths.
