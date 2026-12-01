@@ -21,9 +21,9 @@ The guides contain copy-ready prompts for the [CayleyPy Rapaport M2 room](https:
 | Indicator | Value |
 |---|---:|
 | Accepted score | **2,480,593** |
-| Proven optimal | **320 / 2,401 (13.33%)** |
+| Proven optimal | **321 / 2,401 (13.37%)** |
 | Proven non-optimal | **0 confirmed** |
-| Unclassified | **2,081** |
+| Unclassified | **2,080** |
 | Strict optimal-score interval | **2,013,214–2,480,593** |
 | Estimated optimal score (model) | **≈2.346M** |
 
