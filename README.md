@@ -18,15 +18,15 @@ The guides contain copy-ready prompts for the [CayleyPy Rapaport M2 room](https:
 
 ## Kaggle optimality tracker
 
-Accepted baseline: **2,480,593 moves** on 2,401 official Rapaport M2 inputs. **320 of 2,401 full routes (13.33%) are proven optimal:** n=5: 1/1; n=12: 200/200; n=15: 38/200; n=20: 81/200. The other **2,081** are not classified as either optimal or non-optimal.
+| Indicator | Value |
+|---|---:|
+| Accepted score | **2,480,593** |
+| Proven optimal | **320 / 2,401 (13.33%)** |
+| Proven non-optimal | **0 confirmed** |
+| Unclassified | **2,081** |
+| Estimated optimal score (model) | **≈2.36M** |
 
-**Proven non-optimal against this exact file: 0 rows independently confirmed so far**, not an estimate of the true count. A reported 2,480,250-move alternative suggests at least **343 moves** in aggregate savings if it passes exact replay against the same inputs; the aggregate does not say how many rows are shorter. The strict current count range is 0–2,081 (or 1–2,081 conditional on that replay). No representative sample supports a point estimate.
-
-[Proof register by size and row](artifacts/rapaport-atlas/kaggle-optimality-register.md). Count only complete-route proofs or replayed shorter words on the same official row. Lower bounds, optimal windows and capped searches do not count.
-
-[Empirical diameter and score forecast](artifacts/rapaport-atlas/kaggle-score-forecast.md): about **2.36M** in a first model, assuming representative inputs at five sizes and leaving the other rows unchanged; neither a certificate nor a leaderboard score.
-
-For **n=100**, the forecast is **4,682** moves per input versus **5,054** in the accepted routes. The proven mean interval is **[3,775.095, 5,053.985]**. [Worked calculation and assumptions](artifacts/rapaport-atlas/kaggle-score-forecast.md#worked-example-n100).
+[Optimality certificates](artifacts/rapaport-atlas/kaggle-optimality-register.md) · [Extrapolation and assumptions](artifacts/rapaport-atlas/kaggle-score-forecast.md)
 
 ## Scientific reports
 
