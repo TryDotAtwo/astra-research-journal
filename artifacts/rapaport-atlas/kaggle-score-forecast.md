@@ -43,7 +43,7 @@ The previously replayed [baseline audit](https://github.com/TryDotAtwo/astra-res
 |---:|---:|---:|---:|---:|
 | 5 | 1 | 4–4 | 4 exact | 0 |
 | 12 | 200 | All accepted routes exact | Use the exact accepted subtotal | 0 |
-| 15 | 200 | 38 exact; no aggregate here | Not estimated from a biased exact subset | — |
+| 15 | 200 | ≥55.305 (sum ≥11,061); 38 exact | Not estimated from a biased exact subset | — |
 | 20 | 200 | 141.850–172.020 | 167.91 | 822 |
 | 25 | 200 | 200.505–276.280 | 269.92 | 1,271 |
 | 30 | 200 | 301.765–407.255 | 395.96 | 2,259 |
@@ -51,6 +51,8 @@ The previously replayed [baseline audit](https://github.com/TryDotAtwo/astra-res
 | 75 | 200 | 2,071.595–2,777.035 | 2,610.98 | 33,210 |
 | 100 | 200 | 3,775.095–5,053.985 | 4,682.12 | 74,373 |
 | Four other strata | 800 total | Not available per stratum | Not calculated | — |
+
+The [n=15 floor](../../notes/2026-12-01/1212.md) uses all 200 inputs, not just the certified subset. Summing the recovered disjoint group floors gives a conservative full-score interval **[1,487,017, 2,480,593]**; five groups still contribute only a zero lower bound to this bookkeeping. This is separate from the model forecast and does not establish a gap of five percent.
 
 The n=20 aggregate lower bound is conservative and predates the last three exact rows. Extending the same model to the verified n=25 stratum gives **2,357,825** in place of the earlier five-size **2,359,096** scenario, with **1,201** other rows held at incumbent lengths. Both round to ≈2.36M. The smaller number is not evidence that a better route was found. To complete the breakdown, load the official test and accepted submission, join by `initial_state_id`, validate each permutation and replay, then publish counts and strict intervals per size and per row; do not copy the same mean onto every row as an instance-specific estimate.
 
