@@ -1,6 +1,6 @@
 # Rapaport M2 · empirical diameter and Kaggle optimum forecast
 
-Snapshot: 2026-12-01 UTC. **2,480,593 moves replayed; 2,345,706 modeled; strict interval 1,853,679–2,480,593.** These are three different statements. No new submission is implied.
+Snapshot: 2026-12-01 UTC. **2,480,593 moves replayed; 2,345,706 modeled; strict interval 1,854,658–2,480,593.** These are three different statements. No new submission is implied.
 
 ## Actual competition inputs
 
@@ -10,24 +10,24 @@ The [active Kaggle competition](https://www.kaggle.com/competitions/cayley-py-ra
 |---:|---:|---:|---:|---:|---:|
 | 5 | 1 | 4 | 4 | 4 | 0 |
 | 12 | 200 | 10,917 | 10,917 | 10,917 | 0 |
-| 15 | 200 | 12,903 | 18,057 | 18,047 | 10 |
+| 15 | 200 | 13,653 | 18,057 | 18,047 | 10 |
 | 16 | 200 | 14,987 | 20,932 | 20,749 | 183 |
 | 20 | 200 | 28,440 | 34,404 | 33,643 | 761 |
 | 25 | 200 | 40,425 | 55,256 | 54,095 | 1,161 |
-| 30 | 200 | 60,124 | 81,451 | 79,364 | 2,087 |
+| 30 | 200 | 60,353 | 81,451 | 79,364 | 2,087 |
 | 35 | 200 | 83,391 | 112,039 | 109,450 | 2,589 |
 | 40 | 200 | 111,629 | 150,485 | 144,352 | 6,133 |
 | 45 | 200 | 142,877 | 191,962 | 184,071 | 7,891 |
 | 50 | 200 | 178,097 | 238,882 | 228,606 | 10,276 |
 | 75 | 200 | 414,619 | 555,407 | 523,533 | 31,874 |
 | 100 | 200 | 755,266 | 1,010,797 | 938,875 | 71,922 |
-| **All** | **2,401** | **1,853,679** | **2,480,593** | **2,345,706** | **134,887** |
+| **All** | **2,401** | **1,854,658** | **2,480,593** | **2,345,706** | **134,887** |
 
-The lower column is the sum of row-level admissible floors. Start with the [paid swap-and-motion floor](exact-free-cursor-swap-floor.md) at every terminal frame, strengthen it by [charging first and last exchange access](../../notes/2026-12-01/1422.md), and substitute exact distances at the 282 publicly identifiable certified rows (1 at n=5, 200 at n=12, 81 at n=20). Also use the 318 lower bound for [row 1109](../../notes/2026-12-01/1328.md), after matching its literal permutation. The [full certificate register](kaggle-optimality-register.md) records 38 more exact n=15 rows whose IDs were not listed in the published source; do not guess these IDs. This yields a conservative interval, not a closeness certificate.
+The strict lower column uses row-level admissible floors and two aggregate-only improvements. Start with the [paid swap-and-motion floor](exact-free-cursor-swap-floor.md) at every terminal frame, strengthen it by [charging first and last exchange access](../../notes/2026-12-01/1422.md), and substitute exact distances at the 282 publicly identifiable certified rows (1 at n=5, 200 at n=12, 81 at n=20). Also use the 318 lower bound for [row 1109](../../notes/2026-12-01/1328.md), after matching its literal permutation. The [full certificate register](kaggle-optimality-register.md) records 38 more exact n=15 rows whose IDs were not listed in the published source; do not guess these IDs. Their total contribution above the per-row floors is at least the sum of the 38 smallest gaps between incumbent and certified lower bound in the n=15 group: 750. At n=30 retain the [previously certified lower subtotal 60,353](../../notes/2026-12-01/0502.md) for all 200 inputs of this same competition (accepted group subtotal 81,451), rather than the newest per-row subtotal 60,124. Do not stack individual and aggregate improvements from the same size without a matched breakdown. The CSV's explicit per-ID floors still sum to 1,853,679; these cohort-only facts add 979 to the overall floor without assigning new individual certificates. This yields a conservative interval, not a closeness certificate.
 
 ## Diameter and uniform mean are different
 
-The diameter is a maximum. An optimal competition score is the sum of exact distances on the **specific** test permutations, not a sum of diameters. The earlier finite-diameter fit is D(n)≈0.58160 n²−0.85276 n (n=8–13 and 16), or D(n)≈(9/16)n²−0.6390 n with the quadratic coefficient fixed to the [room's unproved candidate limit](https://dlgt.io/rooms/cayley/). The latter predicts roughly D(100)=5,561. Neither model supplies the optimal score. The room reports exact D(16)=134.
+The diameter is a maximum. An optimal competition score is the sum of exact distances on the **specific** test permutations, not a sum of diameters. The earlier finite-diameter fit is D(n)≈0.58160 n²−0.85276 n (n=8–13 and 16), or D(n)≈(9/16)n²−0.6390 n with the quadratic coefficient fixed to the [room's unproved candidate limit](https://dlgt.io/rooms/cayley/). The latter predicts roughly D(100)=5,561. Neither model supplies the optimal score. The room reports exact D(16)=134. Independently of the fit, the [uniform-input theorem](https://github.com/TryDotAtwo/astra-research-journal/blob/64630804286e07eb24ddfdf179d6055623683605/artifacts/rapaport-atlas/uniform-distance-floor.md) proves an asymptotic lower coefficient of 5/12 for typical distance. It neither proves the limit nor gives a finite Kaggle bound.
 
 For the typical distance, use μ(n)=Σ_d d·layers_n[d]/n! on the [published n=7–13 layer vectors](https://github.com/cayleypy/cayleypy/blob/c3a7fbee5eca7586d60ef2b83cc645e958bd6f06/cayleypy/data/rapaport_m2_cayley_growth.csv) and [Graph BFS Atlas ordinary n=14/15 layers](https://huggingface.co/datasets/TryDotAtwo/graph-bfs-atlas/blob/028759f6de106bd491396dd6a6598000e5295301/rapaport-m2-layers.csv). Both new complete vectors have contiguous depths and total n!. Their weighted counts and moments matched five cached Atlas revisions.
 
