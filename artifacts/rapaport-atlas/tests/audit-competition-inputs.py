@@ -171,14 +171,17 @@ def sha(path, expected):
 def audit(test, solution, expected_rows=None, expected_total=None, endpoints=False):
     if test.resolve() == solution.resolve():
         raise ValueError("provide two independent CSV inputs")
-    t = read_keyed(test, ["initial_state_id"], ["state_size", "initial_state"])
+    t = read_keyed(test, ["initial_state_id", "id"], [])
     s = read_keyed(solution, ["initial_state_id", "id"], ["solution"])
     if t.keys() != s.keys() or not t or (expected_rows is not None and len(t) != expected_rows):
         raise ValueError("input and solution ID populations do not match expectations")
     groups, rows, models, bases = defaultdict(list), [], {}, set()
     for ident, record in sorted(t.items()):
-        n = int(record["state_size"])
-        p, base = state_values(record["initial_state"], n)
+        n = int(record.get("state_size", record.get("n")))
+        p, base = state_values(record.get("initial_state", record.get("permutation")), n)
+        if s[ident].get("permutation") is not None:
+            if state_values(s[ident]["permutation"], n)[0] != p:
+                raise ValueError(f"embedded permutation mismatch at row {ident}")
         bases.add(base)
         word = tokens(s[ident]["solution"])
         if n not in models:
