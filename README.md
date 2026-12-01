@@ -31,9 +31,16 @@ The guides contain copy-ready prompts for the [CayleyPy Rapaport M2 room](https:
 
 ## Scientific reports
 
+- [1 December 2026 · Rapaport M2 (interim)](reports/rapaport-m2/2026-12-01.md)
+- [30 November 2026 · Rapaport M2](reports/rapaport-m2/2026-11-30.md)
+
 - [28 November 2026 · Rapaport M2](reports/rapaport-m2/2026-11-28.md)
 
 ## Six-hour research journals
+
+- [1 December 2026 · available six-hour blocks](journal/6hour/2026-12-01)
+- [30 November 2026 · all four blocks](journal/6hour/2026-11-30)
+- [Complete six-hour index](journal/6hour/README.md)
 
 - [29 November, 18:00–24:00 UTC: exact traffic, event jumps, and the movement-only bound](journal/6hour/2026-11-29/1800.md)
 - [29 November, 06:00–12:00 UTC: precedence cuts, permutation shells, and finite coverage audits](journal/6hour/2026-11-29/0600.md)
@@ -45,6 +52,9 @@ The guides contain copy-ready prompts for the [CayleyPy Rapaport M2 room](https:
 - [27 November, 18:00–24:00 UTC: mixing, frame bounds, and exact route checks](journal/6hour/2026-11-27/1800.md)
 
 ## Hourly research notes
+
+- [1 December 2026 · available hours](journal/hourly/2026-12-01)
+- [30 November 2026 · all 24 hours](journal/hourly/2026-11-30)
 
 - [28 November, 11:00 UTC: phase coverage and exact lift generation](journal/hourly/2026-11-28/1100.md)
 - [28 November, 10:00 UTC: cursor relaxations and circular lifts](journal/hourly/2026-11-28/1000.md)
