@@ -1,6 +1,6 @@
 # Rapaport M2 · empirical diameter and Kaggle optimum forecast
 
-Snapshot: 2026-12-01 UTC. **2,480,593 moves replayed; 2,345,706 modeled; strict interval 1,961,030–2,480,593.** These are three different statements. No new submission is implied.
+Snapshot: 2026-12-01 UTC. **2,480,593 moves replayed; 2,345,706 modeled; strict interval 1,980,559–2,480,593.** These are three different statements. No new submission is implied.
 
 ## Actual competition inputs
 
@@ -16,14 +16,14 @@ The [active Kaggle competition](https://www.kaggle.com/competitions/cayley-py-ra
 | 25 | 200 | 40,425 | 55,256 | 54,095 | 1,161 |
 | 30 | 200 | 60,353 | 81,451 | 79,364 | 2,087 |
 | 35 | 200 | 87,949 | 112,039 | 109,450 | 2,589 |
-| 40 | 200 | 118,073 | 150,485 | 144,352 | 6,133 |
-| 45 | 200 | 151,379 | 191,962 | 184,071 | 7,891 |
-| 50 | 200 | 188,960 | 238,882 | 228,606 | 10,276 |
-| 75 | 200 | 441,237 | 555,407 | 523,533 | 31,874 |
-| 100 | 200 | 804,653 | 1,010,797 | 938,875 | 71,922 |
-| **All** | **2,401** | **1,961,030** | **2,480,593** | **2,345,706** | **134,887** |
+| 40 | 200 | 119,450 | 150,485 | 144,352 | 6,133 |
+| 45 | 200 | 153,132 | 191,962 | 184,071 | 7,891 |
+| 50 | 200 | 191,134 | 238,882 | 228,606 | 10,276 |
+| 75 | 200 | 446,292 | 555,407 | 523,533 | 31,874 |
+| 100 | 200 | 813,823 | 1,010,797 | 938,875 | 71,922 |
+| **All** | **2,401** | **1,980,559** | **2,480,593** | **2,345,706** | **134,887** |
 
-The strict lower column uses row-level admissible floors and two aggregate-only improvements. For the 1,200 official rows at n=35, 40, 45, 50, 75 and 100, apply the [17-gap bound with truncated windows](../../notes/2026-12-01/1622.md) at the previously certified minimum exchange count over all terminal frames. The formula is monotone in that count, so it remains valid at the actual exchange count of an optimal route. Take the row-wise maximum with the prior paid lower bound; all 1,200 rows improve, adding 106,372 in total, but none becomes exact. No new bound exceeds the incumbent or the existing row-wise point model. The six other 200-row cohorts are outside this certificate's size range. Start with the [paid swap-and-motion floor](exact-free-cursor-swap-floor.md) at every terminal frame, strengthen it by [charging first and last exchange access](../../notes/2026-12-01/1422.md), and substitute exact distances at the 282 publicly identifiable certified rows (1 at n=5, 200 at n=12, 81 at n=20). Also use the 318 lower bound for [row 1109](../../notes/2026-12-01/1328.md), after matching its literal permutation. The [full certificate register](kaggle-optimality-register.md) records 38 more exact n=15 rows whose IDs were not listed in the published source; do not guess these IDs. Their total contribution above the per-row floors is at least the sum of the 38 smallest gaps between incumbent and certified lower bound in the n=15 group: 750. At n=30 retain the [previously certified lower subtotal 60,353](../../notes/2026-12-01/0502.md) for all 200 inputs of this same competition (accepted group subtotal 81,451), rather than the newest per-row subtotal 60,124. Do not stack individual and aggregate improvements from the same size without a matched breakdown. The recomputed explicit per-ID floors sum to 1,960,051; these cohort-only facts add 979 to the overall floor without assigning new individual certificates. This yields a conservative interval, not a closeness certificate.
+The strict lower column uses row-level admissible floors and two aggregate-only improvements. For the 1,200 official rows at n=35, 40, 45, 50, 75 and 100, apply the [17-gap bound with truncated windows](../../notes/2026-12-01/1622.md) at the previously certified minimum exchange count over all terminal frames. The formula is monotone in that count, so it remains valid at the actual exchange count of an optimal route. Take the row-wise maximum with the prior paid lower bound; all 1,200 rows improve, adding 106,372 in total, but none becomes exact. No new bound exceeds the incumbent or the existing row-wise point model. The six other 200-row cohorts are outside this certificate's size range. In the next step, the [22-gap refinement including endpoints](../../notes/2026-12-01/1652.md#finite-endpoint-refinement-verified-at-1701-utc) adds 19,529 more moves to the lower subtotal, improving each of the 1,000 inputs at n≥40 and proving no additional exact route. The size-35 cohort still uses the 17-gap bound. Start with the [paid swap-and-motion floor](exact-free-cursor-swap-floor.md) at every terminal frame, strengthen it by [charging first and last exchange access](../../notes/2026-12-01/1422.md), and substitute exact distances at the 282 publicly identifiable certified rows (1 at n=5, 200 at n=12, 81 at n=20). Also use the 318 lower bound for [row 1109](../../notes/2026-12-01/1328.md), after matching its literal permutation. The [full certificate register](kaggle-optimality-register.md) records 38 more exact n=15 rows whose IDs were not listed in the published source; do not guess these IDs. Their total contribution above the per-row floors is at least the sum of the 38 smallest gaps between incumbent and certified lower bound in the n=15 group: 750. At n=30 retain the [previously certified lower subtotal 60,353](../../notes/2026-12-01/0502.md) for all 200 inputs of this same competition (accepted group subtotal 81,451), rather than the newest per-row subtotal 60,124. Do not stack individual and aggregate improvements from the same size without a matched breakdown. The recomputed explicit per-ID floors sum to 1,979,580; these cohort-only facts add 979 to the overall floor without assigning new individual certificates. This yields a conservative interval, not a closeness certificate.
 
 ## Diameter and uniform mean are different
 
