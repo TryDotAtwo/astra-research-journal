@@ -1,8 +1,8 @@
-// Usage: node check-row-1109-paid-budget.mjs [cap; default 314]
+// Usage: node check-row-1109-paid-budget.mjs [cap; default 317]
 // Exit without a certificate if any search reaches its node limit.
 import {readFileSync} from "node:fs";
 const fixture=readFileSync(new URL("./reproduce-row-1109-jump-witness.mjs",import.meta.url),"utf8");
-const cap=Number(process.argv[2]??314);
+const cap=Number(process.argv[2]??317);
 if(!Number.isSafeInteger(cap)||cap<0)throw Error("invalid cap");
 
 const p=JSON.parse(fixture.match(/initial=(\[[\d,]+\])/)[1]), word=fixture.match(/const word="([IKS]+)"/)[1],n=p.length,N=2*n,id=Array.from({length:n},(_,i)=>i);
@@ -16,7 +16,7 @@ const edge=a=>a.slice().sort((x,y)=>x-y).join();
 for(let j=0;j<N;j++)if(edge(frames[j].slice(0,2))!==edge([ring[j>>1],ring[((j>>1)+1)%n]]))throw Error("head phase convention");
 const dist=(a,b)=>Math.min(Math.abs(a-b),N-Math.abs(a-b));
 const forbidden=["111","11211","112121"], memo=new Map(),cmemo=new Map();
-function next(s,g){const x=s+Math.min(g,3);return forbidden.some(f=>x.endsWith(f))?null:x.slice(-5);}
+const pref=[...new Set(forbidden.flatMap(f=>Array.from({length:f.length},(_,i)=>f.slice(0,i))))].sort((a,b)=>b.length-a.length);const tab=new Map(pref.map(s=>[s,[1,2,3].map(g=>{const x=s+g;return forbidden.some(f=>x.endsWith(f))?null:pref.find(p=>x.endsWith(p));})]));function next(s,g){return tab.get(s)[Math.min(g,3)-1];}
 function floor(k,s){
  if(k===0)return 0;
  const key=k+"|"+s;if(memo.has(key))return memo.get(key);
@@ -35,13 +35,13 @@ for(let h=0;h<N;h++){
  const P0=ring.map(x=>idx[frames[h][p[x]]]), C=exchanges(P0);
  for(let m=C;m<=cap;m+=2){
   let b=cap-m;b-=(b-h)&1;if(b<Math.max(dist(0,h),Math.ceil((3*m-5)/2),0))break;
-  const seen=new Set();let visits=0;
+  const seen=new Map();let visits=0;
   function found(P,x,m,b,s,prev){
    if(b<dist(x,h)||floor(Math.max(0,m-(prev<0?1:0)),s)>b)return false;
    if(m===0)return P.every((v,i)=>i===v);
-   const key=[P.join(),x,m,b,s,prev].join("|");
-   if(seen.has(key))return false;
-   seen.add(key); visits++;if(visits>250000)throw Error("node cap");
+   const key=[P.join(),x,m,s,prev].join("|");
+   if((seen.get(key)??-1)>=b)return false;
+   seen.set(key,b); visits++;if(visits>250000)throw Error("node cap");
    if(exchanges(P)>m)return false;
    for(let i=0;i<n;i++){
     if(i===prev)continue;
