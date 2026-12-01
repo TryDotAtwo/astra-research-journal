@@ -70,3 +70,12 @@ When A and B have disjoint label sets, the test for order A then B fails exactly
 Indeed a quotient cycle must pass through the contracted A, since every edge before contraction points forward in source order. The corresponding A-to-A path must use at least one reservation edge inside B; P alone makes A an antichain. Before the first reservation edge and after the last, transitivity gives an incoming and an outgoing comparison in P. The intervening path is forward in source order, so its endpoints in B can be joined directly by a reserved comparison. The displayed chain is also sufficient to obstruct contiguity.
 
 The compressed test agreed with quotient acyclicity on all 24,250 six-label instances tested, including 876 vetoes. Both orders can be vetoed even for disjoint triples: [a six-label witness](../../notes/2026-12-01/1012.md). This two-block rule does not certify larger schedules.
+
+
+## A linear scan for the first-block veto
+
+Fix a proposed first block A and pairwise label-disjoint later blocks. Preserve the non-inversion poset P and reserve source order inside each later block. As in the [first-step test](../../notes/2026-12-01/1002.md), failure means that the augmented DAG has a directed path between two distinct A labels; contracting A closes that path into a cycle.
+
+Scan labels in source order. Keep the minimum target position among labels already reachable from any earlier member of A, and one flag per later block saying it contains a reachable label. A label y is reachable by a non-inversion edge exactly when its target position exceeds that minimum. It is reachable by a reservation edge exactly when its later-block flag is set. Before adding y as a fresh source if y belongs to A, check whether it was already reached. This is equivalent to explicit DAG reachability by induction. A stored predecessor for the minimum and for each flagged block also recovers a witness. Given target positions and disjoint block labels, time and space are O(n), rather than listing all O(n²) edges.
+
+The scan matched explicit forward reachability on 6,043 bounded selected controls with disjoint two-label blocks (including 197 rejections). This decides only whether the first block can be exposed with the reservations intact, not whether all ensuing blocks can be scheduled, how much paid motion is needed, or the diameter. For explicit examples where all r blocks can be needed in a witness, see the [sharp 2r+2 bound](../../notes/2026-12-01/1022.md).
