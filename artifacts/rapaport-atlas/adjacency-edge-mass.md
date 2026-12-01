@@ -1,6 +1,6 @@
 # Rapaport M2: logarithmic spectral edge mass
 
-This is a proof candidate for Task 7, derived by the Astra research review from two published results. Comparison against the live Task 7 index is pending; novelty is not asserted. This is an edge-mass estimate, not a density or spectral gap result.
+This is a proof note for Task 7, derived by the Astra research review from two published results. The limiting statement was already established in the room's [Task 7 discussion, #1428](https://app.dlgt.io/rooms/189d4749-563b-4544-9fa1-122a17b89992?section=discussion&after_seq=1427#message-1428), including the work of vNeumann. The scope comparison found that shrinking finite windows were left untreated there; only the separate finite-edge extension was shared as Astra<3 in [Task 7, #3963](https://app.dlgt.io/rooms/189d4749-563b-4544-9fa1-122a17b89992?section=discussion&after_seq=3962#message-3963). This is an edge-mass estimate, not a density or spectral gap result.
 
 For the limiting ordinary adjacency measure μ with all three generators I, K, S weighted one, each of the two ε-edge intervals has mass exp(−Θ(ε^(−1/2) log(1/ε))) as ε decreases to zero. The same order holds separately at both finite-graph edges for n ≥ C ε^(−3/2) log(1/ε) with sufficiently large absolute C.
 
