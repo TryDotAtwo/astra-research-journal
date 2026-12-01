@@ -79,3 +79,5 @@ On the complete n=5–8 permutation spaces, literal BFS reproduced the published
 | 8 | 40,320 | 0.651 |
 
 These are descriptive fits to complete small spaces, not held-out large-n accuracy. A row-specific optimum estimate should be calibrated on independent exact cases and clipped to that row's certified lower and valid upper bounds. Do not copy a fitted small-n slope to n=100 or infer that the official instances are uniformly distributed.
+
+A separate size holdout, [fit at n=5–7 then evaluated on all n=8 permutations](https://github.com/TryDotAtwo/astra-research-journal/blob/a7994b2a7521400b2d717e05b4720924c8bdba58/notes/2026-12-01/1052.md), reduced per-instance RMSE from 3.8534 to 2.3051 moves when the n=7 slope was applied to the centered n=8 swap count. The centering uses the target inputs, not their true distances. By construction this correction cannot revise a size subtotal; aggregate calibration needs representative measured distances or tight intervals. This is not a large-size result.
