@@ -1,61 +1,65 @@
-// Input p[j] is the desired site of the token at current site j, in IK
-// cycle coordinates. This is a constructive upper bound, not an optimizer.
+// p[j] is the desired site of the token currently at j, in IK cycle order.
+// planRepair emits a paid frame-returning word in O(n + word.length) time.
+// checkRepair separately replays it on literal physical site permutations.
 "use strict";
 const assert = require("node:assert/strict");
+const {displacement} = require("./check-task9-frame-displacement.js");
 const mod=(x,n)=>(x%n+n)%n;
-const circleDist=(x,y,n)=>Math.min(mod(x-y,n),mod(y-x,n));
+function bestCut(p){const n=p.length,v=Array(n+1).fill(0);let base=0;for(let a=0;a<n;a++){const lo=Math.min(a,p[a]),hi=Math.max(a,p[a]),d=hi-lo;base+=d;if(d){v[lo+1]+=n-2*d;v[hi+1]-=n-2*d;}}const costs=Array(n);for(let c=0;c<n;c++){base+=v[c];costs[c]=base;}return costs;}
 
-function checkRepair(p) {
+function planRepair(p) {
   const n=p.length;
-  assert(n>=3 && new Set(p).size===n && p.every(x=>Number.isInteger(x)&&x>=0&&x<n));
-  const F=p.reduce((s,x,j)=>s+circleDist(x,j,n),0);
-  let Fstar=F, foot=Infinity, cut=0;
-  for(let c=0;c<n;c++){
-    const v=p.reduce((s,x,j)=>s+Math.abs(mod(x-c,n)-mod(j-c,n)),0);
-    if(v<foot){foot=v;cut=c;}
-    for(const sign of [1,-1]){
-      Fstar=Math.min(Fstar,p.reduce((s,x,j)=>s+circleDist(x,sign*j+c,n),0));
-    }
-  }
+  const {F,Fstar,frame:alignedFrame}=displacement(p);
+  const cutCosts=bestCut(p);
+  let cut=0;
+  for(let c=1;c<n;c++)if(cutCosts[c]<cutCosts[cut])cut=c;
+  const foot=cutCosts[cut];
   assert(foot<=2*F);
-  const I=x=>x%2 ? x-1 : x+1<n ? x+1 : x;
-  const K=x=>x===0 ? x : x%2 ? (x+1<n ? x+1 : x) : x-1;
-  const S=x=>x===0 ? 1 : x===1 ? 0 : x;
-  const chart=[0];
-  for(let j=1;j<n;j++)chart.push(I(K(chart[j-1])));
-  assert.equal(new Set(chart).size,n);
-  let board=Array(n);
-  for(let j=0;j<n;j++)board[chart[j]]=chart[p[j]];
   let frame=0, swaps=0;
   const word=[];
-  function emit(letter,map){
-    const after=Array(n);
-    for(let k=0;k<n;k++)after[map(k)]=board[k];
-    board=after;
-    word.push(letter);
-  }
   function rotate(want){
     let steps=mod(want-frame,n);
     if(steps>n/2)steps-=n;
-    while(steps>0){emit("K",K);emit("I",I);steps--;}
-    while(steps<0){emit("I",I);emit("K",K);steps++;}
+    while(steps>0){word.push("K","I");steps--;}
+    while(steps<0){word.push("I","K");steps++;}
     frame=mod(want,n);
   }
   const line=Array.from({length:n},(_,j)=>mod(p[mod(j+cut,n)]-cut,n));
   for(let i=1;i<n;i++){
     for(let j=i;j>0&&line[j-1]>line[j];j--){
       rotate(-(j-1+cut));
-      emit("S",S);
+      word.push("S");
       [line[j-1],line[j]]=[line[j],line[j-1]];
       swaps++;
     }
   }
   rotate(0);
   assert.equal(frame,0);
-  assert(board.every((x,j)=>x===j),"literal named endpoint");
+  assert(line.every((x,j)=>x===j),"sorted line");
   assert(swaps<=foot && 2*swaps>=F);
   assert(word.length<=10*F+4*n);
-  return {F,Fstar,cut,swaps,word:word.join("")};
+  return {F,Fstar,alignedFrame,cut,swaps,word:word.join("")};
+}
+
+function checkRepair(p) {
+  const r=planRepair(p), n=p.length;
+  const I=x=>x%2 ? x-1 : x+1<n ? x+1 : x;
+  const K=x=>x===0 ? x : x%2 ? (x+1<n ? x+1 : x) : x-1;
+  const S=x=>x===0 ? 1 : x===1 ? 0 : x;
+  const chart=[0];
+  for(let j=1;j<n;j++)chart.push(I(K(chart[j-1])));
+  assert.equal(new Set(chart).size,n);
+  let board=Array(n), frame=Array.from({length:n},(_,j)=>j);
+  for(let j=0;j<n;j++)board[chart[j]]=chart[p[j]];
+  for(const letter of r.word){
+    const g={I,K,S}[letter], after=Array(n);
+    for(let j=0;j<n;j++)after[g(j)]=board[j];
+    board=after;
+    if(letter!=="S")frame=frame.map(g);
+  }
+  assert(frame.every((x,j)=>x===j),"literal frame return");
+  assert(board.every((x,j)=>x===j),"literal named endpoint");
+  return r;
 }
 
 if(require.main===module){
@@ -69,4 +73,5 @@ if(require.main===module){
   }
   console.log(`Passed ${passed} literal paid-move replays with frame return.`);
 }
-module.exports={checkRepair};
+module.exports={planRepair,checkRepair};
+
