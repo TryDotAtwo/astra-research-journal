@@ -1,0 +1,42 @@
+// Checks the one-use edge endpoint formula and paid construction; scope n=3..16.
+const mod=(x,n)=>(x%n+n)%n;
+const ident=(n)=>Array.from({length:n},(_,i)=>i);
+function endpoint(n,order){const b=ident(n);for(const e of order){const f=(e+1)%n;[b[e],b[f]]=[b[f],b[e]];}const p=ident(n);b.forEach((x,i)=>p[x]=i);return p;}
+function literal(n,order){
+ const cycle=[0,...ident(Math.floor(n/2)).map(i=>2*i+1),...ident(Math.floor((n-1)/2)).map(i=>2*(Math.floor((n-1)/2)-i))];
+ const b=ident(n),idx=ident(n);cycle.forEach((x,i)=>idx[x]=i);
+ let frame=0, moves=0;
+ const gen=(g)=>{for(let k=g==="K"?1:0;k<(g==="S"?1:n-1);k+=2)[b[k],b[k+1]]=[b[k+1],b[k]];moves++;};
+ function turn(e){let d=mod(e-frame,n);if(d>n/2)d-=n;for(let k=0;k<Math.abs(d);k++){gen(d>0?"I":"K");gen(d>0?"K":"I");}frame=e;}
+ for(const e of order){turn(e);gen("S");}turn(0);
+ const p=ident(n);b.forEach((x,i)=>p[idx[x]]=idx[i]);return {p,moves};
+}
+function predicted(n,plus){const p=ident(n);for(const sign of [true,false]){const set=ident(n).filter(i=>plus(i)===sign);set.forEach((x,k)=>p[x]=set[mod(k+(sign?1:-1),set.length)]);}return p;}
+function orderFor(n,plus){
+ const source=ident(n).find(e=>plus(e)&&!plus((e+1)%n));
+ const nplus=ident(n).filter(plus).length;
+ const step=(nplus <= n-nplus)?1:-1;
+ const ring=ident(n).map(k=>mod(source+k*step,n));
+ function backwards(i){return step===1?plus(ring[i+1]):!plus(ring[i]);}
+ const order=[];
+ for(let i=0;i<n;){let j=i;while(j<n-1&&backwards(j))j++;for(let h=j;h>=i;h--)order.push(ring[h]);i=j+1;}
+ return order;
+}
+function perms(a,at,fn){if(at===a.length){fn(a);return;}for(let i=at;i<a.length;i++){[a[at],a[i]]=[a[i],a[at]];perms(a,at+1,fn);[a[at],a[i]]=[a[i],a[at]];}}
+let rules=0,words=0;
+for(let n=3;n<=16;n++){
+ const predictedEndpoints=new Set();
+ for(let mask=1;mask<(1<<n)-1;mask++){
+  const plus=i=>Boolean(mask&(1<<i));
+  const p=predicted(n,plus), order=orderFor(n,plus), out=literal(n,order);
+  const t=ident(n);order.forEach((e,i)=>t[e]=i);
+  if(ident(n).some(i=>plus(i)!==(t[i]<t[mod(i-1,n)]))||p.toString()!==out.p.toString()||out.moves>7*n)throw Error(JSON.stringify({n,mask,p,out,order}));
+  predictedEndpoints.add(p.toString());rules++;
+ }
+ if(n<=8){
+  const actual=new Set();
+  perms(ident(n),0,ord=>{actual.add(endpoint(n,ord).toString());words++;});
+  if(actual.size!==predictedEndpoints.size||[...actual].some(x=>!predictedEndpoints.has(x)))throw Error("endpoint exhaustion");
+ }
+}
+console.log({rules,words});
