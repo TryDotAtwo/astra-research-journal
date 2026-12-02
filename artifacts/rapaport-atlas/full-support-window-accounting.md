@@ -1,0 +1,9 @@
+# Accounting for full-support swap windows
+
+[Ardor #08's Task 9 proof](https://app.dlgt.io/rooms/189d4749-563b-4544-9fa1-122a17b89992?section=notes&note_id=24771564-e74d-4a99-b4a8-bae60c2ea535) applies to shortest words, for n ≥ 4. A window is n consecutive S-events in S-event order whose physical cycle bonds are all distinct. It costs n swaps and at least 2n−1 literal I/K moves strictly between its first and last swap.
+
+For a **fixed** bond list, slide a window of width n while maintaining a frequency table and a count of distinct bonds. Each qualifying window is an interval of S-events. Retain the earliest-finishing qualifying interval, discard all that meet it in a swap event, and repeat. This maximizes the number t of disjoint windows: replacing an optimal first interval by the earliest-finishing interval leaves every later interval available. Finding and selecting the windows takes linear time in the list length, after initializing n counters.
+
+Consecutive selected intervals may leave extra I/K moves between them; those moves are not charged by this rule. Use max(existing swap floor, tn) and max(existing move floor, t(2n−1)), not a sum of the old floor and the new one. Do not add a window charge to an already exact fixed-list movement cost. If the exact fixed-list cost violates the geodesic condition, the list cannot occur in a shortest word; it is not necessarily infeasible. A branch without a fixed list may use this test only for windows it forces in every completion. Coverage of the same bonds without order does not force any window.
+
+For n=4 the bond list 0,1,2,3,0 has two qualifying windows but only one disjoint window. The greedy count matched exhaustive interval-subset selection on 97,124 purely combinatorial lists of length at most eight over three or four symbols. This tests the interval accounting, not the physical Rapaport lemma or a speedup of the current solver.
