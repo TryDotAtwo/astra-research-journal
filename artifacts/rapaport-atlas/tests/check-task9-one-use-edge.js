@@ -23,12 +23,46 @@ function orderFor(n,plus){
  return order;
 }
 function perms(a,at,fn){if(at===a.length){fn(a);return;}for(let i=at;i<a.length;i++){[a[at],a[i]]=[a[i],a[at]];perms(a,at+1,fn);[a[at],a[i]]=[a[i],a[at]];}}
+
+// p[j] is the target site of the token at j, in IK cycle coordinates.
+// Null means no exact labelled endpoint in this restricted one-use class.
+function oneUseSchedule(p){
+ const n=p.length;
+ if(n<3||new Set(p).size!==n||p.some(x=>!Number.isInteger(x)||x<0||x>=n))throw Error("Expected a permutation on at least three sites.");
+ const group=Array(n).fill(-1); let count=0;
+ for(let j=0;j<n;j++)if(group[j]===-1){
+  if(count===2)return null;
+  for(let k=j;group[k]===-1;k=p[k])group[k]=count;
+  count++;
+ }
+ if(count!==2)return null;
+ for(let id=0;id<2;id++){
+  const plus=i=>group[i]===id;
+  if(predicted(n,plus).some((x,j)=>x!==p[j]))continue;
+  const order=orderFor(n,plus), parts=[];let exposed=0;
+  function turn(e){
+   let d=mod(e-exposed,n);if(d>n/2)d-=n;
+   parts.push(d>=0?"IK".repeat(d):"KI".repeat(-d));exposed=e;
+  }
+  for(const e of order){turn(e);parts.push("S");}turn(0);
+  return {order,word:parts.join("")};
+ }
+ return null;
+}
+
+if(require.main===module){
+if(oneUseSchedule(ident(8))!==null || oneUseSchedule([1,2,3,0,5,6,7,4])!==null)
+ throw Error("bad endpoints passed");
 let rules=0,words=0;
 for(let n=3;n<=16;n++){
  const predictedEndpoints=new Set();
  for(let mask=1;mask<(1<<n)-1;mask++){
   const plus=i=>Boolean(mask&(1<<i));
   const p=predicted(n,plus), order=orderFor(n,plus), out=literal(n,order);
+  const candidate=oneUseSchedule(p);
+  if(!candidate || candidate.word.length!==literal(n,candidate.order).moves ||
+     endpoint(n,candidate.order).toString()!==p.toString() || candidate.word.length>7*n)
+    throw Error("public API mismatch");
   const t=ident(n);order.forEach((e,i)=>t[e]=i);
   if(ident(n).some(i=>plus(i)!==(t[i]<t[mod(i-1,n)]))||p.toString()!==out.p.toString()||out.moves>7*n)throw Error(JSON.stringify({n,mask,p,out,order}));
   predictedEndpoints.add(p.toString());rules++;
@@ -40,3 +74,6 @@ for(let n=3;n<=16;n++){
  }
 }
 console.log({rules,words});
+
+}
+module.exports={oneUseSchedule};
