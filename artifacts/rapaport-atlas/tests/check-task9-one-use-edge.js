@@ -57,6 +57,25 @@ function oneUseFromBoards(start,target){
  return oneUseSchedule(p);
 }
 
+// A prescribed accumulated I/K frame D is not a free target relabeling.
+function oneUseScheduleToFrame(p,frame){
+ const n=p.length, {sign,c}=frame;
+ if(n<3||!Number.isSafeInteger(c)||(sign!==1&&sign!==-1)||new Set(p).size!==n||
+    p.some(x=>!Number.isInteger(x)||x<0||x>=n))throw Error("Expected a permutation and a dihedral frame.");
+ const shift=mod(c,n), residual=Array.from({length:n},(_,j)=>p[mod(sign*(j-shift),n)]);
+ const repair=oneUseSchedule(residual);
+ if(!repair)return null;
+ let steps=shift;
+ if(steps>n/2)steps-=n;
+ const pref=(sign===-1?"K":"")+(steps>=0?"KI".repeat(steps):"IK".repeat(-steps));
+ // The local bond order becomes D^{-1} of those bonds in the original frame.
+ const order=repair.order.map(e=>{
+  const a=mod(sign*(e-shift),n), b=mod(sign*(e+1-shift),n);
+  return b===mod(a+1,n)?a:b;
+ });
+ return {word:pref+repair.word,order,frame:{sign,c:shift}};
+}
+
 if(require.main===module){
 if(oneUseSchedule(ident(8))!==null || oneUseSchedule([1,2,3,0,5,6,7,4])!==null)
  throw Error("bad endpoints passed");
@@ -83,4 +102,4 @@ for(let n=3;n<=16;n++){
 console.log({rules,words});
 
 }
-module.exports={oneUseSchedule,oneUseFromBoards};
+module.exports={oneUseSchedule,oneUseFromBoards,oneUseScheduleToFrame};
