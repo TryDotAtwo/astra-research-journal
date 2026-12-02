@@ -22,6 +22,10 @@ Each row gives the partition, regular exponent d, and characteristic polynomial 
 1,1,1,1,1,1,1 | 1 | 1 3
 ```
 
+## Structural cross-check: conjugate partitions
+
+When n≡3 mod 4, each of the two ordinary matchings has an odd number of swaps, and S is also odd. Tensoring a Specht module with the sign representation conjugates its partition and negates the adjacency block. If d is the block dimension, the two monic polynomials satisfy `χ_λ′(x)=(-1)^d χ_λ(-x)`; in descending order the coefficient of index j changes by `(-1)^j`. This is an exact convention check, not a substitute for the block calculation. It does not apply as an all-negative twist for mixed generator parity.
+
 The following standalone JavaScript uses exact BigInt arithmetic and runs under Node.js. It checks all Coxeter relations in each rational seminormal block and independently counts identity words in the ordinary generators to verify regular traces through degree 36.
 
 ```js
@@ -95,6 +99,12 @@ for(let k=1;k<=36;k++){
 }
 check(blocks.reduce((a,b)=>a+b.d*b.d,0)===5040,"degree");
 for(let k=0;k<=36;k++)check(blocks.reduce((a,b)=>a+BigInt(b.d)*b.moments[k],0n)===5040n*walks[k],"regular moment "+k);
+const byPartition=new Map(blocks.map(b=>[b.p.join(","),b]));
+for(const b of blocks){
+ const pT=Array.from({length:b.p[0]},(_,j)=>b.p.filter(x=>x>j).length);
+ const conjugate=byPartition.get(pT.join(","));
+ check(conjugate && conjugate.d===b.d && b.coeff.every((c,j)=>conjugate.coeff[j]===(j%2?-c:c)), "sign-twist parity");
+}
 function multRoot(coeff,x){
  let m=0;
  while(coeff.length>1){const q=[coeff[0]];for(let j=1;j<coeff.length-1;j++)q.push(coeff[j]+x*q[j-1]);if(coeff.at(-1)+x*q.at(-1)!==0n)break;m++;coeff=q;}
