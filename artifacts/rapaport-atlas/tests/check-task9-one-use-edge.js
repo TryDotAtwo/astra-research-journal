@@ -76,6 +76,30 @@ function oneUseScheduleToFrame(p,frame){
  return {word:pref+repair.word,order,frame:{sign,c:shift}};
 }
 
+// Null means the 3n lower bound is not tight for this named endpoint
+// in the frame-returning one-use class. The equality shortcut needs n>=4.
+function oneUseAt3n(p){
+ const n=p.length;
+ if(n<4||new Set(p).size!==n||p.some(x=>!Number.isInteger(x)||x<0||x>=n))
+  throw Error("Expected a permutation on at least four sites.");
+ for(const first of ["I","K"])for(const lastZero of [false,true]){
+  let s=1,c=0;const order=[],word=[],seen=new Uint8Array(n);
+  for(let t=0;t<=2*n;t++){
+   const a=mod(-s*c,n),b=mod(s*(1-c),n),e=b===mod(a+1,n)?a:b;
+   if(!seen[e]&&(!lastZero||e!==0||t===2*n)){
+    seen[e]=1;order.push(e);word.push("S");
+   }
+   if(t<2*n){
+    const h=t%2===0?first:first==="I"?"K":"I";
+    word.push(h);s=-s;c=mod((h==="I"?1:0)-c,n);
+   }
+  }
+  if(order.length===n&&endpoint(n,order).every((x,j)=>x===p[j]))
+   return {order,word:word.join("")};
+ }
+ return null;
+}
+
 if(require.main===module){
 if(oneUseSchedule(ident(8))!==null || oneUseSchedule([1,2,3,0,5,6,7,4])!==null)
  throw Error("bad endpoints passed");
@@ -102,4 +126,4 @@ for(let n=3;n<=16;n++){
 console.log({rules,words});
 
 }
-module.exports={oneUseSchedule,oneUseFromBoards,oneUseScheduleToFrame};
+module.exports={oneUseSchedule,oneUseFromBoards,oneUseScheduleToFrame,oneUseAt3n};
