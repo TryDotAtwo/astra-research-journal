@@ -1,0 +1,9 @@
+# Task 6 · A paired covariance interval from certified distances
+
+Exact paid distances for every endpoint are sufficient but not necessary for a finite signed diagnostic. Fix a sample of m named endpoints, with optimally aligned displacements f_i and independently valid lower and upper bounds L_i≤x_i≤U_i on each exact paid distance. Pair by literal endpoint, root and unit I/K/S metric. Set w_i=f_i−mean(f). The empirical covariance (denominator m) of the paid distances and displacement is exactly (Σ_i w_i x_i)/m, because Σ_i w_i=0.
+
+For a lower bound, substitute L_i where w_i≥0 and U_i where w_i<0. For the upper bound reverse the substitutions. These endpoints are sharp over the Cartesian product of the intervals; dependence between the actual distances cannot invalidate the enclosure, although additional joint information can shrink it. The width is Σ_i |w_i|(U_i−L_i)/m. Therefore the endpoint with the largest weighted gap is the one whose exact value would remove the most uncertainty, if all tightness checks cost the same. If the interval still contains zero, the current data cannot certify a sign by this argument.
+
+As a small arithmetic check, the extrema matched exhaustive integer endpoint choices for 729 triples of intervals and centered weights (−5,1,4). For f=(1,2,3) and distance bounds [1,2], [2,9], [5,7], the covariance interval is [1,2]; refining the wide interval at mean displacement cannot change it.
+
+This is only a finite-sample interval, not a confidence interval, uniform asymptotic bound or evidence about paid variance by itself. The [displacement law](task6-displacement-limit.md) concerns uniform named permutations. A biased competition sample cannot establish a covariance result for that measure. Exact distances, when available, are represented by degenerate intervals. Do not substitute unverified route lengths for exact values.
