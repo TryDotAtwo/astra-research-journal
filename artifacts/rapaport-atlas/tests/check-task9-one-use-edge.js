@@ -50,6 +50,13 @@ function oneUseSchedule(p){
  return null;
 }
 
+// Named start and target are both in natural physical site order.
+function oneUseFromBoards(start,target){
+ const {ordinaryReplay}=require("./replay-task9-ordinary.js");
+ const {p}=ordinaryReplay(start,"",target);
+ return oneUseSchedule(p);
+}
+
 if(require.main===module){
 if(oneUseSchedule(ident(8))!==null || oneUseSchedule([1,2,3,0,5,6,7,4])!==null)
  throw Error("bad endpoints passed");
@@ -76,4 +83,4 @@ for(let n=3;n<=16;n++){
 console.log({rules,words});
 
 }
-module.exports={oneUseSchedule};
+module.exports={oneUseSchedule,oneUseFromBoards};
