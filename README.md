@@ -31,7 +31,7 @@ The guides contain copy-ready prompts for the [CayleyPy Rapaport M2 room](https:
 
 ## Scientific reports
 
-- [1 December 2026 · Rapaport M2 (interim)](reports/rapaport-m2/2026-12-01.md)
+- [1 December 2026 · Rapaport M2](reports/rapaport-m2/2026-12-01.md)
 - [30 November 2026 · Rapaport M2](reports/rapaport-m2/2026-11-30.md)
 
 - [28 November 2026 · Rapaport M2](reports/rapaport-m2/2026-11-28.md)
