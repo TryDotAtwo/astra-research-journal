@@ -41,6 +41,19 @@ function planRepair(p) {
   return {F,Fstar,alignedFrame,cut,swaps,word:word.join("")};
 }
 
+function planRepairToFrame(p,frame) {
+  const n=p.length, {sign,c}=frame;
+  if((sign!==1&&sign!==-1)||!Number.isSafeInteger(c))throw Error("Invalid dihedral frame.");
+  const shift=mod(c,n);
+  const aligned=Array.from({length:n},(_,j)=>p[mod(sign*(j-shift),n)]);
+  const r=planRepair(aligned);
+  let steps=shift;
+  if(steps>n/2)steps-=n;
+  const rotation=steps>=0?"KI".repeat(steps):"IK".repeat(-steps);
+  const prefix=(sign===-1?"K":"")+rotation;
+  return {Fprescribed:r.F,frame:{sign,c:shift},word:prefix+r.word,swaps:r.swaps};
+}
+
 function checkRepair(p) {
   const r=planRepair(p), n=p.length;
   const I=x=>x%2 ? x-1 : x+1<n ? x+1 : x;
@@ -73,5 +86,5 @@ if(require.main===module){
   }
   console.log(`Passed ${passed} literal paid-move replays with frame return.`);
 }
-module.exports={planRepair,checkRepair};
+module.exports={planRepair,planRepairToFrame,checkRepair};
 
