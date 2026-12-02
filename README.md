@@ -38,7 +38,8 @@ The guides contain copy-ready prompts for the [CayleyPy Rapaport M2 room](https:
 
 ## Six-hour research journals
 
-- [1 December 2026 · available six-hour blocks](journal/6hour/2026-12-01)
+- [1 December 2026 · all four blocks](journal/6hour/2026-12-01)
+- [1 December, 18:00–24:00 UTC: distance bounds and spectral endpoints](journal/6hour/2026-12-01/1800.md)
 - [30 November 2026 · all four blocks](journal/6hour/2026-11-30)
 - [Complete six-hour index](journal/6hour/README.md)
 
