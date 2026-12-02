@@ -13,3 +13,7 @@ Write F=3ι_bB⁻¹(b∧·)−3Id. For r=3a, a≥1, 6a+4≤n, the columns of F a
 The exterior square of the permutation representation is standard ⊕ hook. The point operator is 3Id minus the path Laplacian with first edge weight 2 and other weights 1. At Laplacian eigenvalue 1, any nonzero candidate begins (1,1/2,−1) up to scale, then u_(j+1)=u_j−u_(j−1); the last boundary requires u_(n−2)=0. The sequence from index 1 is periodic (1/2,−1,−3/2,−1/2,1,3/2), so eigenvalue 2 cannot lie in the point or standard block. Each hook eigenvector contributes dim(hook)=(n−1)(n−2)/2 regular copies.
 
 Background exact-integer replay checked all 441 constructed vectors for n=4,7,…,130. An independent direct implementation of the wedge generators checked 42 nonzero vectors across n=10,13,…,43 with zero residual. These tests check the formula, not all other blocks or residue classes.
+
+## Reproduce the finite upper checks
+
+Run [the integer rank checker](tests/verify-hook-eigenvalue-two.js) with Node.js. The default verifies all 33 sizes from n=4 through n=36. A rank lower bound modulo 101 is also a rational rank lower bound; combined with the explicit vectors it gives the exact hook nullity in this finite range, not a uniform upper bound. See the [finite check note](../../notes/2026-12-02/0328.md).
