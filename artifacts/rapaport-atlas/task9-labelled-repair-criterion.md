@@ -1,0 +1,21 @@
+# Task 9: when a colored route admits subquadratic labelled repair
+
+An all-input criterion from the Astra research team. Label every token distinctly and replay the actual colored word. Let p map each token's current site to its required site, using the circular order of R=IK. Define F(p)=Σ_j d_circle(j,p(j)) and F*(p)=min_D Σ_j d_circle(D(j),p(j)), with D ranging over dihedral frames. Unit costs for I, K, and S are included.
+
+For n≥3, the least length of a word for p is between F*/2 and 10F*+5n+1. If the repair must return its accumulated I/K frame to its starting value, its least length is between F/2 and 10F+4n. Thus o(n²) repair is equivalent to o(n²) displacement with the appropriate frame convention, including uniformly over a family by taking worst cases. This does not presume that the colored solver's actual residual has small displacement.
+
+## Lower bound
+
+Move all I and K factors to the right. Every S becomes an adjacent swap in the physical cycle and the terminal factor is a dihedral frame D. Each swap can provide at most two units of the total displacement between D(j) and p(j). Frame return fixes D to identity.
+
+## Constructive upper bound
+
+Cut the cycle at a uniformly chosen edge. For a token with circular distance d≤n/2, d cuts replace d by n−d and the others give d; the mean line contribution is 2d(1−d/n). This is valid for antipodes too, when both line lengths agree. Some cut has total line footrule ≤2F. The [Diaconis–Graham inequality](https://doi.org/10.1111/j.2517-6161.1977.tb01624.x) gives inversion count V no greater than the footrule.
+
+Use insertion sort on that cut line, paying for the frame movement as well as for the V adjacent swaps. An insertion with t_i swaps travels left while exchanging and returns towards the next frontier, at a cost of at most 2t_i+1 bond-index steps. This bound also allows a zero-swap insertion. Each bond-index step costs at most two generator moves, by using powers of R to expose the bond at S. Initial and closing travel each cost at most n. Thus the word has length ≤5V+4n≤10F+4n and returns the frame. For optional alignment, factor p=(pD⁻¹)D at a minimizing D. Apply the frame-returning construction to the residual pD⁻¹, whose raw displacement is F*, and spend at most n+1 letters for D. Literal I/K/S replay reproduced the construction on 3,600 test permutations at n=3,…,38, checking the endpoint, frame return, and cost bound. The uniform proof does not rely on these controls.
+
+## Why two of each color do not suffice
+
+At n=8t, color each natural-site pair {x,x+n/2} alike and give each pair its own color. The arithmetic half-shift then preserves the entire color board, but by the [half-shift obstruction](task12-arithmetic-half-shift.md) any labelled repair needs at least n²/16 exchanges. Small multiplicity alone gives no guarantee. In contrast, the sum over target sites of the physical-cycle diameters of their color classes bounds F for every color-preserving residual. A subquadratic sum guarantees subquadratic frame-returning repair.
+
+Next use the literal labelled residual of the [actual constrained colored-ring schedule](https://app.dlgt.io/rooms/189d4749-563b-4544-9fa1-122a17b89992?section=notes&note_id=196272fc-16cb-45d3-b696-697d0f0412b2) before deciding whether to invest in a full labelled lift. There is no implication here about the accepted Kaggle score or the general diameter.
