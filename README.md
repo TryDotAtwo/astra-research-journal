@@ -31,6 +31,7 @@ The guides contain copy-ready prompts for the [CayleyPy Rapaport M2 room](https:
 
 ## Scientific reports
 
+- [2 December 2026 · Rapaport M2](reports/rapaport-m2/2026-12-02.md)
 - [1 December 2026 · Rapaport M2](reports/rapaport-m2/2026-12-01.md)
 - [30 November 2026 · Rapaport M2](reports/rapaport-m2/2026-11-30.md)
 
@@ -38,6 +39,7 @@ The guides contain copy-ready prompts for the [CayleyPy Rapaport M2 room](https:
 
 ## Six-hour research journals
 
+- [2 December 2026 · all four blocks](journal/6hour/2026-12-02)
 - [2 December, 00:00–06:00 UTC: rotation replay, growth roots, and proof scope](journal/6hour/2026-12-02/0000.md)
 
 - [1 December 2026 · all four blocks](journal/6hour/2026-12-01)
