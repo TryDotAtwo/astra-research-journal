@@ -3,11 +3,10 @@
 Let X be the ordinary unit-cost I/K/S distance of a uniform permutation π on n ≥ 4 sites, with mean μ. Let U be a uniform unordered site pair independent of π, N = binom(n,2), and d = n(n−3)/2. Let R and S be the physical IK-cycle separations of U and πU. They are independent with common masses p_r = 2/(n−1), except p_{n/2} = 1/(n−1) for even n. Put k_rs = E[X | R=r,S=s]−μ and let b_rs(π) count unordered input pairs with these two separations.
 
 **Projection theorem.** The orthogonal projection of X−μ on the centered span of the b_rs is
-[
-Q(π) = rac{d}{N}sum_{r,s} b_{rs}(π) k_{rs},
-qquad
-operatorname{Var}(Q)=operatorname{Cov}(X,Q)=dsum_{r,s}p_rp_s k_{rs}^2.
-]
+
+- Q(π) = (d/N) Σᵣ,ₛ bᵣₛ(π) kᵣₛ.
+- Var(Q) = Cov(X,Q) = d Σᵣ,ₛ pᵣ pₛ kᵣₛ².
+
 The squared norm of the entire projected component using named unordered input and output pairs exceeds Var(Q) by at most (2n²+1)/6 after removing the constant and one-token components. Thus named-site refinements of the unordered-pair features cannot change the leading n³ variance contribution. This does not bound higher-order features from below or establish the variance scale.
 
 ## Proof
