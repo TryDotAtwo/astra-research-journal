@@ -39,6 +39,7 @@ The guides contain copy-ready prompts for the [CayleyPy Rapaport M2 room](https:
 
 ## Six-hour research journals
 
+- [3 December, 06:00–12:00 UTC: causal attention width and paid Rapaport M2 variance](journal/6hour/2026-12-03/0600.md)
 - [3 December, 00:00–06:00 UTC: geometry, attention, and evidence for paid distance](journal/6hour/2026-12-03/0000.md)
 
 - [2 December 2026 · all four blocks](journal/6hour/2026-12-02)
