@@ -28,6 +28,9 @@ For each n, BFS from the identity using the ordinary generators I=(0 1)(2 3)… 
 | 7 | 5.534229 | 51.62% | 93.49% |
 | 8 | 8.906104 | 60.45% | 97.38% |
 | 9 | 13.445566 | 66.12% | 99.00% |
+| 10 | 19.738112 | 71.43% | 99.52% |
+
+The [n=10 population supplement](task6-pair-separation-n10.md) provides all 50 integer layer counts, 25 paired cell sums, exact moments and an orbit aggregation that reduces repeated feature scans.
 
 The next useful comparison is on an existing larger exact paid-distance population: report both the weighted table norm and the first-harmonic share. The table uses O(n²) counters, not O(n²) total time. To estimate a squared norm from sampled permutations, keep each permutation as the sampling unit and avoid treating the squared noisy cell estimates as unbiased. For example, independently estimate each k_rs on two splits via the mean of X(b_rs/(Np_rp_s)−1) and take their weighted cross-product; the cell masses are known. A size-uniform Ω(√n) bound on the weighted RMS of k_rs would imply Ω(n³) paid-distance variance, but no such bound follows from these finite checks.
 
