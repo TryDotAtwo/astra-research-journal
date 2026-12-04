@@ -18,6 +18,10 @@ At n=14 the new owner counts are 107,107,107,108,107,107,108,107; no prefix-atom
 
 Independent reconstruction reproduced the cuts and quotas in the table and the n=14 assignment below. A separate complete n=9 ordinary CPU replay (362,880 decks, 41 layers) found 103,680 → 107,520 raw crossings and maximum same-owner three-layer occupancy 15,598 → 14,202 with anchor 0 and marks 1,2,3 (8.95% lower). The prior toy hash reached 12,719; it is not the incumbent Dense layout.
 
+## Minimum changed assignments at these two sizes
+
+At n=14 three anchor owners start at 126 blocks. At most two can take the 108 quota, so any quota repair moves at least 18+18+19=55 blocks; the published map meets this bound. At n=17 six owners start at 224, so at least 6·14=84 assignments must change to reach 210. The reconstructed map meets that bound too. Minimum changed assignments is a statement about offline ownership maps, not about live migration or the lowest possible cut.
+
 ## The cut order survives the repair
 
 For q=floor(n/4), each distance-bit owner holds a fraction 1/8+O(1/n) of the equal-size prefixes. Hence only O(N/n) prefixes have to move to reach the quotas. At most eight cycle bonds touch the four marks, so a moved prefix adds at most 16 directed nonloop incidences to the cut (outgoing plus incoming). Relative to 3nN raw candidates the additional cut is O(1/n²). The static balanced lower bound in the [four-owner note](four-owner-bfs-locality.md#order-optimality-but-not-a-speedup-claim) gives the same order. This does not certify the best finite-size cut.
