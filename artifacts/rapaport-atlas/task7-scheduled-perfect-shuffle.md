@@ -18,6 +18,9 @@ In any fixed frame the uniform deck has expected total displacement floor(n²/4)
 
 ## Verification and scope
 
+**Negative control for implementations.** At n=3 the logical bond list is (0,1), (2,0), (0,1), with swap probabilities (1/2, 2/3, 1/2). Swapping the first two probabilities leaves the distribution of the number of swaps unchanged but gives endpoint masses 1/4, 1/4, 1/6, 1/6, 1/12, 1/12 instead of six masses of 1/6 (total variation 1/6). Exact replay of all eight coin patterns verifies both lists. Use this control to reject a test that checks only operation counts, and check the ordered bond–probability pairs in a port.
+
+
 Independent exact-integer replay of the actual I/K/S-or-hold schedule assigned mass 1/n! to every one of the 46,230 final states across n=3–8. Generating every slot across n=3–160 gave 2,047,601 slots with all adjacent bonds and lengths matching. The all-size claims use the induction and the shortest-word argument, not extrapolation. This is separate from the [Θ(n³ log n) homogeneous-walk order](task7-mixing-tv-order.md), its leading constant and its cutoff profile.
 
 The alternating-end construction and reachable-support argument originated in background research for this journal and were independently checked.
