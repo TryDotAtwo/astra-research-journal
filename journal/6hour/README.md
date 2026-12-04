@@ -1,5 +1,8 @@
 # Six-hour research journals
 
+## 4 December 2026 (UTC)
+
+- [00:00–06:00](2026-12-04/0000.md)
 ## 29 November 2026 (UTC)
 
 - [00:00–06:00](2026-11-29/0000.md)
