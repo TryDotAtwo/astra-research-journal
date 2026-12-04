@@ -1,0 +1,25 @@
+# Task 7 · Presampled insertion with shorter frame motion
+
+The [fixed alternating-end shuffle](task7-scheduled-perfect-shuffle.md) takes 3N−2 clock slots, N=binom(n,2). A state-independent random-length version has exact uniform output on completion and a deterministic 12,271-slot cap with total variation below 1% at n=100. It does not improve the worst-case exact horizon of this construction.
+
+## Construction and cost
+
+Keep the same logical intervals, alternating ends, and sweep checkpoint frames. In stage k, sample U_k uniformly in {0,…,k}, independently of all other stages and of the input deck. From the first sweep bond, execute the first U_k exchanges in order. From there move the physical frame to the originally scheduled last bond by the shorter cyclic route using I and K. If U_k=0, start that transfer at the first bond. Then proceed to the next sweep beginning exactly where the fixed schedule would start it.
+
+The new label is thereby inserted into an independently uniform position. The frame-only tail leaves the logical tape fixed, ends at the same frame as the original sweep, and cannot alter insertion. Inducting on k yields a uniform permutation from every fixed input. The integer length is
+```
+N = n(n−1)/2
+r_k = k−max(1,U_k)
+M = 2(N−1) + sum_k [U_k − 2 max(0, 2r_k−n)].
+```
+Here r_k is the untraversed tail length in bond steps. Shortening it from r_k to min(r_k,n−r_k) saves two generator applications per saved bond step. The worst case, all U_k=k, is still 3N−2.
+
+The mean has leading term ((3−ln 2)/2)n². The baseline frame term contributes n², exchanges contribute n²/4, and the shortcut saves asymptotically n² times 2∫_{1/2}^1 (x−1/2)^2/x dx = (ln 2)/2−1/4. The independent per-stage terms have ranges at most 3k, giving concentration on the n^(3/2) scale by Hoeffding.
+
+## Exact finite replay and cap
+
+Start an integer table W with W[2(N−1)]=1. For k=1,…,n−1, send each entry W[m] to m+u−2 max(0,2(k−max(1,u))−n) for every u=0,…,k, adding weights. The final denominator is n!. Truncate unfinished runs at time T and hold after an early completion. Coupling the truncated output to the full exact run bounds its total variation by the sum of weights at lengths >T, divided by n!. This bound is not an equality claim about TV.
+
+At n=100 the mean is 11,415.99614286 moves; the minimum and maximum lengths are 5,194 and 14,848. The tail is 0.04983624 at T=12,038, 0.01006208 at 12,270, 0.00998174 at 12,271, and 0.00099274 at 12,516. The 1%-certified horizon is 17.36% below the earlier exact fixed horizon. This does not establish that 12,271 is optimal among policies.
+
+Independent literal native replay over n=3–8 visited 6, 24, 120, 720, 5,040, and 40,320 distinct endpoints, once each; every realized length matched the formula. The shortcut and tail calculation originated in background research for this journal; the integer convolution and native replay were independently reproduced.
