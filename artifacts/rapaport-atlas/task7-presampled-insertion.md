@@ -23,3 +23,9 @@ Start an integer table W with W[2(N−1)]=1. For k=1,…,n−1, send each entry 
 At n=100 the mean is 11,415.99614286 moves; the minimum and maximum lengths are 5,194 and 14,848. The tail is 0.04983624 at T=12,038, 0.01006208 at 12,270, 0.00998174 at 12,271, and 0.00099274 at 12,516. The 1%-certified horizon is 17.36% below the earlier exact fixed horizon. This does not establish that 12,271 is optimal among policies.
 
 Independent literal native replay over n=3–8 visited 6, 24, 120, 720, 5,040, and 40,320 distinct endpoints, once each; every realized length matched the formula. The shortcut and tail calculation originated in background research for this journal; the integer convolution and native replay were independently reproduced.
+
+## Capped parity check
+
+If n≡3 mod 4, all three generators are odd. Under the cap, every unfinished run has used T charged generators and therefore has parity T relative to its input, while its uncapped final parity equals M modulo 2. Completed runs are unaffected by the cap. Thus the difference of the parity-event probabilities between the capped and uncapped laws equals P(M>T, M not congruent to T modulo 2) in absolute value. Testing that one event gives a lower bound on the capped policy's total variation; P(M>T) remains its upper bound.
+
+At n=99 and T=12,030 the exact length convolution gives the interval [0.0049799633, 0.0099194498] up to rounding. This observable does not apply unchanged to n=100 or give a lower bound on competing policies. See the [parity note](../../notes/2026-12-04/2322.md) for the T=12,000 comparison.
