@@ -2,6 +2,8 @@
 
 A four-singleton rule gives eight contiguous dihedral rank domains, with **95.9707% raw ordinary locality at n=14**. The largest domain contains 14.6853% of all orbit slots (1.1748 times an equal eighth). These are exact graph and layout counts, **not** a GPU timing or physical traffic measurement. This is the eight-owner companion to the [four-owner cut](four-owner-bfs-locality.md).
 
+When static capacity is the bottleneck, the [balanced variant](balanced-eight-owner-dense-bfs.md) has the smallest possible largest owner among prefix-atomic layouts; its cut is slightly higher.
+
 ## Cut and capacity
 
 Use physical coordinates where I(x)=1−x, K(x)=−x and S exchanges sites 0 and 1, modulo n. Fix four distinct singleton labels A, B, C, D. Set one owner bit for each of B,C,D whose shortest physical cycle distance from A exceeds q, with 1 ≤ q < floor(n/2). I and K preserve all bits. For S, the only other sites that distinguish 0 from 1 at threshold q are −q and q+1. A bit can flip in exactly two disjoint ways: A is on a swapped endpoint and at least one of the other marks is on a boundary site, or A is on a boundary site and at least one of the other marks is on a swapped endpoint. Thus the raw all-generator cross fraction is
