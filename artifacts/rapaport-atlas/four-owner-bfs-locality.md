@@ -2,6 +2,8 @@
 
 A static partition of the full labelled ordinary graph at n=14 keeps **97.0918% of directed I/K/S candidates on their current owner**, before any deduplication, batching or transport. Owner shares are 21.6783%, 24.4755%, 24.4755%, 29.3706%. This is a graph-count result, not a GPU transfer or timing measurement.
 
+For eight contiguous Dense domains, see the [four-singleton anchor construction](eight-owner-dense-bfs-locality.md).
+
 ## The owner rule and exact count
 
 Use [physical cycle coordinates](task7-mixing-tv-order.md#a-lifted-one-card-mode) with I(x)=1−x, K(x)=−x and S swapping positions 0 and 1, all modulo n. Fix four distinct labels and group them into two pairs. For each pair, set its bit if its shorter cycle distance exceeds q=floor(n/4). Use the two bits as the owner ID. I and K preserve both bits. This owner is also constant on dihedral orbits, but the counts below concern the ordinary graph with each of the three generators counted, not a compressed kernel's actual messages.
