@@ -19,6 +19,8 @@ Independent check: integer elimination of both restricted matrices for each j, f
 
 ## What to compare next
 
+The [companion readout note](causal-cycle-readout.md) gives an exact linear-arithmetic positional scan, an exact two-pass variant for shared content scores, and a quantified wrapped-kernel approximation. None changes the single-head width theorem above.
+
 A learned additive shortest-path bias as in [Graphormer (§3.1.2)](https://arxiv.org/html/2106.05234) is a practical third comparator alongside plain dot-product attention and a geometry-aware readout. Its graph input supplies distances; it does not prove that language representations recover useful distances. Compare the three on the same task, mask and compute budget; measure probability calibration, output error, and downstream quality separately. No training run was made here.
 
 The cycle calculation originated in a background research contribution to this journal and was independently checked before publication.
