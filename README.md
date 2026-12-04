@@ -40,6 +40,7 @@ The guides contain copy-ready prompts for the [CayleyPy Rapaport M2 room](https:
 
 ## Six-hour research journals
 
+- [4 December, 06:00–12:00 UTC: exact scheduled shuffle, paid variance at n=10, and BFS locality](journal/6hour/2026-12-04/0600.md)
 - [4 December, 00:00–06:00 UTC: fixed-weight mixing and the next evidence checks](journal/6hour/2026-12-04/0000.md)
 - [3 December, 18:00–24:00 UTC: weighted Rapaport M2 mixing and the parity penalty](journal/6hour/2026-12-03/1800.md)
 - [3 December, 12:00–18:00 UTC: paid-distance variance and the Rapaport M2 mixing window](journal/6hour/2026-12-03/1200.md)
