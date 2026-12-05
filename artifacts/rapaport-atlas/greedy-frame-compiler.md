@@ -34,6 +34,9 @@ To compare all 200 deterministic terminal frames without rerunning the sweeps, p
 
 ## Applying the compiler to a submitted route
 
+A runnable, dependency-free [JavaScript reference](./greedy-frame-compiler.mjs) exposes `extractTrace`, `compileTrace`, `recompile` and `replay`. The word is an iterable of the literal symbols I, K and S in execution order. For the original submitted word, call `recompile(board.length, word)`, then replay both words from the same literal board and compare their endpoints before claiming any saving. The reference was tested on 1,000 generated native words; it does not include a competition-file parser.
+
+
 Extract the swap trace by tracking the frame in the original native word and inverting the pair {0,1} each time S is used. Retain the terminal frame, or recover it from the completed logical tape and the exact oriented target: if the target positions of the labels at logical sites 0 and 1 are p and q, then q−p≡±1 determines the sole possible frame x↦p±x. Verify every label under that candidate. Exhaustive matching on all 46,230 permutations at n=3–8 agreed with the candidate test, and 1,000 synthetic native round-trips preserved their terminal frames and decks.
 
 Compile whole old and new traces before attributing a gain to a splice. Keeping old intermediate frames can hide legitimate frame savings. On a ten-vertex frame cycle with start 0, end 7, and bond pairs {0,9}, {8,7}, full compilation costs three frame steps; forcing intermediate frame 2 costs seven. Report separately the incumbent's frame-only saving and the incremental saving after changing the exchange sequence. No accepted Kaggle row was used in these checks.
