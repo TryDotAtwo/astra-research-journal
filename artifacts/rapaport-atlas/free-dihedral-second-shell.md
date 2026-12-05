@@ -71,3 +71,7 @@ The [rounding argument](../../notes/2026-12-05/1202.md) allows a rotation-free a
 ## End-to-end exact distance receipt
 
 For a candidate free-rotation optimum, require (1) integer lift potentials and the chosen literal endpoint, (2) a balanced bounded circulation with the same objective value, and (3) replay of each adjacent swap reaching that endpoint. The [circulation and replay reference](../../notes/2026-12-05/1212.md) matched both certificates on 810 cases (270 also compared with BFS). A free-reflection result requires certificates in both orientations; one optimal word only gives an upper bound until the other orientation is excluded. Keep the physical frame in the receipt even when the scoring metric treats it as free. A finite comparison to a cut bound is evidence only, not a proof of the bound's tightness.
+
+## Do not assume arbitrary-minimizer descent
+
+For [an explicit n=8 target](../../notes/2026-12-05/1222.md), one minimum cut representative has six marked pairs but none adjacent in the starting cycle. Another optimum of the same size has an adjacent marked pair. Therefore a verifier that follows an arbitrary minimum representative can get stuck without refuting the bound. Keep the two claims separate: identifying one stalled minimum refutes universal descent, while a distance separation requires excluding descent from every minimizing representative or proving a strictly larger exact distance.
