@@ -48,3 +48,14 @@ For n≡3 mod 4, only reflections have odd sign. One adjacent swap in a labeled 
 The preceding odd-size bounds are superseded by an exact result. If no pair in a triple is swapped, the triple keeps its cyclic orientation. A reflection reverses all triples, so the graph of never-swapped label pairs is triangle-free. Mantel's theorem gives at most floor(n²/4) such edges. Thus at least binom(n,2)−floor(n²/4)=m² distinct pairs must be swapped at odd size n=2m+1. The two-block construction attains the bound, and rotating the labels conjugates it to every reflection at odd n. In particular the odd girth is m² for n≡3 mod 4, including n=11 where it is 25.
 
 Equality also certifies the shape of the word. The graph of never-swapped pairs must attain Mantel's bound, so it is complete bipartite with side sizes m,m+1. Every within-side pair is swapped exactly once and no cross-side pair is swapped. Without cross-side swaps labels cannot leave their initial same-side cyclic run. If a side had two runs, some required within-side pair would never meet. Hence both sides are consecutive blocks, and the witness reverses both blocks. Use this structural check together with replay against the original cycle generators. See the [standalone proof](../../notes/2026-12-05/1122.md).
+
+## Reference table: literal frames in the labeled adjacent-swap cycle
+
+| Target frame | Exact adjacent-swap distance |
+| --- | ---: |
+| Rotation by a, 0≤a<n | a(n−a) |
+| Reflection, n=2m+1 | m² |
+| Reflection x↦b−x, n=2m and b≡m−1 mod 2 | m(m−1) |
+| Reflection x↦b−x, n=2m and b≠m−1 mod 2 | m(m−1)+1 |
+
+See the [rotation proof](../../notes/2026-12-05/1132.md), based on balanced signed travel, and the [even reflection proof](../../notes/2026-12-05/1128.md), based on the equality case of Mantel's theorem. The direct labeled BFS agrees for every tested rotation at n=4…8 and both even axis types at n=4,6,8. These are literal-frame costs in the labeled adjacent-swap graph, not costs to a free frame after quotienting and not distances in the ordinary Rapaport M2 generator set.
