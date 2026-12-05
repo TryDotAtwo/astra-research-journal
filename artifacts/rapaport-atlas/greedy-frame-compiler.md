@@ -54,3 +54,9 @@ denominator = 100!
 ```
 
 The integer and independent binary64 decisions agree at all four thresholds. The integer scan found 18 fixed frames attaining the 12,048-slot certificate, vertices 46–63 inclusive. Vertex 55 minimizes the tail there. Rotation R^28, vertex 56, also qualifies (tail 0.009970884) and matches the end of the older 12,262-slot frame variant. Vertex 63 has the shortest worst case among these tied frames: 14,783. In fact the all-exchange trace arrives at frame 97 before alignment after 14,749 moves, so the worst case for any fixed end F is 14,749+d(97,F). The original end 98 retains the smaller worst case 14,750 with its 12,057-slot certificate.
+
+## Linear single-edit pricing
+
+Reverse the suffix from its prescribed finish and use the same nearer-frame rule. Because all moves are involutions, every valid reverse trace corresponds to a forward trace of equal cost. Its optimal cost for an arbitrary entry frame x in the forward direction is c+d(v,x), where v is the exposure selected after processing the last bond of the reversed suffix and c is the cost through that exposure. Hence the suffix can be represented by one frame and one number instead of an array of 2n costs.
+
+The reference's `commutingPairCosts` uses forward prefixes and this reverse state to price all individual adjacent swaps of disjoint logical bonds in O(m) time and space. It is exact for each single reorder, not a simultaneous optimization. 38,116 generated cases agreed with the all-frame recurrence and full recompilation. Recompute after accepting an edit and verify any saved word against the exact terminal deck.
