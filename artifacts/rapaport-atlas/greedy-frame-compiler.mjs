@@ -68,3 +68,40 @@ export function recompile(n, word) {
   const { bonds, finishFrame } = extractTrace(n, word);
   return compileTrace(n, bonds, 0, finishFrame);
 }
+
+// Costs of individually swapping neighbouring commuting bonds in the original trace.
+// Costs include the original frame endpoints and all S moves. No swaps are applied.
+export function commutingPairCosts(n, trace, startFrame, finishFrame) {
+  checkN(n);
+  checkInteger(startFrame);
+  checkInteger(finishFrame);
+  const L=2*n, bonds=Array.from(trace,b=>{checkInteger(b); return mod(b,n);});
+  const d=(a,b)=>Math.min(mod(a-b,L),mod(b-a,L));
+  const go=(x,b)=>{
+    const a=mod(-2*b,L),c=mod(a-1,L);
+    return d(x,a)<d(x,c)?a:c;
+  };
+  const pref=[0], frames=[mod(startFrame,L)];
+  for (let i=0;i<bonds.length;i++) {
+    const p=frames[i], q=go(p,bonds[i]);
+    frames.push(q);
+    pref.push(pref[i]+d(p,q)+1);
+  }
+  const F=mod(finishFrame,L), out=[];
+  let suffix=Float64Array.from({length:L},(_,x)=>d(x,F));
+  for (let i=bonds.length-1; i>=0; i--) {
+    const b=bonds[i];
+    if (i>=1) {
+      const a=bonds[i-1],delta=mod(a-b,n);
+      if (delta>1&&delta<n-1) {
+        const p=frames[i-1], q=go(p,b), r=go(q,a);
+        out.push({index:i-1,cost:pref[i-1]+d(p,q)+d(q,r)+2+suffix[r]});
+      }
+    }
+    suffix=Float64Array.from({length:L},(_,x)=>{
+      const y=go(x,b);
+      return d(x,y)+1+suffix[y];
+    });
+  }
+  return {baseline:pref.at(-1)+d(frames.at(-1),F),candidates:out.reverse()};
+}
