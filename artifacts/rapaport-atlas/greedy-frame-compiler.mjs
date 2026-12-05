@@ -104,3 +104,45 @@ export function commutingPairCosts(n, trace, startFrame, finishFrame) {
   }
   return {baseline:pref.at(-1)+d(frames.at(-1),F),candidates:out.reverse()};
 }
+
+// Compiled costs only: a point edit need not preserve the logical permutation.
+export function buildTraceCostIndex(n, trace, startFrame, finishFrame) {
+  checkN(n);
+  checkInteger(startFrame);
+  checkInteger(finishFrame);
+  const L=2*n, bonds=Array.from(trace), m=bonds.length;
+  const start=mod(startFrame,L), finish=mod(finishFrame,L);
+  const d=(a,b)=>Math.min(mod(a-b,L),mod(b-a,L));
+  const make=b=>{
+    checkInteger(b);
+    const a=mod(-2*mod(b,n),L), e=mod(a-1,L);
+    return [[a,a,1],[e,e,1]];
+  };
+  const apply=(s,x)=>{
+    if (!s) return [x,0];
+    const [a,b]=s;
+    const [p,y,c]=d(x,a[0])<d(x,b[0])?a:b;
+    return [y,d(x,p)+c];
+  };
+  const merge=(a,b)=>!a?b:!b?a:a.map(([p,q,c])=>{
+    const [r,e]=apply(b,q);
+    return [p,r,c+e];
+  });
+  let N=1;
+  while(N<m) N*=2;
+  const tree=Array(2*N).fill(null);
+  for(let i=0;i<m;i++) tree[N+i]=make(bonds[i]);
+  for(let i=N-1;i>0;i--) tree[i]=merge(tree[2*i],tree[2*i+1]);
+  return {
+    set(index,bond){
+      if(!Number.isSafeInteger(index)||index<0||index>=m) throw new RangeError("invalid trace index");
+      let i=N+index;
+      tree[i]=make(bond);
+      while(i>1){i=Math.floor(i/2);tree[i]=merge(tree[2*i],tree[2*i+1]);}
+    },
+    cost(){
+      const [x,c]=apply(tree[1],start);
+      return c+d(x,finish);
+    }
+  };
+}
