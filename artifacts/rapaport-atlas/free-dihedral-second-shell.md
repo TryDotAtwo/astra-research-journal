@@ -75,3 +75,7 @@ For a candidate free-rotation optimum, require (1) integer lift potentials and t
 ## Do not assume arbitrary-minimizer descent
 
 For [an explicit n=8 target](../../notes/2026-12-05/1222.md), one minimum cut representative has six marked pairs but none adjacent in the starting cycle. Another optimum of the same size has an adjacent marked pair. Therefore a verifier that follows an arbitrary minimum representative can get stuck without refuting the bound. Keep the two claims separate: identifying one stalled minimum refutes universal descent, while a distance separation requires excluding descent from every minimizing representative or proving a strictly larger exact distance.
+
+### Feasibility certificate for a selected minimum
+
+A parity minimizer is not a route certificate. The [difference-constraints test](../../notes/2026-12-05/1232.md) determines whether a fixed set of switch bits admits integer lifts with no additional crossings. A feasible potential supplies an affine replay; a negative cycle rules out only that particular minimum. The n=8 fixture has both a four-edge negative-cycle certificate and a second feasible choice in the same orientation. Use both outcomes in regression tests. This leaves the existence of a feasible minimum for every input open.
