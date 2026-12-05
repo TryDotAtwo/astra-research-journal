@@ -36,3 +36,9 @@ assert all(second_shell(n) == n*(n+1)//2 for n in range(11, 17))
 ## Exact horizon for a collision
 
 At n≥7, the smallest adjacent-swap distance to a nonidentity rotation or reflection is n−1. It follows that the quotient preserves the entire radius-k vertex count, and thus all shell counts through k, exactly when 2k<n−1. Beyond that point an explicit midpoint on the shortest word to a one-step rotation supplies a collision. See the [proof and displacement checks](../../notes/2026-12-05/1102.md). This strengthens the n≥11 injectivity argument above to n≥7 for the radius-two test; n=6 is covered by the direct enumeration. These are vertex counts, not a claim that the quotient preserves every induced edge at the boundary.
+
+## Odd closed walks and boundary edges
+
+[Vertex agreement can outlast edge agreement](../../notes/2026-12-05/1104.md): if n is even and 2k=n−2, the middle edge of a shortest word to a one-step rotation supplies a new induced edge while the radius-k vertex set is still injective. For even n≥8 this word also proves odd girth n−1, which is minimal by the nonidentity-dihedral separation bound.
+
+For n≡3 mod 4, only reflections have odd sign. One adjacent swap in a labeled cycle reverses exactly the n−2 cyclic triples containing the swapped pair. Reflection reverses all binom(n,3) cyclic triples, so its swap length is ≥n(n−1)/6, rounded up to an odd integer. Set n=2m+1. Reversing the consecutive blocks [0,m−1] and [m,2m] realizes the reflection x↦m−1−x mod n at a cost of binom(m,2)+binom(m+1,2)=m². The formula for the reflected permutation and the swap count were checked for n=7,11,…,127. This gives bounds [19,25] at n=11. At n=7 the [labeled-cycle control](../../notes/2026-12-05/1112.md) finds exact odd girth 9, so the triple lower bound of 7 alone does not certify optimality. No bound here is a bound on the ordinary paid I/K/S graph's odd girth.
