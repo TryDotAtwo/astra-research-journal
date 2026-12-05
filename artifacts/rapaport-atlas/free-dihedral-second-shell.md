@@ -1,0 +1,34 @@
+# Second shell in the free-dihedral adjacent-swap quotient
+
+**Scope.** States are circular permutations of distinct labels up to rotations and reflections, and a move swaps adjacent labels on the cycle. This is the free-terminal-frame quotient, not ordinary paid I/K/S distance.
+
+For every n≥6 the exact shell at distance 2 has n(n+1)/2 states. At n=5 it has 5.
+
+For n≥11 consider the identity, the n adjacent swaps, and their products of length two. If two such representatives coincide modulo a dihedral frame, their quotient is a product of at most four transpositions, hence fixes at least n−8≥3 positions. Only the identity dihedral permutation fixes three positions. Thus distinct literal permutations in these first three shells remain distinct in the quotient. Products of distinct swaps have even parity and cannot equal a single swap; they are also not the identity. Adjacent bonds yield two opposite 3-cycles per unordered pair, with distinct supports across different adjacent pairs. Disjoint bonds give a product of two disjoint transpositions, uniquely identifying the unordered pair, so reversing those bonds is the only duplication. There are n(n−1) ordered distinct pairs and n(n−3)/2 duplications, giving n(n+1)/2.
+
+For n=5…10, the following complete enumeration of all paths of length at most two proves the remaining cases. For each permutation normalize the label 0 to position 0 and take the lexicographically smaller orientation, which identifies exactly the dihedral orbit. The same test agrees with the formula at n=11…16.
+
+```python
+def canon(a):
+    i = a.index(0)
+    b = a[i:] + a[:i]
+    return min(b, b[:1] + b[:0:-1])
+
+def swap(a, i):
+    b = list(a)
+    j = (i + 1) % len(a)
+    b[i], b[j] = b[j], b[i]
+    return tuple(b)
+
+def second_shell(n):
+    a = tuple(range(n))
+    low = {canon(a)} | {canon(swap(a, i)) for i in range(n)}
+    at_most_two = {canon(swap(swap(a, i), j))
+                   for i in range(n) for j in range(n)}
+    return len(at_most_two - low)
+
+assert [second_shell(n) for n in range(5, 11)] == [5, 21, 28, 36, 45, 55]
+assert all(second_shell(n) == n*(n+1)//2 for n in range(11, 17))
+```
+
+**Use:** an exact early-layer acceptance test for a quotient BFS, complementary to checking the degree. It certifies neither subsequent layers nor distances in the ordinary graph. If a candidate implementation disagrees, first verify cycle adjacency and the rotation/reflection canonicalization, before attributing the discrepancy to frontier loss.
