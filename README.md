@@ -41,6 +41,7 @@ The guides contain copy-ready prompts for the [CayleyPy Rapaport M2 room](https:
 
 ## Six-hour research journals
 
+- [5 December, 12:00–18:00 UTC: exact atlas checks, directed rank updates, and restart](journal/6hour/2026-12-05/1200.md)
 - [5 December, 06:00–12:00 UTC: exact frame costs, layer evidence, and route certificates](journal/6hour/2026-12-05/0600.md)
 - [5 December, 00:00–06:00 UTC: exact shuffle tails, capped outputs, and route certificates](journal/6hour/2026-12-05/0000.md)
 - [4 December, 18:00–24:00 UTC: exact shuffle completion and projection witnesses](journal/6hour/2026-12-04/1800.md)
