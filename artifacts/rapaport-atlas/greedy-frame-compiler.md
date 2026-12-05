@@ -1,0 +1,27 @@
+# Tasks 7 and 9 · Exact frame compiler for a prescribed swap trace
+
+For ordinary unit-cost Rapaport M2 with r=1, this compiler minimizes I/K movement among all native realizations of the **given** logical S-bond sequence with the specified start and end frames. It does not optimize the swap sequence or prove a route globally shortest.
+
+## Frame cycle and greedy proof
+
+Write R=I∘K, I(x)=1−x, K(x)=−x, and index the frames R^t and I R^t by 2t and 2t−1 modulo 2n. Left application of I or K traverses one edge of this 2n-cycle. Exposing logical bond b for S permits exactly the two adjacent frame vertices −2b and −2b−1: both map its unordered endpoints to {0,1}. Applying S changes the logical tape, not the carried frame.
+
+From the current frame, advance to the nearer of the next bond's two vertices, execute S, and continue. Finally take a shortest frame walk to the prescribed end. The endpoint distances differ by exactly one since the pair is adjacent and the cycle is bipartite. If a is nearer at cost C and b costs C+1, then C+d(a,v)≤C+1+d(b,v) for every possible future frame v. This is also true if v is the prescribed end. Any continuation starting via the farther endpoint can therefore be matched or improved via the nearer one without changing the logical exchanges. Repeating the dominance argument proves the compiler exact.
+
+To emit a native frame path, take a shortest signed displacement in the 2n-cycle, breaking antipodal ties arbitrarily. An increasing step uses K at an even vertex and I at an odd vertex; a decreasing step reverses these assignments. Choose the target state and the terminal frame explicitly before comparing costs.
+
+## Application to the alternating-end shuffle
+
+For the [fixed shuffle](task7-scheduled-perfect-shuffle.md), expose every scheduled bond (including exchanges that may instead hold), and leave its original coin probability in place. The trace consists of unit changes in the bond index, starting to the left from the first bond at the starting frame. The first inter-bond move saves one frame step against moving by full rotations. A change of sweep direction saves one further step: the closer endpoint stays on the same side on the next sweep step when the direction is unchanged, and crosses to the other side when it reverses. There are n−2 reversals; when n is even one final step restores the prescribed even end frame. With N=binom(n,2) the result is
+```
+3N − 2 − 2 floor((n−1)/2)
+```
+fixed slots, including every hold. This is an exact uniformity horizon for this construction, not the optimal horizon among all constructions.
+
+For the [presampled shuffle](task7-presampled-insertion.md), compile only realized exchanges, still using the same fixed terminal frame. Deleting visits cannot increase the minimum frame cost; the all-exchange draw attains the new worst case. Each former realization is still a valid competitor for its own trace, so the greedy version is pointwise no longer and inherits the certified 12,271-slot 1%-TV cap (and the 12,262-slot certificate if compiled to that variant's fixed end frame). No tighter tail is claimed here.
+
+At n=100 the original-end deterministic horizon and worst-case sampled cost are both 14,750, compared with 14,848 before. Integer-weighted propagation over frame and stage gives mean 11,131.21720745 and minimum 98 for the sampled policy. To reproduce the mean, store for each checkpoint frame a count of insertion prefixes and their total paid length. For each next insertion draw, add its count and add the old length sum plus count times the greedy stage cost to the resulting frame's accumulator. The terminal frame cost is added after the last stage. The denominator is n!.
+
+## Verification and attribution
+
+The greedy compiler and shuffle application originated in background research for this journal. Independent two-state dynamic programming agreed on 9,800 generated traces with arbitrary start/end frames across n=3–100. The fixed horizon formula and the sampled worst case were reproduced at all 98 sizes; an independent integer mean calculation reproduced the n=100 result. The earlier background check also replayed all 46,230 small endpoints at n=3–8.
