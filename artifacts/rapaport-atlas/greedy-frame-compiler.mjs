@@ -88,20 +88,19 @@ export function commutingPairCosts(n, trace, startFrame, finishFrame) {
     pref.push(pref[i]+d(p,q)+1);
   }
   const F=mod(finishFrame,L), out=[];
-  let suffix=Float64Array.from({length:L},(_,x)=>d(x,F));
+  let suffixFrame=F, suffixCost=0;
   for (let i=bonds.length-1; i>=0; i--) {
     const b=bonds[i];
     if (i>=1) {
       const a=bonds[i-1],delta=mod(a-b,n);
       if (delta>1&&delta<n-1) {
         const p=frames[i-1], q=go(p,b), r=go(q,a);
-        out.push({index:i-1,cost:pref[i-1]+d(p,q)+d(q,r)+2+suffix[r]});
+        out.push({index:i-1,cost:pref[i-1]+d(p,q)+d(q,r)+2+d(r,suffixFrame)+suffixCost});
       }
     }
-    suffix=Float64Array.from({length:L},(_,x)=>{
-      const y=go(x,b);
-      return d(x,y)+1+suffix[y];
-    });
+    const y=go(suffixFrame,b);
+    suffixCost+=d(suffixFrame,y)+1;
+    suffixFrame=y;
   }
   return {baseline:pref.at(-1)+d(frames.at(-1),F),candidates:out.reverse()};
 }
