@@ -32,3 +32,7 @@ assert all(second_shell(n) == n*(n+1)//2 for n in range(11, 17))
 ```
 
 **Use:** an exact early-layer acceptance test for a quotient BFS, complementary to checking the degree. It certifies neither subsequent layers nor distances in the ordinary graph. If a candidate implementation disagrees, first verify cycle adjacency and the rotation/reflection canonicalization, before attributing the discrepancy to frontier loss.
+
+## Exact horizon for a collision
+
+At n≥7, the smallest adjacent-swap distance to a nonidentity rotation or reflection is n−1. It follows that the quotient preserves the entire radius-k vertex count, and thus all shell counts through k, exactly when 2k<n−1. Beyond that point an explicit midpoint on the shortest word to a one-step rotation supplies a collision. See the [proof and displacement checks](../../notes/2026-12-05/1102.md). This strengthens the n≥11 injectivity argument above to n≥7 for the radius-two test; n=6 is covered by the direct enumeration. These are vertex counts, not a claim that the quotient preserves every induced edge at the boundary.
