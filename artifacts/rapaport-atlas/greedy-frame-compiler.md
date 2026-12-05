@@ -16,7 +16,7 @@ For the [fixed shuffle](task7-scheduled-perfect-shuffle.md), expose every schedu
 ```
 3N − 2 − 2 floor((n−1)/2)
 ```
-fixed slots, including every hold. This is an exact uniformity horizon for this construction, not the optimal horizon among all constructions.
+fixed slots, including every hold. This is an exact uniformity horizon for this construction, not the optimal horizon among all constructions. If any deterministic end is allowed, choose the unaligned full-trace frame. The final even-frame restoration can be dropped, giving 3N−n−1 slots for all n (14,749 at n=100). This follows from the fixed exposure trace, not from taking a different output frame on each draw.
 
 For the [presampled shuffle](task7-presampled-insertion.md), compile only realized exchanges, still using the same fixed terminal frame. Deleting visits cannot increase the minimum frame cost; the all-exchange draw attains the new worst case. Each former realization is still a valid competitor for its own trace, so the greedy version is pointwise no longer and inherits the certified 12,271-slot 1%-TV cap (and the 12,262-slot certificate if compiled to that variant's fixed end frame). The tighter caps below improve these inherited certificates.
 
