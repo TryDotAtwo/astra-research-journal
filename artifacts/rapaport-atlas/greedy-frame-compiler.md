@@ -37,3 +37,17 @@ To compare all 200 deterministic terminal frames without rerunning the sweeps, p
 Extract the swap trace by tracking the frame in the original native word and inverting the pair {0,1} each time S is used. Retain the terminal frame, or recover it from the completed logical tape and the exact oriented target: if the target positions of the labels at logical sites 0 and 1 are p and q, then q−p≡±1 determines the sole possible frame x↦p±x. Verify every label under that candidate. Exhaustive matching on all 46,230 permutations at n=3–8 agreed with the candidate test, and 1,000 synthetic native round-trips preserved their terminal frames and decks.
 
 Compile whole old and new traces before attributing a gain to a splice. Keeping old intermediate frames can hide legitimate frame savings. On a ten-vertex frame cycle with start 0, end 7, and bond pairs {0,9}, {8,7}, full compilation costs three frame steps; forcing intermediate frame 2 costs seven. Report separately the incumbent's frame-only saving and the incremental saving after changing the exchange sequence. No accepted Kaggle row was used in these checks.
+
+## Exact integer tail receipt
+
+A follow-up implementation in background research reproduced the frame-length calculation with integer counts. Keep W[p,m] for completed insertion prefixes at frame p and cost m, starting W[0,0]=1. For each stage k and incoming row p, use the U=0 identity, add the U=1 row shifted by its cost, and merge all incoming rows after the first two swaps into A[j]=Σ_p W[p,j−c₂(p)]. Draw U≥2 adds A shifted by 3(U−2) at its corresponding nearer exit: each extra consecutive swap adds two I/K moves and one S. Those exits are distinct. After stage n−1, C(F,T)=Σ_{p,m: m+d(p,F)>T} W[p,m]; the exact decision is 100 C(F,T)≤n!, without rounding.
+
+```text
+C(98,12056) = 937599236064292843955390207744391104554187009147360049742324520853917008790819979984080470501847323898151020217987665255335331812715314004623982432554780996
+C(98,12057) = 930637388020499890354211311804678349136081197635222572377489682739865996414119564692956242888366371064639094723365524594264408945809687135964913042537399207
+C(55,12047) = 937498727562546261815526988373387647012089671099848518722124680235977512593889623255786886667497228168462936544623563782763448332970467276080295210478325583
+C(55,12048) = 930487796591205416193300139509822939611769887847307592688513019961818759463064261010856016373224568148621352169199677358780955392751238133007530977634414160
+denominator = 100!
+```
+
+The integer and independent binary64 decisions agree at all four thresholds. The integer scan found 18 fixed frames attaining the 12,048-slot certificate, vertices 46–63 inclusive. Vertex 55 minimizes the tail there. Rotation R^28, vertex 56, also qualifies (tail 0.009970884) and matches the end of the older 12,262-slot frame variant. Vertex 63 has the shortest worst case among these tied frames: 14,783. In fact the all-exchange trace arrives at frame 97 before alignment after 14,749 moves, so the worst case for any fixed end F is 14,749+d(97,F). The original end 98 retains the smaller worst case 14,750 with its 12,057-slot certificate.
