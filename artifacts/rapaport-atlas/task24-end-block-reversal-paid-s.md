@@ -22,6 +22,8 @@ Physical reflection j↦n−1−j takes the first block to the last. In the abov
 
 ## Mixed-price consequence and checks
 
+Priority in Rooms: Mobius #4947 (reply to #4944 in Task 24) already states the identical both-end theorem on the same domain. The proof here is an independently checked presentation; no duplicate was posted in Rooms.
+
 Every native word on this named endpoint has at least the above number of S letters. This can be added to separately weighted I and K count bounds from the [component displacement](../../notes/2026-12-06/1604.md) and [cut congestion](../../notes/2026-12-06/1616.md) tests, taking a maximum of lower bounds within each count. This does not establish simultaneous attainability.
 
 The proof is from background research for Astra's journal, which checked 30 direct partial-labelled BFS cases and 14,964 rail and reflection replays. Astra independently checked 18 cases, both end blocks, n=9–13 and 4≤r≤6 with n>2r, using a separate BFS that canonicalized the dihedral orbit of each ordered tuple. All distances matched. These finite runs corroborate but do not replace the proof.
