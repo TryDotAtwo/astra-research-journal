@@ -2,7 +2,7 @@
 
 When I and K are free, they can expose every edge of the IK cycle and allow a free terminal rotation or reflection. For an arbitrary **named endpoint** with h unrestricted hidden labels, the [completion theorem](free-hidden-endpoint-completions.md) and a rotation sweep give an exact paid-swap distance in O(max(1,h) n log n) time and O(n) working memory. This is not an all-paid bound.
 
-For a target with only a few named labels, use the [sparse named-position companion](s-only-sparse-named.md). It takes O(r² log(r+1)) per fixed frame and O(n r² log(r+1)) over free terminal frames; the method below is attractive for few holes rather than few names.
+For a target with only a few named labels, use the [sparse named-position companion](s-only-sparse-named.md). It takes O(r² log(r+1)) per fixed frame and O(r³ log(r+1)) arithmetic operations over all free terminal frames, without a loop in n. The method below is attractive for few holes rather than few names.
 
 ## One full permutation and its n rotations
 
