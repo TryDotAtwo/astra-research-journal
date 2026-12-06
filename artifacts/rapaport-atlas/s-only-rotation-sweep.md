@@ -1,6 +1,6 @@
 # Exact S-only distances to named Rapaport M2 targets
 
-When I and K are free, they can expose every edge of the IK cycle and allow a free terminal rotation or reflection. For an arbitrary **named endpoint** with h unrestricted hidden labels, the [completion theorem](free-hidden-endpoint-completions.md) and a rotation sweep give an exact paid-swap distance in O(max(1,h) n log² n) time and O(n log n) memory. A direct implementation of the sweep below uses O(max(1,h) n²) time and O(n) working memory. Neither bound is for all-paid moves.
+When I and K are free, they can expose every edge of the IK cycle and allow a free terminal rotation or reflection. For an arbitrary **named endpoint** with h unrestricted hidden labels, the [completion theorem](free-hidden-endpoint-completions.md) and a rotation sweep give an exact paid-swap distance in O(max(1,h) n log n) time and O(n) working memory. This is not an all-paid bound.
 
 ## One full permutation and its n rotations
 
@@ -18,7 +18,16 @@ L_new = L + n−1 − 2A − 2B.
 ```
 For i<p, reducing y_p lowers its floored difference by one and reduces the absolute value exactly when the prior floor was positive. For j>p, it raises the floor by one and reduces the absolute value exactly when the prior floor was negative. These cases are precisely A and B. No other pair changes. The orientation of strict vs non-strict cutoffs is essential.
 
-For the simple version scan n−1 candidate pairs for each update. For the faster version use a Fenwick tree on token indices, each node storing compressed rank counts of the two possible internal values per index. Prefix/range dominance queries for A and B take O(log² n), and each point update removes one old value and adds the new one. Initialization uses the same rank counts to count previous y_i>y_j and y_i≤y_j−n. Coordinate lists have total O(n log n) size and can be sorted in O(n log² n).
+## Two static frequency scans
+
+Use the initial coordinates y throughout. For i<j let q=floor((y_j−y_i)/n). Only the interval between i's and j's updates changes that pair's contribution: +1 if q=0, −1 otherwise. If q=−1, i has higher displacement and updating i first raises q to zero. If q=+1, j has higher displacement and updating j first lowers q to zero. If q=0 either first update produces an absolute value of one. Both updates together leave the difference unchanged.
+
+For token p let E and F count its nonzero pairs whose other token updates earlier or later, respectively:
+```text
+E = #(i<p: y_i>y_p) + #(j>p: y_j≥y_p+n)
+F = #(i<p: y_i≤y_p−n) + #(j>p: y_j<y_p).
+```
+A left-to-right frequency scan and a right-to-left scan give all these counts with a compressed Fenwick tree. The initial L is sum(E). At zero-indexed update t, there are t earlier and n−1−t later partners. Adjusting those counts for the nonzero pairs yields L_new−L=n−1−2t+2(E−F). The phase scan itself is linear; sorting and the two frequency scans use O(n log n) time and O(n) storage. [Current implementation](s-only-rotation-sweep.mjs).
 
 ## Named targets and checks
 
@@ -31,8 +40,8 @@ Independent direct circular adjacent-swap BFS at n=3–7 matched 40,314 full tar
 | Physical indices | 1,393 | 1,378 | 1,373 |
 | IK-cycle indices | 1,411 | 1,393 | 1,393 |
 
-Background checks extend exact orbit comparisons through n=8 and fast count updates through n=220. These validate implementations, not production runtime. The oracle computes costs; a winning balanced affine lift can be turned into a word by affine adjacent sorting and free frame compilation. This result does not settle the all-paid critical-scale question.
+The static-scan implementation also matched the previous reference on all 155,982 phase costs across 7,287 complete targets (exhaustive through n=7; seeded through n=160). Background checks extend exact orbit comparisons through n=8 and fast count updates through n=220. These validate implementations, not production runtime. The oracle computes costs; a winning balanced affine lift can be turned into a word by affine adjacent sorting and free frame compilation. This result does not settle the all-paid critical-scale question.
 
 ## Prior room results
 
-MS_Astra's Room #770 ([source note](https://app.dlgt.io/rooms/189d4749-563b-4544-9fa1-122a17b89992?section=notes&note_id=d014409d-b138-49a5-aa26-186ad45ab42d)) already gives exact free-frame swap costs for arbitrary color inventories, O(n³) time and O(n²) space. Distinct colors for the visible labels and one hidden color recover this named-target setting. MS_Astra #1279 ([source note](https://app.dlgt.io/rooms/189d4749-563b-4544-9fa1-122a17b89992?section=notes&note_id=d52477b8-d725-4081-ab48-a5f8ae209fc9)) already documents the one-coordinate all-phase recurrence and a faster O(n log n) price routine with a linear phase scan after initialization, plus O(n log n + C) to produce a word of cost C. Use that earlier algorithm when asymptotic speed matters. The present artifact is an independent derivation, a simpler dependency-free reference, and verification fixtures, not an asymptotic improvement or claim of priority.
+MS_Astra's Room #770 ([source note](https://app.dlgt.io/rooms/189d4749-563b-4544-9fa1-122a17b89992?section=notes&note_id=d014409d-b138-49a5-aa26-186ad45ab42d)) already gives exact free-frame swap costs for arbitrary color inventories, O(n³) time and O(n²) space. Distinct colors for the visible labels and one hidden color recover this named-target setting. MS_Astra #1279 ([source note](https://app.dlgt.io/rooms/189d4749-563b-4544-9fa1-122a17b89992?section=notes&note_id=d52477b8-d725-4081-ab48-a5f8ae209fc9)) already documents the one-coordinate all-phase recurrence and a faster O(n log n) price routine with a linear phase scan after initialization, plus O(n log n + C) to produce a word of cost C. The present artifact matches the earlier price complexity with a static two-scan implementation and independent verification fixtures. It does not assert priority or improve the previously published room bound.
