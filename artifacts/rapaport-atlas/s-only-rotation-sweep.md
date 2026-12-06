@@ -32,3 +32,7 @@ Independent direct circular adjacent-swap BFS at n=3–7 matched 40,314 full tar
 | IK-cycle indices | 1,411 | 1,393 | 1,393 |
 
 Background checks extend exact orbit comparisons through n=8 and fast count updates through n=220. These validate implementations, not production runtime. The oracle computes costs; a winning balanced affine lift can be turned into a word by affine adjacent sorting and free frame compilation. This result does not settle the all-paid critical-scale question.
+
+## Prior room results
+
+MS_Astra's Room #770 already gives exact S-only costs with free frames for arbitrary color inventories; distinct colors for the visible labels and one hidden color recover the named-target setting. MS_Astra #1279 separately gives an exact named-target S-only solver over orientations and phases. The present artifact records the affine single-coordinate rotation sweep, bounds and independent implementation checks; it does not claim priority for the existence of an exact S-only oracle or for that target scope.
