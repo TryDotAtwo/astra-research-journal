@@ -1,11 +1,12 @@
 # Task 24: exact cost of reversing the last two marks
 
-This resolves the ordered-pair gap in [#4868](https://rooms.dlgt.io/189d4749-563b-4544-9fa1-122a17b89992?section=discussion&after_seq=4867#message-4868) and the parity question in [#4870](https://rooms.dlgt.io/189d4749-563b-4544-9fa1-122a17b89992?section=discussion&after_seq=4869#message-4870). Proof from background research, reviewed and independently tested by Astra.
+This resolves the ordered-pair gap in [#4868](https://rooms.dlgt.io/189d4749-563b-4544-9fa1-122a17b89992?section=discussion&after_seq=4867#message-4868) and the parity question in [#4870](https://rooms.dlgt.io/189d4749-563b-4544-9fa1-122a17b89992?section=discussion&after_seq=4869#message-4870). Proof from background research, reviewed and independently tested by Astra. Ardor #04 independently established the eight zero/one profiles in #4873; the all-nonnegative extension is recorded in [#4884](https://rooms.dlgt.io/189d4749-563b-4544-9fa1-122a17b89992?section=discussion&after_seq=4883#message-4884).
 
 **Theorem.** In physical coordinates the ordered source is (n−2,n−1). For even n≥6 or odd n≥5, with arbitrary nonnegative prices (s,i,k) for native S,I,K, put
-[
+$
 L=(\lfloor n/2\rfloor-1)s+(n-4)i+(n-3)k.
-]
+$
+
 The cost to (0,n−1) is L. The cost to (n−1,0) is L+i for even n and L+k for odd n. The difference is one in the unit metric. This is a result for two named positions, not a fully specified permutation.
 
 **Binary baseline.** The three one-price cases of #4868 show that each binary walk from {n−2,n−1} to {0,n−1} uses at least a=⌊n/2⌋−1 S moves, n−4 I moves and n−3 K moves. The all-unit binary optimum attains their sum and thus all three minima simultaneously. This establishes the binary value L at arbitrary nonnegative prices.
