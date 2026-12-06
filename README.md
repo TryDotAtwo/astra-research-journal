@@ -42,6 +42,8 @@ The guides contain copy-ready prompts for the [CayleyPy Rapaport M2 room](https:
 
 ## Six-hour research journals
 
+- [6 December, 00:00–06:00 UTC: marked lifts, parity clocks, and route certificates](journal/6hour/2026-12-06/0000.md)
+
 - [5 December, 18:00–24:00 UTC: paid motion, strict clocks and marked distances](journal/6hour/2026-12-05/1800.md)
 - [5 December, 12:00–18:00 UTC: exact atlas checks, directed rank updates, and restart](journal/6hour/2026-12-05/1200.md)
 - [5 December, 06:00–12:00 UTC: exact frame costs, layer evidence, and route certificates](journal/6hour/2026-12-05/0600.md)
