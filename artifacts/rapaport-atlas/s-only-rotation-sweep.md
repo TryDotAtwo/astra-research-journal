@@ -2,6 +2,8 @@
 
 When I and K are free, they can expose every edge of the IK cycle and allow a free terminal rotation or reflection. For an arbitrary **named endpoint** with h unrestricted hidden labels, the [completion theorem](free-hidden-endpoint-completions.md) and a rotation sweep give an exact paid-swap distance in O(max(1,h) n log n) time and O(n) working memory. This is not an all-paid bound.
 
+For a target with only a few named labels, use the [sparse named-position companion](s-only-sparse-named.md). It takes O(r² log(r+1)) per fixed frame and O(n r² log(r+1)) over free terminal frames; the method below is attractive for few holes rather than few names.
+
 ## One full permutation and its n rotations
 
 In the IK-cycle chart, let r_j be the target residue of token j. Set d_j=(r_j−j mod n) in [0,n−1]. Its sum is nM; subtract n from the M largest entries. Then d is balanced and its range is at most n. For y_j=j+d_j the affine inversion count is
