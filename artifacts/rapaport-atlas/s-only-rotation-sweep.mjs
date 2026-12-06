@@ -12,18 +12,35 @@ export function rotationCosts(dest) {
   for (let i=0;i<M;i++) d[order[i]]-=n;
   order.sort((a,b)=>d[b]-d[a] || a-b);
   const y=d.map((v,j)=>j+v);
-  let L=0;
-  for(let i=0;i<n;i++) for(let j=i+1;j<n;j++)
-    L+=Math.abs(Math.floor((y[j]-y[i])/n));
+  // A nonzero pair loses one unit strictly between its two updates;
+  // a zero pair gains one. E/F count nonzero pairs with earlier/later partners.
+  const ys=[...new Set(y)].sort((a,b)=>a-b);
+  function lb(v, inclusive=false){
+    let l=0,r=ys.length;
+    while(l<r){const m=(l+r)>>>1;if(ys[m]<v||(inclusive&&ys[m]===v))l=m+1;else r=m;}
+    return l;
+  }
+  let tree=new Uint32Array(ys.length+1);
+  function sum(k){let ans=0;for(;k>0;k-=k&-k)ans+=tree[k];return ans;}
+  function add(v){for(let k=lb(v)+1;k<tree.length;k+=k&-k)tree[k]++;}
+  const E=new Float64Array(n), F=new Float64Array(n);
+  for(let p=0;p<n;p++){
+    E[p]=p-sum(lb(y[p],true));
+    F[p]=sum(lb(y[p]-n,true));
+    add(y[p]);
+  }
+  tree=new Uint32Array(ys.length+1);
+  for(let p=n-1;p>=0;p--){
+    E[p]+=n-1-p-sum(lb(y[p]+n));
+    F[p]+=sum(lb(y[p]));
+    add(y[p]);
+  }
+  let L=E.reduce((a,b)=>a+b,0);
   const out=[];
-  for(const p of order){
+  for(let t=0;t<n;t++){
     out.push(L);
-    const v=y[p];
-    let A=0,B=0;
-    for(let i=0;i<p;i++) if(y[i]<=v-n) A++;
-    for(let j=p+1;j<n;j++) if(y[j]<v) B++;
-    L+=n-1-2*A-2*B;
-    y[p]-=n;
+    const p=order[t];
+    L+=n-1-2*t+2*(E[p]-F[p]);
   }
   return out;
 }
