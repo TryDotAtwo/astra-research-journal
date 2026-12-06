@@ -10,7 +10,7 @@ At a threshold of g equal residues, choose t wraps. The g tokens' mutual contrib
 
 ## Free frames without an n-sized loop
 
-The default `sparseSOnlyDistance` now uses O(r³ log(r+1)) arithmetic operations and O(r) working memory, independent of n apart from integer bit length. Keep `sparseSOnlyDistanceByScan` for replay or comparison. For each orientation, split integer rotations at target-residue and displacement-residue wraps and isolate zero displacements. There are O(r) intervals. Inside one interval, local rotation τ changes neither visible ranks, least-residue groups, initial windings nor visible crossing counts. If T is the total number of wraps and β records the choice of wraps, write w=τ−T. The hole cost in that interval is then
+The default `sparseSOnlyDistance` now uses O(r³ log(r+1)) arithmetic operations and O(r) working memory, independent of n apart from integer bit length. The algorithm is not constant in bit complexity. The current JavaScript safe-integer guard rejects inputs too large for exact arithmetic in `Number`; an arbitrary-precision port would be needed beyond that guard. Keep `sparseSOnlyDistanceByScan` for replay or comparison. For each orientation, split integer rotations at target-residue and displacement-residue wraps and isolate zero displacements. There are O(r) intervals. Inside one interval, local rotation τ changes neither visible ranks, least-residue groups, initial windings nor visible crossing counts. If T is the total number of wraps and β records the choice of wraps, write w=τ−T. The hole cost in that interval is then
 ```text
 sum_i |w+c_i−H β_i|,
 c_i = z_i−s_i−(x_i−i)+H k_i^0+sum_j k_j^0
