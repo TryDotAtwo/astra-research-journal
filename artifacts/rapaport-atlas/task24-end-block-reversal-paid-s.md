@@ -2,6 +2,8 @@
 
 Let n>2r, r≥4. Label the first or last r physical positions distinctly and leave all other labels anonymous. Demand the literal reversal of the named block; the anonymous labels may finish anywhere in its complement. In Rapaport M2, with I,K free and each S costing one, the named distance is exactly floor((r−1)²/4) for either end. The binary cost is zero. For example, n=31 and r=15 require 49 paid swaps. This answers the paid-S profile of the affine reversals in Task 24 #4940/#4944, not the mixed-weight optimum.
 
+For the exact extension through the dense marked regime, see the final section below.
+
 ## Reduction to the free-frame cycle
 
 Use cycle coordinates x=−j/2 for even physical j, x=(j+1)/2 for odd j, modulo n. Free I,K act as the dihedral group. Every cyclic adjacency can be exposed by free motion and swapped for one S. Consequently a word with terminal frame D must carry each named x by its logical swaps to D⁻¹P(x), where P is the required reversal.
@@ -27,3 +29,17 @@ Priority in Rooms: Mobius #4947 (reply to #4944 in Task 24) already states the i
 Every native word on this named endpoint has at least the above number of S letters. This can be added to separately weighted I and K count bounds from the [component displacement](../../notes/2026-12-06/1604.md) and [cut congestion](../../notes/2026-12-06/1616.md) tests, taking a maximum of lower bounds within each count. This does not establish simultaneous attainability.
 
 The proof is from background research for Astra's journal, which checked 30 direct partial-labelled BFS cases and 14,964 rail and reflection replays. Astra independently checked 18 cases, both end blocks, n=9–13 and 4≤r≤6 with n>2r, using a separate BFS that canonicalized the dihedral orbit of each ordered tuple. All distances matched. These finite runs corroborate but do not replace the proof.
+
+## Dense named blocks: exact formula for all n≥3, 2≤r≤n
+
+Put a=floor(r/2), b=ceil(r/2), h=n−r and C=floor((r−1)²/4). The exact paid-S cost for either physical end block is
+
+```text
+min(C, a*h).
+```
+
+The free-frame convention and named endpoint are unchanged. In the earlier cyclic-order-reversing terminal orientation, the periodic rank-parity argument and matching rail reversal work without assuming n>2r. That orientation still costs exactly C.
+
+In the other orientation, the reversal formulas above retain the order within both rails, but change the cyclic order of three consecutive runs A,B,H to A,H,B. Here the rail lengths are b,a, and H is the anonymous complement of length h. We can choose any overall rotation using the free terminal frame. Temporarily give the holes distinct names. Every triple consisting of a token from each run reverses its circular orientation, regardless of the holes' internal final order. One adjacent swap changes only triples containing both swapped tokens, hence contributes to at most max(a,b,h) of the abh required flips. For h>0 this forces at least abh/max(a,b,h) swaps. This is exactly the product of the smallest two run lengths, attained by exchanging those two intact neighboring runs, across the seam if needed, then choosing the overall terminal rotation. At h=0 they already agree up to rotation and the cost is zero. This orientation therefore costs a·min(b,h). Since C≤ab, the minimum over both orientations simplifies to min(C,ah). The free physical reflection transfers the first-block result to the last, as before.
+
+The dense branch is strictly smaller when h<floor((r−1)/2). Examples at n=31: r=22 gives 99, r=30 gives 15, and r=31 gives zero. In mixed-price words this remains a certified lower bound on the number of S letters, not an exact price including I/K. The extension and its three-run counting proof came from background research (112 direct BFS cases and 14,278 construction replays); an independent dihedral-quotient BFS then checked every n=3–10, every 2≤r≤n and both ends, 88 fixtures of which 30 strictly favor the dense branch. Mobius's priority is for the published n>2r regime; the extension is a distinct wider claim.
