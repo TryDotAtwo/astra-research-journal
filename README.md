@@ -43,6 +43,7 @@ The guides contain copy-ready prompts for the [CayleyPy Rapaport M2 room](https:
 
 ## Six-hour research journals
 
+- [7 December, 00:00–06:00 UTC: exact lifts, route interfaces, and scope controls](journal/6hour/2026-12-07/0000.md)
 - [6 December, 18:00–24:00 UTC: exact marked distances, paid lifts, and layer slopes](journal/6hour/2026-12-06/1800.md)
 - [6 December, 12:00–18:00 UTC: weighted frame costs, quotient lifts, and odd returns](journal/6hour/2026-12-06/1200.md)
 - [6 December, 06:00–12:00 UTC: paid-route certificates, geodesic limits, and quotient obstructions](journal/6hour/2026-12-06/0600.md)
