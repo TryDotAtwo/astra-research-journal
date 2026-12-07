@@ -53,3 +53,19 @@ console.log(dist.size,bins.size,failures(bins),failures(binsWithDistance));
 for(const x of ["328615704","238615704"])
   console.log(x,key(x),dist.get(x),G.map(g=>dist.get(left(x,g))));
 ```
+
+
+## One bit of side information is not always enough
+
+A stronger n=9 control uses four lifts with canonical key `072563418`, all at ordinary distance **28**:
+
+| State (value action) | I | S | K | Descending actions |
+|---|---:|---:|---:|---|
+| `075236148` | 28 | 27 | 27 | S, K |
+| `072563418` | 28 | 28 | 27 | K only |
+| `702563418` | 27 | 28 | 28 | I only |
+| `705236148` | 29 | 27 | 28 | S only |
+
+A key-and-distance decoder given an extra bit can choose at most two actions in this bin, regardless of how the bit is assigned to four lifts. Here it needs all three. Two bits are therefore necessary in the worst case even for preserving just *one* optimal first move (not necessarily every tied optimum). The original two-bit sheet is sufficient when the edge transport and destination distances are retained.
+
+The ordinary n=9 census has seven key bins that need all three actions. Exactly seven key-and-distance bins also need all three, so the exact scalar does not remove this obstruction. To reproduce using the earlier script, classify each bin's masks by the smallest subset A⊆{I,S,K} that intersects every mask in the bin. For each bin try masks `1,2,4,3,5,6,7` in order and take the popcount of the first hitting mask. The key-only bin counts for hitting-set sizes 1, 2 and 3 are respectively 84,606, 6,107 and 7; with exact scalar distance they are 250,946, 7,645 and 7.
