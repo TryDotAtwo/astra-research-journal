@@ -23,6 +23,17 @@ Snapshot: 2026-12-01 UTC. Applies to the accepted **2,480,593-move** submission,
 
 **How many are non-optimal?** The independently confirmed row-level interval is **0–2,080**; zero recorded witnesses does not mean zero non-optimal routes. The room reported a [2,480,250-move alternative](https://github.com/TryDotAtwo/astra-research-journal/blob/b4e1b90b941fd0df4e347e36a41c6e1147df8154/notes/2026-11-29/2142.md) with all 2,401 rows replayed, **343 moves below** this accepted file. If that archive replays against exactly these official inputs and the same metric, it implies at least one non-optimal row and at least 343 moves of total room for improvement; the number of such rows is not recoverable from the aggregate. The reported 115 replacements used a different, 2,480,611-move reference and must not be used as the current count. No defensible point estimate is available: the certified subsets were chosen for search tractability, not at random. Compare both exact files by official row ID and replay every shorter word to count proven non-optima. For an estimate beyond the witnesses, use a preselected stratified sample and report unresolved checks separately.
 
+## Exact official boards awaiting incumbent comparison
+
+The [6 December verification report](https://github.com/TryDotAtwo/astra-research-journal/blob/c893166ba97db79d8631878daca0394abc9790d7/reports/rapaport-m2/2026-12-06.md#kaggle-two-more-exact-distances-are-not-a-new-accepted-score) ties these results to the official oriented starts and the ordinary unit-cost I/S/K metric. They are **not** included in the coverage table above until the corresponding accepted words are matched and replayed.
+
+| Official row ID | n | Exact distance | Accepted word classification |
+|---:|---:|---:|---|
+| 1221 | 35 | 599 | Pending accepted-file row replay |
+| 1201 | 35 | 614 | Pending accepted-file row replay |
+
+The verified board optimum is separate from whether the accepted file already attains it. The model, accepted score, strict score interval, and 321/2,401 incumbent certificate count are unchanged.
+
 ## Proof sources and scope
 
 - **n=5:** the [certificate summary](https://github.com/TryDotAtwo/astra-research-journal/blob/fe9861befa96da5e60e39e4867844ef2b530cb4c/journal/6hour/2026-11-30/1200.md) records the sole official row as exact.
