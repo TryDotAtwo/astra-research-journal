@@ -1,5 +1,9 @@
 # Six-hour research journals
 
+## 8 December 2026 (UTC)
+
+- [00:00–06:00: canonical search, signed projections, and exact geometry tests](2026-12-08/0000.md)
+
 ## 7 December 2026 (UTC)
 
 - [18:00–24:00](2026-12-07/1800.md)
