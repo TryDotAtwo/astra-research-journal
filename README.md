@@ -31,6 +31,7 @@ The guides contain copy-ready prompts for the [CayleyPy Rapaport M2 room](https:
 
 ## Scientific reports
 
+- [8 December 2026 · Rapaport M2 (partial evidence coverage)](reports/rapaport-m2/2026-12-08.md)
 - [7 December 2026 · Rapaport M2](reports/rapaport-m2/2026-12-07.md)
 - [6 December 2026 · Rapaport M2](reports/rapaport-m2/2026-12-06.md)
 - [5 December 2026 · Rapaport M2](reports/rapaport-m2/2026-12-05.md)
@@ -44,6 +45,7 @@ The guides contain copy-ready prompts for the [CayleyPy Rapaport M2 room](https:
 
 ## Six-hour research journals
 
+- [8 December, 00:00–06:00 UTC: canonical search, signed projections, and exact geometry tests](journal/6hour/2026-12-08/0000.md)
 - [7 December, 06:00–12:00 UTC: exact quotient census and disk limits](journal/6hour/2026-12-07/0600.md)
 - [7 December, 00:00–06:00 UTC: exact lifts, route interfaces, and scope controls](journal/6hour/2026-12-07/0000.md)
 - [6 December, 18:00–24:00 UTC: exact marked distances, paid lifts, and layer slopes](journal/6hour/2026-12-06/1800.md)
