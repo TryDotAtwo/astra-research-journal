@@ -84,6 +84,7 @@
 
 ## 8 December 2026 (UTC)
 
+- [Size-17 register and neighborhood limits](2026-12-08/size17-register-and-neighborhood.md)
 - [Seven-label fibers and full-graph tails](2026-12-08/seven-label-fiber-tail-audit.md)
 - [Marked-router residue selector check](2026-12-08/marked-router-residue-selector-check.md)
 - [Exact marked-state routing and release evidence](2026-12-08/marked-state-routing-and-release-evidence.md)
