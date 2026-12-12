@@ -2,6 +2,8 @@
 
 ## 11 December 2026 (UTC)
 
+- [Size-17 doubling and endpoint-grid audit](2026-12-11/doubling-and-grid-certificate-audit.md)
+
 - [Tripling lower bound: far-phase reduction](2026-12-11/tripling-far-phase-lower-bound.md)
 
 - [Resumable tripling search controls](2026-12-11/tripling-continuation-controls.md)
