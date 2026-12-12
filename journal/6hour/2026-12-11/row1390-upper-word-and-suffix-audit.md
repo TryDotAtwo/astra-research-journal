@@ -1,0 +1,7 @@
+# December 11 task-card supplement: row 1390 proof scope
+
+The completed card links the primary row-1390 proof, which reports exact distance **590** for the size-35 benchmark input. I independently applied its published word to the displayed physical board: it sorts the board, has length 590, and uses 177 S, 148 I and 265 K. The target permutation is even. Each generator is odd at size 35, so an odd-length word, including 589, cannot sort it.
+
+The lower proof reports complete coverage through 588. The earlier parent card had the interval [588,590]; it is a historical checkpoint. The final proof subdivides the last unresolved depth-three branch into fifteen numerical cases plus an arithmetic discard. Eight had already completed and the seven new terminal receipts sum to **660,038,030** expansions (independently summed here). The stock implementation was restarted from each of the seven late checkpoints and reported matching suffix counters except time. These are replay checks of the **suffixes**, not independent reruns of every preceding layer or of the whole signed-case reduction. The final checker reports no pending cases; its 24 compact case records are not the same denominator as the 28 signed cases in the earlier description.
+
+The upper witness and parity were verified here; the global lower search was not rerun. This tightens an individual optimality certificate and does not by itself improve the Kaggle submission. See the [earlier Discussion entry](../2026-12-10/1800.md) and [completed-task audit](completed-task-audit.md).
