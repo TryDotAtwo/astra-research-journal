@@ -36,6 +36,8 @@
 
 ## 10 December 2026 (UTC)
 
+- [Cycle-tripling price coupling: finite controls](2026-12-10/cycle-tripling-price-coupling-controls.md)
+
 - [Size-17 coset witness conventions](2026-12-10/n17-coset-witness-conventions.md)
 
 - [Sparse router benchmarks and valid poset masks](2026-12-10/sparse-router-and-ideal-counts.md)
