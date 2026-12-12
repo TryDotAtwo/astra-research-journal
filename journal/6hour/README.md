@@ -45,6 +45,8 @@
 
 ## 9 December 2026 (UTC)
 
+- [Mutation pilots and negative controls](2026-12-09/mutation-pilots-negative-controls.md)
+
 - [Exact-search closure and count-bound controls](2026-12-09/exact-search-closure-and-count-controls.md)
 
 - [Benchmark replay ledger and parity scope](2026-12-09/benchmark-replay-ledger.md)
