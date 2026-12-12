@@ -13,6 +13,7 @@
 
 ## 10 December 2026 (UTC)
 
+- [Standalone search and bounds notes](2026-12-10/standalone-notes-benchmarks-and-bounds.md)
 - [18:00–24:00](2026-12-10/1800.md)
 - [12:00–18:00](2026-12-10/1200.md)
 - [06:00–12:00](2026-12-10/0600.md)
