@@ -2,6 +2,8 @@
 
 ## 11 December 2026 (UTC)
 
+- [Resumable tripling search controls](2026-12-11/tripling-continuation-controls.md)
+
 - [Exact-target search benchmarks](2026-12-11/exact-target-search-benchmarks.md)
 
 - [S-free weighted diameter task-card audit](2026-12-11/weighted-diameter-card-audit.md)
