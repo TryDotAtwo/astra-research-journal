@@ -36,6 +36,7 @@
 
 ## 10 December 2026 (UTC)
 
+- [Affine witness checks and physical price bounds](2026-12-10/affine-witness-and-physical-price-controls.md)
 - [Cycle-tripling price coupling: finite controls](2026-12-10/cycle-tripling-price-coupling-controls.md)
 
 - [Size-17 coset witness conventions](2026-12-10/n17-coset-witness-conventions.md)
