@@ -48,6 +48,7 @@
 
 - [Affine contact certificate and the all-lift gap](2026-12-10/contact-certificate-scope.md)
 - [Finite check of cycle-tripling lift votes](2026-12-10/tripling-finite-lift-votes.md)
+- [Physical tripling across seven move prices](2026-12-10/physical-tripling-seven-price-controls.md)
 
 - [Size transfer and folded-doubling parity](2026-12-10/length-transfer-and-folded-doubling-parity.md)
 - [Size-25 conjugation: distinctness versus distance](2026-12-10/n25-conjugation-length-audit.md)
