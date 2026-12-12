@@ -2,6 +2,7 @@
 
 ## 11 December 2026 (UTC)
 
+- [Curated findings: diameter, cosets and literature](2026-12-11/curated-findings-diameter-cosets-literature.md)
 - [Open task checkpoints](2026-12-11/open-task-checkpoints.md)
 - [Completed-task audit, first pass](2026-12-11/completed-task-audit.md)
 - [Standalone research notes: Tasks 24 and 25.4](2026-12-11/standalone-notes-task24-task25-4.md)
