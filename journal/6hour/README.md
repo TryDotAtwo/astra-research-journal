@@ -2,6 +2,8 @@
 
 ## 11 December 2026 (UTC)
 
+- [Size-16 suffixes and binary-distance controls](2026-12-11/n16-suffix-replay-and-binary-controls.md)
+
 - [Ten finite exclusions and the K-only metric](2026-12-11/finite-exclusions-and-k-only-metric-scope.md)
 
 - [Replay, distance certificates, and metric controls](2026-12-11/replay-versus-cap-exclusion-controls.md)
