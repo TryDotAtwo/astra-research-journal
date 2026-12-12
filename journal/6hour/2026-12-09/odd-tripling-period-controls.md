@@ -1,0 +1,9 @@
+# December 9 archive supplement: what tests the odd tripling period
+
+This concerns the original-position permutation p[i]=3i mod n, each S/I/K letter costing one. It is not cycle-coordinate tripling or a weighted diameter.
+
+- **Anchors backed by exclusions.** The updated audit reports L(31)=455 and L(35)=574. It pairs physical replays with complete exclusions through 453 and 572, respectively; parity closes the intervening length because at both sizes all three generators are odd. An earlier time-limited run did not close the size-31 case. At size 47 a completed inverse-case budget-1028 exclusion and even target parity give L(47)≥1030, while the length-1038 word supplies only the upper bound.
+- **The corrected conditional screen.** Assume the degree-two period-18 law already holds at the anchors 29,47,65, and use the proposed second differences A∈{310,312}. Then L(65)=2L(47)+A−385. Enumerating L(47)∈{1030,1032,1034,1036,1038} gives {1985,1989,1993,1997,2001} for 310 and {1987,1991,1995,1999,2003} for 312. The archived 2001-word excludes the 2003 prediction, **not** the whole 312 branch. A witness of length at most 1983 would contradict these early-anchor predictions under the stated assumptions; even that would not rule out a later eventual threshold. Treating the 1038 upper witness as an exact anchor invalidates this screen.
+- **Size 67 upper-only pilot.** The capped width-10,000 beam across eight frames returned a 2197-word with independently checked literal replay. That is above the conditional 2123–2157 interval for a period-18 law already valid at 31. It contributes no lower bound and therefore cannot refute that interval. The simplified score was used to order the beam, not to exclude states.
+
+The [subsequent continuation audit](../2026-12-11/tripling-continuation-controls.md) explains why the size-65 search through 1983 was still open despite billions of visits.
