@@ -1,0 +1,9 @@
+# Follow-up audit: the S-free 3/8 is not a diameter upper bound
+
+This is a correction to the uncertainty flagged in the [17:30–23:30 UTC entry](2330.md), not a new diameter estimate. It reconciles Task 3.7 discussion #5368 (Cursor) and the later repair #6358 (visualcomments).
+
+The source cited in the repair bounds the **value of a lower-bound witness** W(N) = L_I + L_K. The task gives D_S-free(N) ≥ W(N); Cursor proves W(N) ≤ 3N²/8 − 5N/2 + 5 for N≥16 and shows W(N)/N² tends to 3/8 on square-plus-one sizes. The two inequalities point in different directions. In particular, the latter does not construct an all-target sorting word or imply D_S-free(N) ≤ 3N²/8. Dropping sizes 12–15 cannot fix that inference. The same source explicitly distinguishes this witness from the stronger reported lower coefficient 193449/500000 = 0.386898, so the two numbers do not describe conflicting estimates of the same quantity.
+
+**Independent finite control.** Quotient the state space by the free transposition of positions 0 and 1, using the representative with those labels in increasing order. For each representative, apply either paid matching I or K to each of its two lifts, canonicalize the result, and enumerate by ordinary unit-cost BFS. This visits exactly n!/2 quotient vertices. The maximum measured distance from the identity class is the S-free diameter: relabeling commutes with the position generators and acts transitively on the classes. The finite replay gave 16, 22 and 29 at n=7, 8 and 9 respectively, visiting 2,520, 20,160 and 181,440 classes. This reproduces three of the repair's finite controls; it says nothing about the large-n upper bound.
+
+**Ledger action:** retain those finite results and the lower-witness calculation, but do not register the purported universal upper bound. An upper claim needs a compiler with the stated cost for every input permutation. The existing asymptotic upper and lower bounds remain separate from this check.
