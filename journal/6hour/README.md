@@ -46,6 +46,8 @@
 
 ## 10 December 2026 (UTC)
 
+- [Affine contact certificate and the all-lift gap](2026-12-10/contact-certificate-scope.md)
+
 - [Size transfer and folded-doubling parity](2026-12-10/length-transfer-and-folded-doubling-parity.md)
 - [Size-25 conjugation: distinctness versus distance](2026-12-10/n25-conjugation-length-audit.md)
 - [Benchmark row status and consistency controls](2026-12-10/benchmark-row-status-and-consistency-controls.md)
