@@ -1,0 +1,6 @@
+# Rapaport M2 · December 11 · Coxeter growth and metric notes
+
+Two standalone proof notes, catalogued by source date rather than exact six-hour timestamp.
+
+- **Task 6.** For n≥5 the ordinary S/I/K graph is a quotient of the triangle Coxeter cover W(2,6,n): the respective pair orders are 2,6,n. A shortest word for each quotient vertex lifts to an equally short word in the cover, and lifts from distinct vertices are distinct. Consequently every M2 sphere is bounded coefficientwise by the corresponding cover sphere; the cover's rational spherical series is obtained with Steinberg's formula from the three finite rank-two parabolics. This improves the source envelope over W(2,6,∞) but gives neither an equality of metrics nor unimodality.
+- **Task 10.** The Coxeter-shortened event-count lower envelope combines exact adjacent-cycle swap requirements in each terminal frame, frame distance, and a parity-rounded movement lower bound. For k necessary swap events it uses g(k)=a+floor(a/3), a=max(0,k−1). The result applies to full permutations and one repeated color, dominates the terminal-frame component, and is strictly stronger on the two-consecutive-transposition example for n≥9 (old component 2; new ≥3). This is not a demonstrated strict improvement over the complete combined lower envelope, and it does not compute exact ordinary distances in general.
