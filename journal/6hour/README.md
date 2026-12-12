@@ -2,6 +2,7 @@
 
 ## 11 December 2026 (UTC)
 
+- [Signed spectral mode audit](2026-12-11/signed-mode-audit.md)
 - [Cache, growing blocks and affine shifts](2026-12-11/standalone-notes-cache-blocks-and-shifts.md)
 - [Coxeter growth and metric notes](2026-12-11/standalone-notes-coxeter-growth-metric.md)
 - [Curated findings: diameter, cosets and literature](2026-12-11/curated-findings-diameter-cosets-literature.md)
