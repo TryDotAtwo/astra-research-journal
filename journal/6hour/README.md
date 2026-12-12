@@ -3,7 +3,7 @@
 ## 11 December 2026 (UTC)
 
 - [17:30–23:30: regular journal](../../notes/2026-12-11/2330.md)
-- [12:00–17:30 (partial)](2026-12-11/1200.md)
+- 12:00–17:30: [main entry](2026-12-11/1200.md) and [discussion supplement](2026-12-11/1200-discussion-addendum.md) (full Discussion coverage; standalone archive audit pending)
 - [06:00–12:00](2026-12-11/0600.md)
 
 ## 10 December 2026 (UTC)
