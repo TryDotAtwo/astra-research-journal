@@ -32,6 +32,8 @@
 
 ## 10 December 2026 (UTC)
 
+- [Size-17 coset witness conventions](2026-12-10/n17-coset-witness-conventions.md)
+
 - [Sparse router benchmarks and valid poset masks](2026-12-10/sparse-router-and-ideal-counts.md)
 
 - [Tripling search and rooted atlas controls](2026-12-10/tripling-and-tail-atlas-controls.md)
