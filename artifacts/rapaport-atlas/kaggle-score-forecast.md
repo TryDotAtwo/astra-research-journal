@@ -1,5 +1,9 @@
 # Rapaport M2 · empirical diameter and Kaggle optimum forecast
 
+## 12 December archive cross-check
+
+The [December 8/11 proof and submission records](../../journal/6hour/2026-12-11/submission-register-and-recovered-branches.md) are newer evidence than the 1 December fit below. They record **2,473,643 moves** accepted, with all 2,401 routes reported replayed, and a previous aggregate bound of **2,445,006** on the same objective, with **1,399** exact rows at that proof release. On that evidence the optimum lies in **[2,445,006, 2,473,643]**, a gap of at most **28,637** moves. This is an archive-derived interval: this check did not retrieve the accepted CSV or rerun the lower-bound checker. Do not mix the 1,399 count with the separately audited 321-row register below without matching row IDs, proofs and incumbents. The old point forecast **2,345,706** is retained for comparison, not as the current estimate: it is below the archived lower bound by 99,300. No replacement point forecast is supported by this check.
+
 Snapshot: 2026-12-01 UTC. **2,480,593 moves replayed; 2,345,706 modeled; strict interval 2,013,214–2,480,593.** These are three different statements. No new submission is implied.
 
 ## Actual competition inputs
