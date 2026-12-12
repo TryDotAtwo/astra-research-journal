@@ -27,6 +27,8 @@
 
 ## 9 December 2026 (UTC)
 
+- [Long-element registers and size-transfer audit](2026-12-09/long-element-register-audit.md)
+
 - [Benchmark replay scope audit](2026-12-09/benchmark-replay-scope-audit.md)
 - [Standalone solver controls for December 8–9](2026-12-09/standalone-notes-dec08-dec09.md)
 - [18:00–24:00](2026-12-09/1800.md)
