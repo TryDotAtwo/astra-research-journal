@@ -2,6 +2,8 @@
 
 ## 11 December 2026 (UTC)
 
+- [Ten finite exclusions and the K-only metric](2026-12-11/finite-exclusions-and-k-only-metric-scope.md)
+
 - [Replay, distance certificates, and metric controls](2026-12-11/replay-versus-cap-exclusion-controls.md)
 
 - [Row 1390: upper word and suffix audit](2026-12-11/row1390-upper-word-and-suffix-audit.md)
