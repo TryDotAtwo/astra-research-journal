@@ -43,6 +43,8 @@
 
 ## 9 December 2026 (UTC)
 
+- [Exact-search closure and count-bound controls](2026-12-09/exact-search-closure-and-count-controls.md)
+
 - [Benchmark replay ledger and parity scope](2026-12-09/benchmark-replay-ledger.md)
 
 - [Long-element registers and size-transfer audit](2026-12-09/long-element-register-audit.md)
