@@ -2,6 +2,8 @@
 
 ## 11 December 2026 (UTC)
 
+- [Exact-target search benchmarks](2026-12-11/exact-target-search-benchmarks.md)
+
 - [S-free weighted diameter task-card audit](2026-12-11/weighted-diameter-card-audit.md)
 - [Signed spectral mode audit](2026-12-11/signed-mode-audit.md)
 - [Cache, growing blocks and affine shifts](2026-12-11/standalone-notes-cache-blocks-and-shifts.md)
