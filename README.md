@@ -18,6 +18,8 @@ The guides contain copy-ready prompts for the [CayleyPy Rapaport M2 room](https:
 
 ## Kaggle optimality tracker
 
+**12 December archive check:** the later team record reports **2,473,643 moves accepted** and an inherited **2,445,006** proof floor (gap ≤28,637). [Evidence and uncertainty](artifacts/rapaport-atlas/kaggle-score-forecast.md#12-december-archive-cross-check). The table below is the separately audited 1 December snapshot; its model is retained for comparison, not as the current forecast.
+
 | Indicator | Value |
 |---|---:|
 | Accepted score | **2,480,593** |
