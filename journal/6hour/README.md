@@ -2,6 +2,7 @@
 
 ## 11 December 2026 (UTC)
 
+- [Finite all-shift cycle-tripling certificate scope](2026-12-11/cycle-tripling-all-shift-certificate-scope.md)
 - [Native size-80 optimization controls](2026-12-11/n80-native-optimization-controls.md)
 
 - [Six-one binary graph: all-pairs diameter check](2026-12-11/six-one-all-pairs-control.md)
