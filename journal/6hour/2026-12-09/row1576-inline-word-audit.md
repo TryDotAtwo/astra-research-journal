@@ -1,0 +1,8 @@
+# December 9: row 1576 inline word does not match the reported witness
+
+The 05:46 UTC standalone note for Task 9, row 1576 (n=40), refers to the interval [764,770] and says its pasted word has length 770. Reading the displayed literal word as S/I/K and applying its letters in order to the displayed 40-entry board gives a discrepancy: the line contains **764 letters and does not sort**. This diagnoses the note's inline witness, not necessarily the actual archived incumbent. The next check is to fetch the frozen benchmark route by official row ID, compare its input and word hashes, and replay that separate route. Neither the inline note nor the phrase “no proper prefix sorts” establishes a cap-769 exclusion. No new interval is claimed here.
+
+Two related scope checks in the 9 December notes:
+
+- The n=19 transplant of the n=16 word was independently replayed and has length 134. Its reversal reaches the inverse permutation and the two targets are distinct. That supplies upper witnesses only. The physical matching generators change with n, so reusing the spelling is not an isometric group embedding and does not transfer a lower bound. On a certified geodesic in the **same graph**, by contrast, the suffix is geodesic (otherwise one could shorten the whole word). This conditional argument does not apply to a substituted step unless it stays on a certified shortest path.
+- The 10:50 UTC first-pair note reports 1,339/1,344 exact double edits and 2,656/2,688 exact single edits, with 32 open split 16/13/3 across n=30/35/40. Those are two different denominators, and both are a historical snapshot, not the later status.
