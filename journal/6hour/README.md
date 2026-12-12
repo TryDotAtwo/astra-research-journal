@@ -58,6 +58,7 @@
 
 - [Odd tripling period and anchor controls](2026-12-09/odd-tripling-period-controls.md)
 
+- [Physical-tripling projection replay ledger](2026-12-09/physical-tripling-projection-replay-ledger.md)
 - [Long beam witnesses and mixed-shell coverage](2026-12-09/n21-long-beam-and-mixed-shell.md)
 - [Affine scopes and held-out ranking controls](2026-12-09/affine-scope-and-ranking-controls.md)
 - [Mutation pilots and negative controls](2026-12-09/mutation-pilots-negative-controls.md)
