@@ -77,6 +77,8 @@
 
 ## 8 December 2026 (UTC)
 
+- [Row 1238: higher-cap exclusion reuse](2026-12-08/row1238-monotone-cap-reuse.md)
+
 - [Route audit: replay versus shortest-path proof](2026-12-08/route-audit-proof-scope.md)
 
 - [Independent growth and terminal checks](2026-12-08/layer-parity-independent-check.md)
