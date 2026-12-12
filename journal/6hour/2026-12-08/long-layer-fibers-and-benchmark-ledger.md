@@ -1,0 +1,15 @@
+# December 8: long-layer fiber counts and the benchmark proof ledger
+
+Historical supplement to the December 8, 2026 notes at 13:28, 16:00 and 20:31 UTC. Ordinary S/I/K unit costs throughout.
+
+## Task 5: threshold counts are not farthest-layer cardinalities
+
+The table gives lower bounds on the **number** of distinct permutations obeying a stated distance or threshold, not a census of all farthest states. At n=17 the reported 3,460 states at distance at least 150 consist of 3,160 exact-150 states and 300 exact-151 states. Those two classes are disjoint by distance. They do not prove an upper on D(17). For n=18–22 the table separately reports two exact-distance witnesses per size at 168,188,208,230,254 and 742 states at thresholds 163,183,203,225,249 respectively. These are witness distances and lower counts, not assertions about diameter.
+
+The reported seven-singleton quotient bounds at n=23,24 are much larger because projection forgets (n−7) label identities. Every full sorting word projects without increasing cost, and each quotient configuration has (n−7)! disjoint labeled lifts. The figures therefore come from **28** states at threshold 136 for n=23 (28·16! = 585,838,116,864,000) and **21** states at threshold 143 for n=24 (21·17! = 7,469,435,990,016,000). The fiber arithmetic checks; this supplement does not replay the quotient lower certificates. Do not add a separate target collection for the same size without a disjointness argument. The n=100 bound relative to D(100)−80 is a different statement: a radius-80 ball around a diameter endpoint lies in that tail by the triangle inequality and has the usual radius-80 volume by transitivity. It does not determine D(100).
+
+## Task 9: where the lower-bound increment came from
+
+The historical offline release 2,473,773 improved the then-accepted 2,473,777 by two two-move replacements (rows 1429 and 1836). Its proof ledger separately raises the inherited **lower** total: 2,444,776 + 228 consecutively excluded lengths + 2 from row 1390 parity = **2,445,006**. Of the 228 length exclusions across 95 rows, the source reports 87 arithmetic-only and 141 requiring searches; the latter comprise 526 completed signed cases and 798,525,083 recorded expansions. Its reported interval [2,445,006,2,473,773] leaves a 28,767 total gap, with 1,399/2,401 per-row endpoints agreeing. The inherited floor and lower kernels were not re-executed here. The exact marked-port graph reduction is [described separately](benchmark-provenance-and-marked-query.md); its all-distinct case can still be factorial, so it does not meet the general quadratic-time objective.
+
+The five-row follow-up to 2,473,761 saves 4+2+2+2+2=12. Its own 16:00 UTC note correctly calls it offline; it later gained acceptance, before the next [accepted 2,473,643 release](../2026-12-10/accepted-2473643-full-replay.md). Here the historical timestamps distinguish replayable candidate, acceptance, and certification. A stronger accepted upper does not by itself change the lower ledger.
