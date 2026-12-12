@@ -1,0 +1,10 @@
+# December 8 archive supplement: when replay is not a distance certificate
+
+Two standalone room audit notes check that concrete words reach their targets. Both use a proper-prefix test; that test verifies first arrival **along the tested word**, not the absence of a shorter word. In this very generating set, (I) commutes with (S=(0\;1)) since (I) is the product of (S) and disjoint swaps. The word `ISI` reaches the same nontrivial target as `S` at (n=16), and neither proper prefix reaches it. This is a direct counterexample to the prefix test as a geodesicity criterion.
+
+- **Ordinary diameter at (n=16), Task 1 follow-up.** I independently replayed the 134 moves from the standalone note with direct position swaps; the identity appeared only at move 134. This is a route of length 134 and hence an **upper bound on this target's distance**. The audited note did not rerun exclusion through 133, which is the separate evidence needed to infer a diameter lower bound of 134 from this target. This finding does not overturn the room's original diameter result. The audit also reports reproducing the last-layer weighted sum of 75,384,593,752 inverse classes; doubling gives 150,769,187,504 as a bound conditional on the original classification argument, not an actual farthest-layer count.
+- **Benchmark row 1413, (n=40), Task 9.** The independent decoder/generator replay reported sorting in 769 moves. It confirms the upper endpoint of the ledger's ([763,769]) interval. The lower endpoint comes from the ledger, not the replay, and the interval was not narrowed.
+
+## Earlier background, not a December result
+
+The November 21 Task 12 audit distinguishes the rooted binary filling (area above its scaffold is exactly four times the (S)-paid transport cost) from the timed, generator-tagged construction for ordinary shortest words. Lean checks the finite obstructions and cell enumeration; the full route compiler remains a mathematical dependency. The binary area is not an exact ordinary distance, and this note does not extend it to distinct-label permutations.
