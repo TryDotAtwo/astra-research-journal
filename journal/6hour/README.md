@@ -2,6 +2,8 @@
 
 ## 11 December 2026 (UTC)
 
+- [Native size-80 optimization controls](2026-12-11/n80-native-optimization-controls.md)
+
 - [Six-one binary graph: all-pairs diameter check](2026-12-11/six-one-all-pairs-control.md)
 
 - [Accepted submission and recovered search branches](2026-12-11/submission-register-and-recovered-branches.md)
