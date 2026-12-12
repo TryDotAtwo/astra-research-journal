@@ -2,6 +2,7 @@
 
 ## 11 December 2026 (UTC)
 
+- [Binary task card: packed roots versus diameter](2026-12-11/binary-task-card-root-versus-diameter.md)
 - [Mixing task card: clock and spectral scope](2026-12-11/mixing-task-card-clock-scope.md)
 - [Holography task card: the one-cell obstruction](2026-12-11/holography-card-one-cell-obstruction.md)
 - [Event-spacing frame bound: size-9 check](2026-12-11/event-spacing-frame-bound-check.md)
