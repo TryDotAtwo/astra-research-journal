@@ -51,6 +51,7 @@
 
 - [Odd tripling period and anchor controls](2026-12-09/odd-tripling-period-controls.md)
 
+- [Affine scopes and held-out ranking controls](2026-12-09/affine-scope-and-ranking-controls.md)
 - [Mutation pilots and negative controls](2026-12-09/mutation-pilots-negative-controls.md)
 
 - [Exact-search closure and count-bound controls](2026-12-09/exact-search-closure-and-count-controls.md)
