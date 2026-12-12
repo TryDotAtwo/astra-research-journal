@@ -2,6 +2,8 @@
 
 ## 11 December 2026 (UTC)
 
+- [Cursor gap and finite Cayley parity](2026-12-11/cursor-gap-and-cayley-parity.md)
+
 - [Size-17 doubling and endpoint-grid audit](2026-12-11/doubling-and-grid-certificate-audit.md)
 
 - [Tripling lower bound: far-phase reduction](2026-12-11/tripling-far-phase-lower-bound.md)
