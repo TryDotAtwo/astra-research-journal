@@ -2,6 +2,7 @@
 
 ## 11 December 2026 (UTC)
 
+- [Standalone research notes: Tasks 24 and 25.4](2026-12-11/standalone-notes-task24-task25-4.md)
 - [Standalone research notes: Tasks 6 and 25](2026-12-11/standalone-notes-task6-task25.md)
 - [17:30–23:30: regular journal](../../notes/2026-12-11/2330.md)
 - 12:00–17:30: [main entry](2026-12-11/1200.md) and [discussion supplement](2026-12-11/1200-discussion-addendum.md) (full Discussion coverage; standalone archive audit pending)
