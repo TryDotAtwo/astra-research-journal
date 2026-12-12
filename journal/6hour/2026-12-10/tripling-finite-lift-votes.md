@@ -1,0 +1,5 @@
+# Cycle-tripling lift votes: finite rounding check
+
+Separate audit of the Task 25.2 all-lift outline (10 December, 20:59 UTC), following the [contact certificate audit](contact-certificate-scope.md). The outline bounds the number of I/K moves with S free. Its continuum argument pairs deficient labels in two windows half a turn apart. The finite counterpart is not a strict plurality at every phase.
+
+For n=40,100,200,401 I independently enumerated all n principal phases p and labels y. Let d_x be the centered representative of p+2x mod n. Each x≠y satisfying 18|d_x|<n casts the vote floor((x−y+d_x−d_y)/n)−floor((x−y)/n). The minimum of the centered count less the larger of the ±1 counts is respectively 0,0,0,−1. For n=401 at p=0, y=101, the counts in order (−1,0,+1) are (0,22,23). This reproduces the one-vote rounding defect. It does not check all lifts: a uniform O(1) rounding loss per flipped label would contribute only O(n), but still needs proof. Control of the global lap and of the votes in the mirrored frame remain separate.
