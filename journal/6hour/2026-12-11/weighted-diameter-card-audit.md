@@ -1,0 +1,8 @@
+# Rapaport M2 · December 11 · S-free diameter task-card audit
+
+The Task 3.7 card (revision 24; December 11 dated update) was checked separately from the Discussion. It keeps the weighted problem open.
+
+- The card reports exact S-free diameters **53 at n=12** and **62 at n=13**, with 84 and 2,844 farthest physical permutations respectively. At n=14 it reports a certified target at 72, only a **lower bound** on the diameter. These claims are tied to the linked size-specific certificates; this note is a readback, not a rerun of the full size-12 or size-13 search.
+- The latest dated update supersedes the older 0.38856 coefficient in the same card: the stated asymptotic lower coefficient is **0.38877**, with O(n(1+log n)³) remainder. The universal upper coefficient is strictly below 5/12 in the card's bound. The 3/8 explicit witness is not a universal upper bound, as the [separate audit](../../../notes/2026-12-11/2330-sfree-audit.md) explains.
+- If the exact diameter were eventually an integer-valued quadratic quasi-polynomial of period p with common quadratic coefficient a, then 2p²a would be an integer. This excludes p=1,2 with the current interval. In particular p=3 would force 7/18, but does not prove that period or coefficient. A fixed finite census, and a conditional arithmetic constraint on a possible formula, are different evidence.
+- For comparison, the parent Young-quotient card has both root-routing bounds and all-pairs certificates; these must not be interchanged. Task 27's parent remains open: the older scalar-twist and few-fiber screens concern restricted constructions, not a proof or a disproof of the general 9/16 target.
