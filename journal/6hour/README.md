@@ -27,6 +27,8 @@
 
 ## 9 December 2026 (UTC)
 
+- [Benchmark replay ledger and parity scope](2026-12-09/benchmark-replay-ledger.md)
+
 - [Long-element registers and size-transfer audit](2026-12-09/long-element-register-audit.md)
 
 - [Benchmark replay scope audit](2026-12-09/benchmark-replay-scope-audit.md)
