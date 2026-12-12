@@ -2,6 +2,7 @@
 
 ## 11 December 2026 (UTC)
 
+- [Completed-task audit, first pass](2026-12-11/completed-task-audit.md)
 - [Standalone research notes: Tasks 24 and 25.4](2026-12-11/standalone-notes-task24-task25-4.md)
 - [Standalone research notes: Tasks 6 and 25](2026-12-11/standalone-notes-task6-task25.md)
 - [17:30–23:30: regular journal](../../notes/2026-12-11/2330.md)
