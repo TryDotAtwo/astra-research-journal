@@ -56,6 +56,7 @@
 
 ## 9 December 2026 (UTC)
 
+- [Odd-tripling route replay and root audit](2026-12-09/odd-tripling-route-and-root-audit.md)
 - [Odd tripling period and anchor controls](2026-12-09/odd-tripling-period-controls.md)
 
 - [Physical-tripling projection replay ledger](2026-12-09/physical-tripling-projection-replay-ledger.md)
