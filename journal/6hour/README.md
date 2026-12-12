@@ -2,6 +2,8 @@
 
 ## 11 December 2026 (UTC)
 
+- [Six-one binary graph: all-pairs diameter check](2026-12-11/six-one-all-pairs-control.md)
+
 - [Accepted submission and recovered search branches](2026-12-11/submission-register-and-recovered-branches.md)
 
 - [Cursor gap and finite Cayley parity](2026-12-11/cursor-gap-and-cayley-parity.md)
