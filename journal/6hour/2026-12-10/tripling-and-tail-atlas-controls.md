@@ -25,3 +25,18 @@ Full rooted BFS with literal S, I and K fills three gaps in the 10 December tabl
 | 18 | 13 | 5 | 1,028,160 | **74** | 1 |
 
 The n=16, r=12 and n=17, r=12 entries reproduce existing table values. These numbers concern the stated tail-packed root, not the quotient's all-pairs diameter. Remaining gaps include (17,2), (17,4), (17,7–9) and the larger-label n=18 cells; no claim is made for those.
+
+### Same quotient, different roots
+
+For n=18 and r=13, packing the identical labels at the end or at the beginning does not change the 1,028,160-state quotient. It changes the root. The tail-packed root has eccentricity **74**, with one farthest state; the head-packed root has eccentricity **87**, with 20 farthest states. The latter is a lower bound on the all-pairs diameter, not an equality. Key atlas rows by the actual starting tuple, not just by n and r.
+
+| n | Repeats r | Distinct-label positions at root | States | Root eccentricity | Farthest layer size |
+|---:|---:|:---|---:|---:|---:|
+| 17 | 11 | 0–5 | 8,910,720 | 83 | 36 |
+| 18 | 12 | 0–5 | 13,366,080 | 90 | 1 |
+| 18 | 13 | 0–4 | 1,028,160 | 74 | 1 |
+| 18 | 13 | 13–17 | 1,028,160 | 87 | 20 |
+| 19 | 14 | 0–4 | 1,395,360 | 79 | 2 |
+| 19 | 15 | 0–3 | 93,024 | 65 | 5 |
+
+All queues exhausted at n!/r! states with the literal position generators. Two separate implementations agreed for both five-label roots at n=18 and for the n=19 controls. The 17- and 18-position six-label rows were checked with the dense ranked traversal only. A reproducible fixture for n=18,r=13: the increasing-identity tuple [8,2,16,11,5] is the only depth-74 state from the tail-packed root; [11,5,2,16,8] is one depth-87 state from the other root.
