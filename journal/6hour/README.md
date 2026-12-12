@@ -40,6 +40,7 @@
 
 ## 10 December 2026 (UTC)
 
+- [Benchmark row status and consistency controls](2026-12-10/benchmark-row-status-and-consistency-controls.md)
 - [Affine witness checks and physical price bounds](2026-12-10/affine-witness-and-physical-price-controls.md)
 - [Cycle-tripling price coupling: finite controls](2026-12-10/cycle-tripling-price-coupling-controls.md)
 
