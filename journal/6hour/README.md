@@ -84,6 +84,7 @@
 
 ## 8 December 2026 (UTC)
 
+- [Seven-label fibers and full-graph tails](2026-12-08/seven-label-fiber-tail-audit.md)
 - [Marked-router residue selector check](2026-12-08/marked-router-residue-selector-check.md)
 - [Exact marked-state routing and release evidence](2026-12-08/marked-state-routing-and-release-evidence.md)
 - [Row 1238: split and reuse ledger](2026-12-08/row1238-split-reuse-ledger.md)
