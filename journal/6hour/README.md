@@ -18,6 +18,8 @@
 
 ## 10 December 2026 (UTC)
 
+- [Tripling search and rooted atlas controls](2026-12-10/tripling-and-tail-atlas-controls.md)
+
 - [Later benchmark closures and witness structure](2026-12-10/benchmark-closures-followup.md)
 
 - [Certificate and constructive-routing audit](2026-12-10/certificate-and-routing-audit.md)
