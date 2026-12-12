@@ -1,0 +1,9 @@
+# 9–10 December — physical tripling at n=76, residual and receipt audit
+
+Late Task 24 archive supplement. Scope: the single physical-position target p[i]=3i mod 76, ordinary S/I/K cost. It is not a full diameter classification and is not a cycle-chart statement.
+
+The December 9 stage reduced the 1,663 profiles for a proposed 1,749-move route to 143: 216 earlier scalar exclusions, followed by 862, 372 and 70 in completed projections. Distinct projected-vector checks (159, 136 and 44 by stage) were computational cross-checks, not 339 additional full profiles. The 52-million-node wide checkpoint and 12.5-million-node full-group pilot were incomplete; five tested projections and the later scalar sweep found no extra exclusions. Relaxed completions did not give physical routes.
+
+December 10 split the 143 remaining profiles by the group-35 count into disjoint classes of 13, 63 and 67, each reported excluded. A distinct native full-tape implementation also reports excluding all 143 in 737,501,066 nodes. I checked the native ZIP size and SHA-256, read its receipts as data, and counted 143 distinct profile IDs. The four saved frontier files match the corresponding replay checkpoints byte for byte, and both records have the same frontier sequence 167, 165, 142, 0 with a final complete negative. I did not rerun this native search or re-prove the inherited reduction and complete-profile census.
+
+The 1,751-letter word in that archive sorts the original physical array for the first time on step 1,751 in an independent literal replay (481 S, 448 I, 822 K). Word SHA-256: `9224b869918b04c04b64b118bfee0e69fd10469bc04f43f621b1038a94901c7e`. Under the inherited signed-root/chart reductions, which restrict the options to 1,749 and 1,751, the two complete numerical closures therefore give exact distance 1,751. The exclusion of 1,750 is specific to the inherited reduction, not a bipartiteness claim.
