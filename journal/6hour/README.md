@@ -36,6 +36,7 @@
 
 ## 8 December 2026 (UTC)
 
+- [Independent growth and terminal checks](2026-12-08/layer-parity-independent-check.md)
 - [18:00–24:00](2026-12-08/1800.md)
 - [12:00–18:00](2026-12-08/1200.md)
 - [06:00–12:00](2026-12-08/0600.md)
