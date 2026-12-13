@@ -101,6 +101,7 @@
 - [Exact-search closure and count-bound controls](2026-12-09/exact-search-closure-and-count-controls.md)
 
 - [Benchmark replay ledger and parity scope](2026-12-09/benchmark-replay-ledger.md)
+- [Row 1413: cap-766 receipt audit](2026-12-09/row1413-cap766-receipt-audit.md)
 
 - [Long-element registers and size-transfer audit](2026-12-09/long-element-register-audit.md)
 
