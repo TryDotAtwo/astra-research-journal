@@ -1,5 +1,7 @@
 # Six-hour research journals
 
+[December 8–11 archive closeout and coverage](archive-december-08-11-coverage.md)
+
 ## 11 December 2026 (UTC)
 
 - [S-only diameter: cube-root witnesses and five-row repairs](2026-12-11/s-only-cube-root-audit.md)
