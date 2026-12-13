@@ -26,6 +26,7 @@
 - [Accepted submission and recovered search branches](2026-12-11/submission-register-and-recovered-branches.md)
 
 - [Cursor gap and finite Cayley parity](2026-12-11/cursor-gap-and-cayley-parity.md)
+- [Essential-path events: multi-cone controls](2026-12-11/essential-path-multi-cone-controls.md)
 
 - [Size-17 doubling and endpoint-grid audit](2026-12-11/doubling-and-grid-certificate-audit.md)
 - [Conditional tag envelope and block-profile checks](2026-12-11/tag-envelope-and-block-profile-checks.md)
