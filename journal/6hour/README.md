@@ -71,6 +71,7 @@
 - [Certificate and constructive-routing audit](2026-12-10/certificate-and-routing-audit.md)
 - [Standalone search and bounds notes](2026-12-10/standalone-notes-benchmarks-and-bounds.md)
 - [18:00–24:00](2026-12-10/1800.md)
+- [Cycle tripling with K free: small exact controls](2026-12-10/cycle-tripling-k-free-small-controls.md)
 - [12:00–18:00](2026-12-10/1200.md)
 - [06:00–12:00](2026-12-10/0600.md)
 - [00:00–06:00](2026-12-10/0000.md)
