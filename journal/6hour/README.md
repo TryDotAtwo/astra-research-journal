@@ -4,6 +4,7 @@
 
 - [S-only diameter: cube-root witnesses and five-row repairs](2026-12-11/s-only-cube-root-audit.md)
 - [Affine distances with free moves](2026-12-11/affine-metric-certificate-addendum.md)
+- [Minimum repair support for affine cube-root placements](2026-12-11/affine-cube-root-minimum-repair.md)
 - [Size-16 suffixes and binary-distance controls](2026-12-11/n16-suffix-replay-and-binary-controls.md)
 
 - [Ten finite exclusions and the K-only metric](2026-12-11/finite-exclusions-and-k-only-metric-scope.md)
