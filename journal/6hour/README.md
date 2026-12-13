@@ -68,6 +68,7 @@
 - [Size-17 coset witness conventions](2026-12-10/n17-coset-witness-conventions.md)
 
 - [Sparse router benchmarks and valid poset masks](2026-12-10/sparse-router-and-ideal-counts.md)
+- [Sparse-router full-cycle boundary controls](2026-12-10/sparse-router-full-cycle-controls.md)
 
 - [Tripling search and rooted atlas controls](2026-12-10/tripling-and-tail-atlas-controls.md)
 
