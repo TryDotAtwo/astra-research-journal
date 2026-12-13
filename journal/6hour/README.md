@@ -47,6 +47,7 @@
 - 12:00–17:30: [main entry](2026-12-11/1200.md) and [discussion supplement](2026-12-11/1200-discussion-addendum.md) (full Discussion coverage; standalone archive audit pending)
 - [06:00–12:00](2026-12-11/0600.md)
 - 00:00–06:00: [main entry](2026-12-11/0000.md) and [discussion supplement](2026-12-11/0000-discussion-addendum.md) (full Discussion coverage; standalone archive audit pending)
+- [Rank BFS benchmarks: implementation versus search](2026-12-11/rank-bfs-speedup-controls.md)
 
 ## 10 December 2026 (UTC)
 
