@@ -117,6 +117,7 @@
 - [Marked-router residue selector check](2026-12-08/marked-router-residue-selector-check.md)
 - [Exact marked-state routing and release evidence](2026-12-08/marked-state-routing-and-release-evidence.md)
 - [Row 1238: split and reuse ledger](2026-12-08/row1238-split-reuse-ledger.md)
+- [K-only complete census at size 12](2026-12-08/k-only-size12-complete-census.md)
 - [Row 1238: higher-cap exclusion reuse](2026-12-08/row1238-monotone-cap-reuse.md)
 
 - [Route audit: replay versus shortest-path proof](2026-12-08/route-audit-proof-scope.md)
