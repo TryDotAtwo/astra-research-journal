@@ -1,0 +1,10 @@
+# December 11 archive supplement: level-6 tripling queue and negative controls
+
+The [earlier continuation audit](tripling-continuation-controls.md) covers the clean level-5 run. A subsequent size-80 screen split that frontier into 64 unique level-6 seeds, after filtering out manifests that were not actual stage-zero input seeds. The one-million-node smoke test produced all 64 receipts. Four workers then visited $64\times 20\text{ million}=1.28$ billion nodes in 207.1 seconds, about 6.18 million visits per second. Peak reported RSS was about 99 MiB per worker. All 64 seeds reached their node limit, with two memo clears each. No seed closed and no witness was found. These are visits, not a count of distinct states or a mathematical exclusion.
+
+Two failed performance comparisons help interpret the faster queue:
+
+- **More workers did not help in the recorded level-4 repeat.** The four-worker run recorded 320 million visits in 132.5 s; an eight-worker run recorded only 243.7 million in 243.6 s and hit a per-seed time limit. The earlier level-5 run was also affected by load, and a mistaken level selection was discarded. Unequal completed work and uncontrolled load make those runs unsuitable as a scaling law.
+- **Matching correctness counters did not make profile-guided optimization faster.** In a separate matched 300-second, two-worker screen, the profile-guided build visited 319.0 million nodes in total versus 834.1 million for the baseline, about 38% as many. Compile-time route-width specialization also matched the differential checks but was about 2.3 times slower on its reported one-million-node control. These are reasons to keep the tested baseline, not universal claims about either optimization.
+
+At size 65 the earlier one-million-node-per-seed pilot recorded $698\times2^{20}=731{,}906{,}048$ visits, again without an exclusion. The note verifies the visit arithmetic and preserves the reported limits; it does not rerun searches or tighten either size's distance interval.
