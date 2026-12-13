@@ -31,6 +31,7 @@
 - [Tripling lower bound: far-phase reduction](2026-12-11/tripling-far-phase-lower-bound.md)
 
 - [Resumable tripling search controls](2026-12-11/tripling-continuation-controls.md)
+- [Level-6 tripling queue and negative controls](2026-12-11/tripling-queue-level6-and-negative-controls.md)
 
 - [Exact-target search benchmarks](2026-12-11/exact-target-search-benchmarks.md)
 
