@@ -96,6 +96,7 @@
 - [18:00–24:00](2026-12-09/1800.md)
 - [12:00–18:00](2026-12-09/1200.md)
 - [06:00–12:00](2026-12-09/0600.md)
+- [Positive-mode covariance and the signed spectral edge](2026-12-09/task14-positive-covariance-and-signed-edge.md)
 - [00:00–06:00](2026-12-09/0000.md)
 
 ## 8 December 2026 (UTC)
