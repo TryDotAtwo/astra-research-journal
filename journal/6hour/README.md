@@ -52,6 +52,7 @@
 - 00:00–06:00: [main entry](2026-12-11/0000.md) and [discussion supplement](2026-12-11/0000-discussion-addendum.md) (full Discussion coverage; standalone archive audit pending)
 - [Rank BFS benchmarks: implementation versus search](2026-12-11/rank-bfs-speedup-controls.md)
 - [Size-17 tail-repeat pair and triple certificates](2026-12-11/tail-repeat-n17-pair-and-triple-certificates.md)
+- [S-free three-marker doubling: exact threshold](2026-12-11/s-free-three-marker-doubling-threshold.md)
 - [Independent replay of 714 repeat-label routes](2026-12-11/repeated-label-route-replay-audit.md)
 
 ## 10 December 2026 (UTC)
