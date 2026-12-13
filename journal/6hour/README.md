@@ -27,6 +27,7 @@
 - [Cursor gap and finite Cayley parity](2026-12-11/cursor-gap-and-cayley-parity.md)
 
 - [Size-17 doubling and endpoint-grid audit](2026-12-11/doubling-and-grid-certificate-audit.md)
+- [Conditional tag envelope and block-profile checks](2026-12-11/tag-envelope-and-block-profile-checks.md)
 
 - [Tripling lower bound: far-phase reduction](2026-12-11/tripling-far-phase-lower-bound.md)
 
