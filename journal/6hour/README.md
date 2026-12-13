@@ -29,6 +29,7 @@
 
 - [Size-17 doubling and endpoint-grid audit](2026-12-11/doubling-and-grid-certificate-audit.md)
 - [Conditional tag envelope and block-profile checks](2026-12-11/tag-envelope-and-block-profile-checks.md)
+- [Four-block adaptive-cutoff witness: fixed-suffix controls](2026-12-11/four-block-profile-cache-all-size-controls.md)
 
 - [Tripling lower bound: far-phase reduction](2026-12-11/tripling-far-phase-lower-bound.md)
 
