@@ -1,0 +1,9 @@
+# December 9 archive supplement: the cost of making a bound consistent
+
+The [six-hour entry](1200.md) records the joint integer S/I/K lower bound and its consistency repair. The reported exhaustive size-9 check covered all 362,880 physical permutations. The raw integer bound beat optimized rational split prices at 252,532 states (69.59%) and equalled exact distance at 792. It jumped by more than one over 35,356 directed unit edges.
+
+The repaired bound is $B_*(p)=\min_q[B(q)+d(p,q)]$. Taking $q=p$ proves $B_*\le B$, and the triangle inequality makes $B_*$ 1-Lipschitz. Conversely, every 1-Lipschitz $F\le B$ satisfies $F(p)\le F(q)+d(p,q)\le B(q)+d(p,q)$ for every $q$, so $F\le B_*$. Thus this really is the greatest consistent minorant, not just some weaker repair.
+
+The source's finite comparison reported 243,138 states (67.00%) still above rational split prices after repair, 706 exact matches, no directed-edge violations, and no loss greater than two moves from the raw bound. The maximum advantage over rational split prices remained five. These are size-9 implementation results, not a practical recipe for constructing the closure on large graphs. This audit checked the closure proof and comparison arithmetic, not a fresh exhaustive run.
+
+A separate design review proposes benchmarking synchronized relaxations and cascaded pruning. If all relaxations use the same complete set of feasible terminal parameters, the minimum of their pointwise maximum is at least the maximum of their separate minima. Either is a lower bound when each relaxation lower-bounds the shortest word with the specified terminal parameters. Do not add bounds without a proven partition of costs, use fixed-order bounds on an unrestricted branch, or infer faster search from fewer expanded nodes. The proposed held-out, equal-budget wall-clock comparison was not run and produced no new distance or submission improvement.
