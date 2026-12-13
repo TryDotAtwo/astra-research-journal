@@ -16,6 +16,7 @@
 - [Mixing task card: clock and spectral scope](2026-12-11/mixing-task-card-clock-scope.md)
 - [Holography task card: the one-cell obstruction](2026-12-11/holography-card-one-cell-obstruction.md)
 - [Event-spacing frame bound: size-9 check](2026-12-11/event-spacing-frame-bound-check.md)
+- [Event-spacing frame bound: finite controls at sizes 5–7](2026-12-11/event-spacing-frame-finite-controls.md)
 - [Finite all-shift cycle-tripling certificate scope](2026-12-11/cycle-tripling-all-shift-certificate-scope.md)
 - [Native size-80 optimization controls](2026-12-11/n80-native-optimization-controls.md)
 
