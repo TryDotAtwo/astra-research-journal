@@ -38,6 +38,7 @@
 - [Signed spectral mode audit](2026-12-11/signed-mode-audit.md)
 - [Cache, growing blocks and affine shifts](2026-12-11/standalone-notes-cache-blocks-and-shifts.md)
 - [Coxeter growth and metric notes](2026-12-11/standalone-notes-coxeter-growth-metric.md)
+- [Finite Coxeter envelope checks](2026-12-11/finite-coxeter-envelope-controls.md)
 - [Curated findings: diameter, cosets and literature](2026-12-11/curated-findings-diameter-cosets-literature.md)
 - [Open task checkpoints](2026-12-11/open-task-checkpoints.md)
 - [Completed-task audit, first pass](2026-12-11/completed-task-audit.md)
