@@ -34,6 +34,17 @@ The [6 December verification report](https://github.com/TryDotAtwo/astra-researc
 
 The verified board optimum is separate from whether the accepted file already attains it. The model, accepted score, strict score interval, and 321/2,401 incumbent certificate count are unchanged.
 
+### 14 December · newly reported exact distances
+
+The [14 December research report](../../reports/rapaport-m2/2026-12-14.md#exact-instance-certificates-and-useful-negative-controls) records two named Task 9 proofs:
+
+| Official row ID | Reported exact distance | Evidence and status |
+|---:|---:|---|
+| 1467 | 784 | Exact replay reported in #8204; accepted-file row not matched or independently replayed in this check. |
+| 1587 | 708 | The checker replays 708 and excludes lengths ≤707 in #8217; accepted-file row not matched or independently replayed in this check. |
+
+The #8204 report also describes 41 other resolved boards. No unlisted board is added to the count; overlap with older certificates and the December 8 release has not been reconciled. These records do not change the accepted score, the archived aggregate interval, or the independently audited 321-row baseline above.
+
 ## Proof sources and scope
 
 - **n=5:** the [certificate summary](https://github.com/TryDotAtwo/astra-research-journal/blob/fe9861befa96da5e60e39e4867844ef2b530cb4c/journal/6hour/2026-11-30/1200.md) records the sole official row as exact.
